@@ -17,7 +17,7 @@ Flux caméra en continu
   └─ Envoi HTTP     POST /recognize ──▶  FastAPI 
                                         ├─ DINOv2 embedding
                                         ├─ ChromaDB (filtré GPS)                                    
-                                        └─ Score  → label                       
+                                        └─ Score cosinus→ label                       
                     ◀── label + score
 
 Overlay affiché 
