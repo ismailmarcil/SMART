@@ -47,14 +47,18 @@ Body:
   image: <fichier image>
   latitude: float
   longitude: float
+  accuray_m: float # facultatif : donne la précision en mètres
+  timestamp: time
+
 
 Response 200:
 {
+  "recognized": bool,
   "monument_id": "string",
-  "name": "string",
+  "label": "string",
   "description": "string",
   "confidence": float,      # score similarité cosinus [0, 1]
-  "gps": { "lat": float, "lng": float }
+  "monument_gps": { "lat": float, "lng": float }
 }
 ```
 
