@@ -1,1 +1,15 @@
-data/raw/GE/
+# Python
+
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+
+# Database
+data/
+
