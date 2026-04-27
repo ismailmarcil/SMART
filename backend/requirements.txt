@@ -1,1 +1,8 @@
-
+fastapi
+uvicorn
+python-multipart
+pydantic
+torch
+torchvision
+chromadb
+Pillow
