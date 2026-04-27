@@ -1,0 +1,7 @@
+{
+  "monument_1": {
+    "name": "Monument Exemple",
+    "description": "Exemple de monument pour initialiser monuments.json",
+    "gps": { "lat": 45.764, "lng": 4.8357 }
+  }
+}
