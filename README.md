@@ -90,7 +90,7 @@ curl http://localhost:8000/health
 
 ```bash
 cd mobile
-npm install
+npm install -g expo-cli
 ```
 
 Copier l'IP de l'ordinateur dans la config :
@@ -105,6 +105,7 @@ export const API_BASE_URL = 'http://<IP_DE_VOTRE_ORDI>:8000';
 Lancer l'app :
 
 ```bash
+cd nom_app
 npx expo start
 ```
 
