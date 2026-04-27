@@ -1,4 +1,4 @@
-# (c'est quoi le nom de l'appli les stuffs ?)
+# SMART Visit
 
 Application mobile de visite interactive de ville. Pointez votre téléphone vers un bâtiment : son nom et sa description s'affichent en temps réel sur le flux vidéo.
 
