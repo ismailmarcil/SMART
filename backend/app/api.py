@@ -105,7 +105,7 @@ async def recognize(req: RecognizeRequest):
 
     # ── Étape 3 : Recherche par similarité dans ChromaDB ────────────
     try:
-        result = search(embedding)
+        result = search(embedding,lat=req.gps.lat, lon=req.gps.lon)
     except RuntimeError as e:
         logger.error("ChromaDB error: %s", e)
         raise HTTPException(status_code=503, detail=str(e))
