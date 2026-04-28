@@ -22,6 +22,9 @@ from pydantic import BaseModel, Field
 from typing import Optional
 from PIL import Image
 
+from app.model import embed_image
+from app.retrieval import search
+
 # ──────────────────────────────────────────────
 # Configuration
 # ──────────────────────────────────────────────
@@ -30,6 +33,9 @@ logger = logging.getLogger(__name__)
 
 CONFIDENCE_THRESHOLD = float(os.getenv("CONFIDENCE_THRESHOLD", "0.75"))
 MONUMENTS_PATH = Path(__file__).resolve().parent.parent / "monuments.json"
+
+with open(MONUMENTS_PATH) as f:
+    MONUMENTS: dict = json.load(f)
 
 # ──────────────────────────────────────────────
 # Schémas Pydantic (alignés sur api-contract.md)
@@ -40,11 +46,15 @@ class GPSData(BaseModel):
     lon: float
     accuracy_m: Optional[float] = None
 
+class RequestMetadata(BaseModel):
+    timestamp: Optional[str] = None
+    image_width: Optional[int] = None
+    image_height: Optional[int] = None
 
 class RecognizeRequest(BaseModel):
     image: str  # image JPEG encodée en base64
     gps: GPSData
-    metadata: dict = Field(default_factory=dict)
+    metadata: Optional[RequestMetadata] = None
 
 
 class MonumentGPS(BaseModel):
@@ -87,80 +97,52 @@ async def recognize(req: RecognizeRequest):
         )
 
     # ── Étape 2 : Extraction de l'embedding via DINOv2 ──────────────
-    # TODO: Appeler app/model.py → embed_image(image)
-    #   embedding = embed_image(image)
-    #
-    # embed_image() doit :
-    #   - Appliquer le preprocessing DINOv2 (resize 224×224, normalize)
-    #   - Passer l'image dans le modèle ViT-S/14
-    #   - Retourner le vecteur embedding normalisé (F.normalize)
+    try:
+        embedding = embed_image(image)
+    except Exception as e:
+        logger.error("Erreur lors de l'extraction de l'embedding: %s", e)
+        raise HTTPException(status_code=500, detail="Error generating embedding")
 
     # ── Étape 3 : Recherche par similarité dans ChromaDB ────────────
-    # TODO: Appeler app/retrieval.py → search(embedding, gps=req.gps)
-    #   results = search(embedding, gps=req.gps)
-    #
-    # search() doit :
-    #   - Interroger la collection ChromaDB avec l'embedding
-    #   - (Optionnel V1) Filtrer par rayon GPS via métadonnées `where`
-    #   - Retourner le top-1 : { monument_id, score }
-    #   - `score` = similarité cosinus ∈ [0, 1]
+    try:
+        result = search(embedding)
+    except RuntimeError as e:
+        logger.error("ChromaDB error: %s", e)
+        raise HTTPException(status_code=503, detail=str(e))
+    except Exception as e:
+        logger.error("Erreur lors de la recherche: %s", e)
+        raise HTTPException(status_code=500, detail="Error during similarity search")
 
     # ── Étape 4 : Enrichissement avec les métadonnées ────────────────
-    # TODO: Charger monuments.json et récupérer label, description, gps
-    #   du monument identifié par `monument_id`.
-    #
-    # Exemple attendu de monuments.json :
-    # {
-    #   "insa-batA-001": {
-    #     "name": "Bâtiment A — INSA Lyon",
-    #     "description": "Bâtiment principal du département informatique...",
-    #     "gps": { "lat": 45.7813, "lng": 4.8716 }
-    #   }
-    # }
-    #
-    #   monument = load_monument_metadata(monument_id)
+    monument_id = result["monument_id"]
+    score = result["score"]
+    monument = MONUMENTS.get(monument_id)
+
+    if monument is None and monument_id is not None:
+        logger.warning(f"Monument ID '{monument_id}' non trouvé dans monuments.json")
 
     # ── Étape 5 : Application du seuil de confiance ─────────────────
-    # TODO: Comparer `score` au CONFIDENCE_THRESHOLD.
-    #   recognized = score >= CONFIDENCE_THRESHOLD
+    recognized = (score >= CONFIDENCE_THRESHOLD) and (monument is not None)
 
     # ── Étape 6 : Construction de la réponse ─────────────────────────
-    # TODO: Remplacer ce bloc par la vraie logique une fois les étapes
-    #       2-5 branchées. Le code ci-dessous est un placeholder
-    #       pour que l'endpoint soit appelable pendant le développement.
-
-    # ----- PLACEHOLDER : à supprimer quand les services sont prêts -----
-    return RecognizeResponse(
-        recognized=False,
-        label=None,
-        description=None,
-        confidence=0.0,
-        monument_id=None,
-        monument_gps=None,
-    )
-    # -------------------------------------------------------------------
-
-    # ----- CODE CIBLE (décommenter quand les étapes 2-5 sont prêtes) ---
-    #
-    # if recognized:
-    #     return RecognizeResponse(
-    #         recognized=True,
-    #         label=monument["name"],
-    #         description=monument["description"],
-    #         confidence=score,
-    #         monument_id=monument_id,
-    #         monument_gps=MonumentGPS(
-    #             lat=monument["gps"]["lat"],
-    #             lon=monument["gps"]["lng"],
-    #         ),
-    #     )
-    # else:
-    #     return RecognizeResponse(
-    #         recognized=False,
-    #         label=None,
-    #         description=None,
-    #         confidence=score,
-    #         monument_id=None,
-    #         monument_gps=None,
-    #     )
-    # -------------------------------------------------------------------
+    if recognized:
+        return RecognizeResponse(
+            recognized=True,
+            label=monument.get("name"),
+            description=monument.get("description"),
+            confidence=score,
+            monument_id=monument_id,
+            monument_gps=MonumentGPS(
+                lat=monument.get("gps", {}).get("lat", 0.0),
+                lon=monument.get("gps", {}).get("lng", 0.0)
+            ),
+        )
+    else:
+        return RecognizeResponse(
+            recognized=False,
+            label=None,
+            description=None,
+            confidence=score,
+            monument_id=None,
+            monument_gps=None,
+        )

@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+import uvicorn
 from app.api import router as recognize_router
 import base64
 
@@ -43,3 +44,7 @@ async def test_image(data: dict):
         return {"status": "error", "detail": str(e)}
 
 
+
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=8000)

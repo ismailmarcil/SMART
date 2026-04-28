@@ -6,3 +6,6 @@ torch
 torchvision
 chromadb
 Pillow
+numpy
+tqdm
+
