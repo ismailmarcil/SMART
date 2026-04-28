@@ -150,7 +150,7 @@ class RecognizeResponse(BaseModel):
 
 5. **Application du seuil de confiance**  
    `recognized = (score >= CONFIDENCE_THRESHOLD) AND (monument trouvé dans JSON)`  
-   Seuil par défaut : 0.75, configurable via `CONFIDENCE_THRESHOLD` (variable d'env).
+   Seuil par défaut : 0.85, configurable via `CONFIDENCE_THRESHOLD` (variable d'env).
 
 6. **Construction de la réponse**  
    Retourne la structure `RecognizeResponse` au format JSON.
