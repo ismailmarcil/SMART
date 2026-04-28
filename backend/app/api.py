@@ -31,7 +31,7 @@ from app.retrieval import search
 
 logger = logging.getLogger(__name__)
 
-CONFIDENCE_THRESHOLD = float(os.getenv("CONFIDENCE_THRESHOLD", "0.75"))
+CONFIDENCE_THRESHOLD = float(os.getenv("CONFIDENCE_THRESHOLD", "0.85"))
 MONUMENTS_PATH = Path(__file__).resolve().parent.parent / "monuments.json"
 
 with open(MONUMENTS_PATH) as f:

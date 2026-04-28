@@ -194,7 +194,7 @@ curl -X POST http://localhost:8000/recognize \
 
 | Variable | Défaut | Description |
 |---|---|---|
-| `CONFIDENCE_THRESHOLD` | `0.75` | Score minimum pour considérer une reconnaissance valide |
+| `CONFIDENCE_THRESHOLD` | `0.85` | Score minimum pour considérer une reconnaissance valide |
 | `GPS_RADIUS_M` | `500` | Rayon de filtrage GPS en mètres |
 | `CHROMA_COLLECTION` | `cityscope` | Nom de la collection ChromaDB |
 | `PORT` | `8000` | Port d'écoute du serveur |
