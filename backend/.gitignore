@@ -1,5 +1,5 @@
 # Python
-
+__pycache__/
 
 # Virtual Environment
 .venv/
@@ -15,4 +15,5 @@ data/
 data_lyon/
 data/raw
 data/augmented
+test-images/
 
