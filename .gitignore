@@ -1,0 +1,18 @@
+# Python
+
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+
+# Database
+data/
+data_lyon/
+data/raw
+data/augmented
+

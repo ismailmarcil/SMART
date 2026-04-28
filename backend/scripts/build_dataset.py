@@ -2,6 +2,9 @@ import os
 import argparse
 from pathlib import Path
 from PIL import Image
+from pillow_heif import register_heif_opener
+
+register_heif_opener()
 
 def build_dataset(src: Path, dst: Path):
     if not src.exists():
@@ -22,7 +25,7 @@ def build_dataset(src: Path, dst: Path):
         out_monument_dir.mkdir(parents=True, exist_ok=True)
         
         for img_path in monument_dir.iterdir():
-            if not img_path.is_file() or img_path.suffix.lower() not in ['.jpg', '.jpeg']:
+            if not img_path.is_file() or img_path.suffix.lower() not in ['.jpg', '.jpeg', '.png', '.heic', '.heif']:
                 continue
                 
             try:

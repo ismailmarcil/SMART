@@ -8,4 +8,4 @@ chromadb
 Pillow
 numpy
 tqdm
-
+pillow-heif
