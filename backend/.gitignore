@@ -12,4 +12,7 @@ ENV/
 
 # Database
 data/
+data_lyon/
+data/raw
+data/augmented
 

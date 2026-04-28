@@ -37,32 +37,70 @@ backend/
 
 ---
 
-## Contrat API (à aligner avec le frontend)
+## Contrat API
 
-```
+Encodage : JSON (Content-Type: application/json). L'image est encodée en base64.
+
 POST /recognize
-Content-Type: multipart/form-data
 
-Body:
-  image: <fichier image>
-  latitude: float
-  longitude: float
-  accuray_m: float # facultatif : donne la précision en mètres
-  timestamp: time
-
-
-Response 200:
+Requête :
+```json
 {
-  "recognized": bool,
-  "monument_id": "string",
-  "label": "string",
-  "description": "string",
-  "confidence": float,      # score similarité cosinus [0, 1]
-  "monument_gps": { "lat": float, "lng": float }
+  "image": "<string — image JPEG encodée en base64>",
+  "gps": {
+    "lat": 48.8566,
+    "lon": 2.3522,
+    "accuracy_m": 15.0
+  },
+  "metadata": {
+    "timestamp": "2024-01-15T10:30:00Z",
+    "image_width": 448,
+    "image_height": 448
+  }
+}
+```
+
+Réponse si reconnu (200 OK) :
+```json
+{
+  "recognized": true,
+  "label": "Bâtiment A — INSA Lyon",
+  "description": "Bâtiment principal des 1A.",
+  "confidence": 0.91,
+  "monument_id": "insa-batA-001",
+  "monument_gps": { "lat": 45.7813, "lon": 4.8716 }
+}
+```
+
+Réponse si non reconnu (200 OK) :
+```json
+{
+  "recognized": false,
+  "label": null,
+  "description": null,
+  "confidence": 0.34,
+  "monument_id": null,
+  "monument_gps": null
 }
 ```
 
 FastAPI est le bon choix ici : simple, async, génère la doc automatiquement.
+
+
+## Structure monuments.json
+
+```json
+{
+  "<monument_id>": {
+    "name": "<nom affiché>",
+    "description": "<texte affiché à l'utilisateur>",
+    "gps": { "lat": <float>, "lng": <float> }
+  }
+}
+```
+
+Les IDs sont des slugs lisibles correspondant aux noms de dossiers dans data/raw/.
+
 
 ---
 

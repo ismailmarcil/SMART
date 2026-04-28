@@ -1,7 +1,62 @@
 {
-  "monument_1": {
-    "name": "Monument Exemple",
-    "description": "Exemple de monument pour initialiser monuments.json",
-    "gps": { "lat": 45.764, "lng": 4.8357 }
+  "clocher_de_la_charite": {
+    "name": "Clocher de la Charité",
+    "description": "Ancien clocher de l'hôpital de la Charité, situé place Antonin-Poncet.",
+    "gps": { "lat": 45.7561, "lng": 4.8327 }
+  },
+  "eglise_saint_nizier": {
+    "name": "Église Saint-Nizier",
+    "description": "Église gothique emblématique de la Presqu'île de Lyon.",
+    "gps": { "lat": 45.7645, "lng": 4.8336 }
+  },
+  "fontaine_bartholdi": {
+    "name": "Fontaine Bartholdi",
+    "description": "Fontaine sculptée par Bartholdi, située sur la place des Terreaux.",
+    "gps": { "lat": 45.7676, "lng": 4.8335 }
+  },
+  "galerie_des_terreaux": {
+    "name": "Galerie des Terreaux",
+    "description": "Ancienne galerie marchande historique près de la place des Terreaux.",
+    "gps": { "lat": 45.7672, "lng": 4.8331 }
+  },
+  "horloge_charvet": {
+    "name": "Horloge Charvet",
+    "description": "L'« horloge aux Guignols » récemment restaurée et réinstallée.",
+    "gps": { "lat": 45.7618, "lng": 4.8322 }
+  },
+  "hotel_de_ville_de_lyon": {
+    "name": "Hôtel de Ville de Lyon",
+    "description": "Siège de la municipalité de Lyon, sur la place des Terreaux.",
+    "gps": { "lat": 45.7676, "lng": 4.8360 }
+  },
+  "l_arbre_a_fleurs": {
+    "name": "L'Arbre à Fleurs",
+    "description": "Sculpture florale monumentale par Choi Jeong Hwa, place Antonin-Poncet.",
+    "gps": { "lat": 45.7565, "lng": 4.8330 }
+  },
+  "le_soleil_ipousteguy": {
+    "name": "Le Soleil de la place Antonin Poncet (Ipoustéguy)",
+    "description": "Sculpture contemporaine en bronze représentant le soleil.",
+    "gps": { "lat": 45.7560, "lng": 4.8328 }
+  },
+  "memorial_du_genocide_armenien": {
+    "name": "Mémorial du génocide arménien",
+    "description": "Mémorial dédié aux victimes du génocide arménien, place Antonin-Poncet.",
+    "gps": { "lat": 45.7558, "lng": 4.8331 }
+  },
+  "monument_aux_morts_de_l_ile_du_souvenir": {
+    "name": "Monument aux morts de l'île du Souvenir",
+    "description": "Monument majestueux situé dans le parc de la Tête d'Or.",
+    "gps": { "lat": 45.7766, "lng": 4.8519 }
+  },
+  "opera_de_lyon": {
+    "name": "Opéra de Lyon",
+    "description": "Bâtiment historique réaménagé par Jean Nouvel avec son dôme cylindrique.",
+    "gps": { "lat": 45.7678, "lng": 4.8358 }
+  },
+  "palais_de_la_bourse": {
+    "name": "Palais de la Bourse",
+    "description": "Édifice historique de la Chambre de commerce sur la Presqu'île.",
+    "gps": { "lat": 45.7634, "lng": 4.8364 }
   }
 }
