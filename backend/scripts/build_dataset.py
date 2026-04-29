@@ -7,6 +7,13 @@ from pillow_heif import register_heif_opener
 register_heif_opener()
 
 def build_dataset(src: Path, dst: Path):
+    """Ce script génère des images augmentées à partir des images brutes.
+    Les étapes sont :
+    1. Parcours des sous-dossiers de `data/raw/` (un par monument)
+    2. Pour chaque image, application de transformations (rotation, mise à l'échelle)
+    3. Sauvegarde des images augmentées dans `data/augmented/`
+    4. Affichage d'un résumé à la fin (nombre d'images générées)
+    """
     if not src.exists():
         print(f"Source directory not found: {src}")
         return
@@ -59,6 +66,12 @@ def build_dataset(src: Path, dst: Path):
     print(f"Successfully generated {total_generated} augmented images.")
 
 def main():
+    """Point d'entrée du script de génération de dataset.
+    Utilisation :
+    python build_dataset.py --src data/raw --dst data/augmented
+    Les arguments sont :
+    --src : chemin vers le dossier contenant les images brutes (par défaut data/raw)
+    --dst : chemin vers le dossier de destination pour les images augmentées (par défaut data/augmented)"""
     parser = argparse.ArgumentParser(description="Augment raw images for the dataset")
     base_dir = Path(__file__).resolve().parent.parent
     parser.add_argument("--src", type=str, default=str(base_dir / "data" / "raw"), help="Source directory containing raw images")

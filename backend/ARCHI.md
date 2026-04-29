@@ -23,7 +23,7 @@ backend/
 
 - Modèle : ViT-S/14
 
-- Résolution : 224x224
+- Résolution : 224x224 (patchs de 14x14 ou 16x16)
 
 
 ## ChromaDB + similarité cosinus

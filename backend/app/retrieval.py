@@ -19,6 +19,8 @@ def get_collection() -> chromadb.Collection:
     return _COLLECTION_INSTANCE
 
 def search(embedding: np.ndarray, top_k: int = 1) -> dict:
+    #ToDo : éventuellement récupérer que la collection centrée sur les coordonnées GPS
+    # - traitement éventuellement fait en amont au démarrage de l'application par user
     collection = get_collection()
     
     if collection.count() == 0:

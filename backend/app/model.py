@@ -26,8 +26,13 @@ def get_transform() -> transforms.Compose:
     ])
 
 def embed_image(image: Image.Image) -> np.ndarray:
+    """Prend une image PIL, applique les transformations nécessaires, et retourne l'embedding DINOv2.
+    Transformations appliquées : Redimensionnement (256) -> Crop central (224) -> Normalisation
+    L'embedding est normalisé pour permettre une comparaison par similarité cosinus."""
     model = get_model()
     transform = get_transform()
+    # Resize(256) : Plus petit côté = 256p, plus long = calculé proportionnellement
+    # CenterCrop(224) : crop central de 224x224 (pour garder la partie centrale de l'image, souvent la plus informative)
     
     # Preprocess image and add batch dimension
     x = transform(image).unsqueeze(0)

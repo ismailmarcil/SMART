@@ -85,7 +85,7 @@ async def recognize(req: RecognizeRequest):
     et retourne le bâtiment reconnu (ou `recognized: false`).
     """
 
-    # ── Étape 1 : Décodage de l'image base64 → PIL Image ────────────
+    # Étape 1 : Décodage de l'image base64 → PIL Image
     try:
         image_bytes = base64.b64decode(req.image)
         image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
@@ -96,14 +96,14 @@ async def recognize(req: RecognizeRequest):
             detail={"error": "invalid_image", "detail": str(e)},
         )
 
-    # ── Étape 2 : Extraction de l'embedding via DINOv2 ──────────────
+    # Étape 2 : Extraction de l'embedding via DINOv2
     try:
         embedding = embed_image(image)
     except Exception as e:
         logger.error("Erreur lors de l'extraction de l'embedding: %s", e)
         raise HTTPException(status_code=500, detail="Error generating embedding")
 
-    # ── Étape 3 : Recherche par similarité dans ChromaDB ────────────
+    # Étape 3 : Recherche par similarité dans ChromaDB
     try:
         result = search(embedding)
     except RuntimeError as e:
@@ -113,7 +113,7 @@ async def recognize(req: RecognizeRequest):
         logger.error("Erreur lors de la recherche: %s", e)
         raise HTTPException(status_code=500, detail="Error during similarity search")
 
-    # ── Étape 4 : Enrichissement avec les métadonnées ────────────────
+    # Étape 4 : Enrichissement avec les métadonnées
     monument_id = result["monument_id"]
     score = result["score"]
     monument = MONUMENTS.get(monument_id)
@@ -121,10 +121,10 @@ async def recognize(req: RecognizeRequest):
     if monument is None and monument_id is not None:
         logger.warning(f"Monument ID '{monument_id}' non trouvé dans monuments.json")
 
-    # ── Étape 5 : Application du seuil de confiance ─────────────────
+    # Étape 5 : Application du seuil de confiance
     recognized = (score >= CONFIDENCE_THRESHOLD) and (monument is not None)
 
-    # ── Étape 6 : Construction de la réponse ─────────────────────────
+    # Étape 6 : Construction de la réponse
     if recognized:
         return RecognizeResponse(
             recognized=True,

@@ -5,6 +5,13 @@ from PIL import Image
 from collections import Counter
 
 def main():
+    """Ce script copie les images depuis `data_lyon/` vers `data/raw/` en les convertissant au format JPEG.
+    Les étapes sont :
+    1. Parcours des sous-dossiers de `data_lyon/` (un par monument)
+    2. Pour chaque image, ouverture avec PIL et conversion en RGB si nécessaire
+    3. Sauvegarde au format JPEG dans `data/raw/{monument_id}/`
+    4. Affichage d'un résumé à la fin (nombre d'images copiées, formats rencontrés)
+    """
     base_dir = Path(__file__).resolve().parent.parent
     src_dir = base_dir / "data_lyon"
     dst_dir = base_dir / "data" / "raw"
@@ -41,7 +48,7 @@ def main():
                     if img.mode != "RGB":
                         img = img.convert("RGB")
                     
-                    img.save(dst_path, "JPEG", quality=95)
+                    img.save(dst_path, "JPEG", quality=95) 
                     copied += 1
             except Exception as e:
                 print(f"Failed to process {img_path}: {e}")
