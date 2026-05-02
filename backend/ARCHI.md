@@ -10,7 +10,9 @@ backend/
 ├── embeddings/           # ChromaDB persisté ici
 ├── scripts/
 │   ├── build_dataset.py  # augmentation (rotations ±30°, scales 1-2x)
-│   └── build_index.py    # génère et stocke les embeddings dans Chroma
+│   ├── build_index.py    # génère et stocke les embeddings dans Chroma
+│   ├── ingest_data.py    # nouveau script unifié d'ingestion (formatage, augmentation, patchs 3x3, indexation avec timestamp)
+│   └── admin_db.py       # outil CLI pour administrer ChromaDB (visualisation, suppression, réinitialisation)
 ├── app/
 │   ├── model.py          # chargement DINOv2, fonction embed_image()
 │   ├── retrieval.py      # requête ChromaDB, retourne top-k résultats

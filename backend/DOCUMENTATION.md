@@ -27,6 +27,8 @@ backend/
 │   ├── prepare_raw.py          # Convertit data_lyon/ → data/raw/
 │   ├── build_dataset.py        # Augmente data/raw/ → data/augmented/
 │   ├── build_index.py          # Indexe data/augmented/ dans ChromaDB
+│   ├── ingest_data.py          # Ingestion unifiée (formatage, augmentation, patchs 3x3, indexation)
+│   ├── admin_db.py             # CLI d'administration ChromaDB (CRUD sur les embeddings)
 │   ├── inspect_db.py           # Visualise l'état de ChromaDB
 │   ├── test_image.py           # Teste une image contre ChromaDB directement
 │   └── test_api.py             # Teste l'endpoint HTTP /recognize
@@ -188,6 +190,23 @@ Indexe toutes les images augmentées dans ChromaDB :
 4. Stocke dans ChromaDB avec métadonnées `(monument_id, lat, lng)`
 5. Vide la collection avant de reconstruire (si elle existe)
 6. Affiche une barre de progression (tqdm)
+
+### 4. `scripts/ingest_data.py` (Nouveau)
+
+Permet une ingestion complète et granulaire en 1 seul appel :
+- **Formatage** : conversion RGB.
+- **Augmentation** (`--augmentation`) : génère les rotations et zooms.
+- **Patchs** (`--patch`) : découpe les images en grilles 3x3.
+- **Indexation** : ajoute les documents sans écraser la base existante.
+- **Métadonnées** : ajoute le timestamp de l'ingestion et les données GPS.
+
+### 5. `scripts/admin_db.py` (Nouveau)
+
+Interface en ligne de commande pour manipuler la base vectorielle ChromaDB :
+- `--visualize` : affiche toutes les métadonnées de la collection.
+- `--delete-ids` : supprime des embeddings ciblés par ID.
+- `--delete-monuments` : supprime tous les vecteurs associés à des monuments spécifiques.
+- `--reset` : supprime totalement la collection et la recrée vierge.
 
 ---
 

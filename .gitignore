@@ -15,4 +15,5 @@ data/
 data_lyon/
 data/raw
 data/augmented
+embeddings/
 

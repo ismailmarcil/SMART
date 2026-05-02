@@ -17,3 +17,5 @@ data/raw
 data/augmented
 test-images/
 
+# Outils
+AGENT_INSTRUCTIONS.md
