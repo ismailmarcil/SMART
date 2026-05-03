@@ -1,15 +1,6 @@
 # Python
 
 
-# Virtual Environment
-.venv/
-venv/
-ENV/
-
-# IDEs
-.vscode/
-.idea/
-
 # Database
 data/
 data_lyon/
@@ -17,3 +8,39 @@ data/raw
 data/augmented
 embeddings/
 
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache/build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Node/Expo dependencies and generated output
+node_modules/
+.expo/
+web-build/
+
+# Logs and local environment files
+*.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.env
+.env.*
+!.env.example
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
