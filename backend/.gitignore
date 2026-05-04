@@ -24,3 +24,6 @@ test-images/
 
 # Outils
 AGENT_INSTRUCTIONS.md
+
+# Embeddings
+backend/embeddings/
