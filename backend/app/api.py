@@ -32,7 +32,7 @@ class RequestMetadata(BaseModel):
 
 class RecognizeRequest(BaseModel):
     image: str  # image JPEG encodée en base64
-    gps: GPSData
+    gps: Optional[GPSData] = None
     metadata: Optional[RequestMetadata] = None
 
 
@@ -61,6 +61,7 @@ async def recognize(req: RecognizeRequest):
     """
     Reçoit une image (base64) + coordonnées GPS depuis le front mobile,
     et retourne le bâtiment reconnu (ou `recognized: false`).
-    
+    Si les coordonnées GPS ne sont pas fournies, le filtrage GPS est désactivé.
     """
-    return process_recognition(req, filter_gps=True)
+    filter_gps = req.gps is not None #True si fournie, False sinon
+    return process_recognition(req, filter_gps=filter_gps)
