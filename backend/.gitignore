@@ -19,3 +19,8 @@ test-images/
 
 # Outils
 AGENT_INSTRUCTIONS.md
+
+# Evaluation
+images-test/
+logs.txt
+result_*.json

@@ -71,3 +71,23 @@ pip install requests  # (Au cas où le module minimal ne soit pas installé de b
 
 python tests/test_api.py chemin/vers/votre/image/test.jpg
 ```
+
+### Évaluation du modèle
+
+Le script `evaluate.py` permet d'évaluer les performances du modèle de reconnaissance. Il va réinitialiser la base de données vectorielle, ingérer une proportion des images, puis tester la reconnaissance sur les images restantes.
+
+```bash
+# Lancer une évaluation avec 80% des images ingérées, sans augmentation ni filtrage GPS :
+python evaluation/evaluate.py data_lyon
+
+# Lancer une évaluation avec augmentation, patch et 70% des images en base, ainsi que le filtre GPS activé pour le test :
+python evaluation/evaluate.py data_lyon --proportion 70 --augmentation --patch --filter-gps
+```
+
+*Options utiles :*
+- `--proportion` : pourcentage d'images de chaque monument à insérer dans la base (défaut 80%). Le reste (20%) sert de base de test.
+- `--augmentation` : génère des rotations et zooms lors de l'ingestion.
+- `--patch` : découpe les images en grille 3x3 lors de l'ingestion.
+- `--filter-gps` : simule le filtrage par GPS lors de l'évaluation (désactivé par défaut).
+
+Les résultats détaillés (vrai monument vs prédit) de chaque exécution sont enregistrés sous la forme `evaluation/result_MMDD_HHMMSS.json`. Un résumé est également ajouté au fichier `evaluation/logs.txt`.
