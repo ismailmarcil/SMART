@@ -15,6 +15,11 @@ data/
 data_lyon/
 data/raw
 data/augmented
+embeddings/
+*.bin
+*.sqlite
+*.sqlite3
+*.db
 test-images/
 
 # Outils
