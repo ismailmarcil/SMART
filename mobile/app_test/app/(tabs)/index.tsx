@@ -28,7 +28,6 @@ import { useCamera } from '../../services/useCamera';
 import { useLocation } from '../../services/useLocation';
 
 export default function CameraScreen() {
-export default function CameraScreen() {
   const [permission, requestPermission] = useCameraPermissions();
   const { cameraRef, processedImage, isProcessing, takePicture, reset } = useCamera();
   const { currentLocation } = useLocation();

@@ -15,7 +15,17 @@ data/
 data_lyon/
 data/raw
 data/augmented
+embeddings/
+*.bin
+*.sqlite
+*.sqlite3
+*.db
 test-images/
 
 # Outils
 AGENT_INSTRUCTIONS.md
+
+# Evaluation
+images-test/
+logs.txt
+result_*.json

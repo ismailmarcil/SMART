@@ -1,212 +1,222 @@
-#Pipeline 
-
-# - charger config
-# - charger images test
-# - appliquer transformations
-# - appeler DINO + ChromaDB
-# - comparer avec vérité
-# - calculer métriques
-# - afficher résultats
-
-# scripts/evaluate.py
-
+import os
+import sys
+import json
 import argparse
-import yaml
-import time
-import csv
+import random
 from pathlib import Path
-from PIL import Image, ImageFilter
-import numpy as np
+from datetime import datetime, timezone
+from tqdm import tqdm
+from PIL import Image
+
+# Support des fichiers HEIC/HEIF
+from pillow_heif import register_heif_opener
+register_heif_opener()
+
+# Ajouter le backend au sys.path pour les imports absolus
+base_dir = Path(__file__).resolve().parent.parent
+sys.path.append(str(base_dir))
 
 from app.model import embed_image
-from app.retrieval import search
+from app.retrieval import add_embeddings, reset_db, search
+from data_pipeline.ingest_data import create_augmentations, create_patches
 
-
-def load_config(path):
-    with open(path, "r") as f:
-        return yaml.safe_load(f)
-
-
-def rotate_image(image, angle):
-    return image.rotate(angle, expand=True)
-
-
-def zoom_image(image, factor):
-    if factor == 1.0:
-        return image
-
-    w, h = image.size
-    new_w = int(w / factor)
-    new_h = int(h / factor)
-
-    left = (w - new_w) // 2
-    top = (h - new_h) // 2
-    right = left + new_w
-    bottom = top + new_h
-
-    cropped = image.crop((left, top, right, bottom))
-    return cropped.resize((w, h))
-
-
-def apply_transformations(image, rotation=0, zoom=1.0):
-    img = image.copy()
-
-    if rotation != 0:
-        img = rotate_image(img, rotation)
-
-    if zoom != 1.0:
-        img = zoom_image(img, zoom)
-
-    return img
-
-
-def get_test_images(test_path):
+def evaluate(data_src: Path, proportion: int, do_augmentation: bool, do_patch: bool, filter_gps: bool):
     """
-    Structure attendue :
-    data/test/
-      monument_1/
-        img1.jpg
-        img2.jpg
-      monument_2/
-        img1.jpg
+    Exécute le processus d'évaluation du modèle de reconnaissance.
     """
-    test_path = Path(test_path)
-    samples = []
-
-    for class_dir in test_path.iterdir():
-        if class_dir.is_dir():
-            true_label = class_dir.name
-            for img_path in class_dir.glob("*"):
-                if img_path.suffix.lower() in [".jpg", ".jpeg", ".png"]:
-                    samples.append((img_path, true_label))
-
-    return samples
-
-
-def compute_gap(results, true_label):
-    """
-    results doit contenir les top_k résultats retournés par ChromaDB.
-    L’objectif est de comparer :
-    - meilleur score de la bonne classe
-    - meilleur score d’une mauvaise classe
-    """
-    score_correct = None
-    score_best_wrong = None
-
-    for r in results:
-        label = r["monument_id"]
-        score = r["score"]
-
-        if label == true_label:
-            if score_correct is None or score > score_correct:
-                score_correct = score
-        else:
-            if score_best_wrong is None or score > score_best_wrong:
-                score_best_wrong = score
-
-    if score_correct is None:
-        score_correct = 0.0
-
-    if score_best_wrong is None:
-        score_best_wrong = 0.0
-
-    return score_correct, score_best_wrong, score_correct - score_best_wrong
-
-
-def evaluate(config):
-    samples = get_test_images(config["test_data"]["path"])
-
-    rotations = config["transformations"].get("rotation", [0])
-    zooms = config["transformations"].get("zoom", [1.0])
-    top_k = config["retrieval"].get("top_k", 5)
-    threshold = config["retrieval"].get("threshold", 0.85)
-
-    rows = []
-
-    for img_path, true_label in samples:
-        original = Image.open(img_path).convert("RGB")
-
-        for rotation in rotations:
-            for zoom in zooms:
-                image = apply_transformations(original, rotation, zoom)
-
-                start = time.time()
-
-                embedding = embed_image(image)
-                results = search(embedding, top_k=top_k)
-
-                elapsed_ms = (time.time() - start) * 1000
-
-                top_results = results["results"]
-                predicted_label = top_results[0]["monument_id"]
-                confidence = top_results[0]["score"]
-
-                recognized = confidence >= threshold
-                top_1_correct = predicted_label == true_label
-                top_k_correct = any(r["monument_id"] == true_label for r in top_results)
-
-                score_correct, score_best_wrong, gap = compute_gap(top_results, true_label)
-
-                rows.append({
-                    "image": str(img_path),
-                    "true_label": true_label,
-                    "predicted_label": predicted_label,
-                    "rotation": rotation,
-                    "zoom": zoom,
-                    "confidence": confidence,
-                    "recognized": recognized,
-                    "top_1_correct": top_1_correct,
-                    "top_k_correct": top_k_correct,
-                    "score_correct": score_correct,
-                    "score_best_wrong": score_best_wrong,
-                    "gap": gap,
-                    "processing_time_ms": elapsed_ms,
-                })
-
-    return rows
-
-
-def save_csv(rows, output_path):
-    output_path = Path(output_path)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-
-    if not rows:
+    if not data_src.exists():
+        print(f"Erreur : le dossier source '{data_src}' n'existe pas.")
         return
-
-    with open(output_path, "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def print_summary(rows):
-    n = len(rows)
-    top1 = sum(r["top_1_correct"] for r in rows) / n
-    topk = sum(r["top_k_correct"] for r in rows) / n
-    avg_conf = sum(r["confidence"] for r in rows) / n
-    avg_gap = sum(r["gap"] for r in rows) / n
-    avg_time = sum(r["processing_time_ms"] for r in rows) / n
-
-    print("===== Evaluation summary =====")
-    print(f"Samples: {n}")
-    print(f"Top-1 accuracy: {top1:.3f}")
-    print(f"Top-k accuracy: {topk:.3f}")
-    print(f"Average confidence: {avg_conf:.3f}")
-    print(f"Average gap: {avg_gap:.3f}")
-    print(f"Average processing time: {avg_time:.1f} ms")
-
-
+        
+    eval_dir = base_dir / "evaluation"
+    eval_dir.mkdir(parents=True, exist_ok=True)
+    
+    monuments_json_path = base_dir / "monuments.json"
+    with open(monuments_json_path, "r", encoding="utf-8") as f:
+        monuments_data = json.load(f)
+        
+    print("--- 1. Réinitialisation de la base vectorielle ---")
+    reset_db()
+    
+    print("\n--- 2. Préparation et Ingestion des données ---")
+    
+    test_images = [] # Liste de tuples: (path, monument_id, lat, lng)
+    
+    batch_size = 100
+    current_ids = []
+    current_embeddings = []
+    current_metadatas = []
+    total_added = 0
+    
+    for monument_dir in data_src.iterdir():
+        if not monument_dir.is_dir():
+            continue
+            
+        monument_id = monument_dir.name
+        monument_info = monuments_data.get(monument_id, {})
+        lat = monument_info.get("gps", {}).get("lat", 0.0)
+        lng = monument_info.get("gps", {}).get("lng", 0.0)
+        
+        all_images = []
+        for img_path in monument_dir.iterdir():
+            if img_path.suffix.lower() in ['.jpg', '.jpeg', '.png', '.heic', '.heif']:
+                all_images.append(img_path)
+                
+        random.shuffle(all_images)
+        nb_train = int(len(all_images) * (proportion / 100.0))
+        
+        train_list = all_images[:nb_train]
+        test_list = all_images[nb_train:]
+        
+        for img_path in test_list:
+            test_images.append((img_path, monument_id, lat, lng))
+            
+        for img_path in tqdm(train_list, desc=f"Ingestion de {monument_id}"):
+            try:
+                with Image.open(img_path) as original_img:
+                    original_img = original_img.convert("RGB")
+                    
+                    if do_augmentation:
+                        variations = create_augmentations(original_img)
+                    else:
+                        variations = {"orig": original_img}
+                        
+                    final_images = {}
+                    if do_patch:
+                        for var_suffix, var_img in variations.items():
+                            patches = create_patches(var_img)
+                            for patch_suffix, patch_img in patches.items():
+                                final_suffix = f"{var_suffix}_{patch_suffix}"
+                                final_images[final_suffix] = patch_img
+                    else:
+                        final_images = variations
+                        
+                    for final_suffix, final_img in final_images.items():
+                        embedding = embed_image(final_img)
+                        doc_id = f"{monument_id}/{img_path.stem}_{final_suffix}.jpg"
+                        
+                        current_ids.append(doc_id)
+                        current_embeddings.append(embedding.tolist())
+                        current_metadatas.append({
+                            "monument_id": monument_id,
+                            "lat": lat,
+                            "lng": lng
+                        })
+                        
+                        if len(current_ids) >= batch_size:
+                            add_embeddings(current_ids, current_embeddings, current_metadatas)
+                            total_added += len(current_ids)
+                            current_ids = []
+                            current_embeddings = []
+                            current_metadatas = []
+            except Exception as e:
+                print(f"Erreur lors de l'ingestion de {img_path}: {e}")
+                
+    if current_ids:
+        add_embeddings(current_ids, current_embeddings, current_metadatas)
+        total_added += len(current_ids)
+        
+    print(f"\nIngestion terminée. {total_added} documents traités pour l'entraînement.")
+    
+    print("\n--- 3. Évaluation sur la base de test ---")
+    
+    results = []
+    correct_total = 0
+    total_test = len(test_images)
+    correct_per_monument = {}
+    total_per_monument = {}
+    sum_distance_correct = 0.0
+    
+    for img_path, true_monument_id, lat, lng in tqdm(test_images, desc="Test des images"):
+        try:
+            with Image.open(img_path) as img:
+                img = img.convert("RGB")
+                embedding = embed_image(img)
+                
+            # Pour l'évaluation, si on filtre par GPS, on utilise les vraies coordonnées du monument
+            # Cela simule le fait que l'utilisateur est devant le monument
+            res = search(embedding, lat, lng, top_k=1, filter_bool=filter_gps)
+            
+            pred_id = res.get("monument_id")
+            score = res.get("score", 0.0)
+            # Retrouver la distance à partir du score : score = 1.0 - (distance / 2.0)
+            distance = (1.0 - score) * 2.0 
+            
+            true_label = monuments_data.get(true_monument_id, {}).get("nom", true_monument_id)
+            
+            results.append({
+                "test_image": img_path.name,
+                "true_monument": {
+                    "id": true_monument_id,
+                    "label": true_label
+                },
+                "recognized_monument": {
+                    "id": pred_id,
+                    "score": score
+                }
+            })
+            
+            total_per_monument[true_monument_id] = total_per_monument.get(true_monument_id, 0) + 1
+            if pred_id == true_monument_id:
+                correct_total += 1
+                correct_per_monument[true_monument_id] = correct_per_monument.get(true_monument_id, 0) + 1
+                sum_distance_correct += distance
+                
+        except Exception as e:
+            print(f"Erreur lors du test de {img_path}: {e}")
+            
+    timestamp_str = datetime.now().strftime("%m%d_%H%M%S")
+    result_filename = eval_dir / f"result_{timestamp_str}.json"
+    
+    with open(result_filename, "w", encoding="utf-8") as f:
+        json.dump(results, f, ensure_ascii=False, indent=2)
+        
+    print(f"\n--- 4. Bilan de l'évaluation ---")
+    print(f"Résultats détaillés sauvegardés dans : {result_filename}")
+    
+    if total_test > 0:
+        accuracy = (correct_total / total_test) * 100
+    else:
+        accuracy = 0.0
+        
+    avg_distance = sum_distance_correct / correct_total if correct_total > 0 else 0.0
+    
+    bilan_lines = []
+    bilan_lines.append(f"Date de l'évaluation : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    bilan_lines.append(f"Paramètres : proportion={proportion}%, augmentation={do_augmentation}, patch={do_patch}, filter_gps={filter_gps}")
+    bilan_lines.append(f"Reconnaissances correctes totales : {correct_total} / {total_test} ({accuracy:.2f}%)")
+    bilan_lines.append(f"Score moyen de distance (bons résultats) : {avg_distance:.4f}")
+    bilan_lines.append("Reconnaissances correctes par monument :")
+    for m_id, t_count in total_per_monument.items():
+        c_count = correct_per_monument.get(m_id, 0)
+        acc = (c_count / t_count) * 100 if t_count > 0 else 0.0
+        bilan_lines.append(f"  - {m_id} : {c_count} / {t_count} ({acc:.2f}%)")
+        
+    bilan_text = "\n".join(bilan_lines)
+    print("\n" + bilan_text)
+    
+    logs_filename = eval_dir / "logs.txt"
+    with open(logs_filename, "a", encoding="utf-8") as f:
+        f.write("\n" + "="*50 + "\n")
+        f.write(bilan_text)
+        
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--config", required=True)
+    parser = argparse.ArgumentParser(description="Évaluation du modèle sur un dataset d'images.")
+    parser.add_argument("data_src", type=str, help="Chemin vers le dossier source (avec sous-dossiers par monument).")
+    parser.add_argument("--proportion", type=int, default=80, help="Pourcentage d'images pour la base vectorielle (défaut: 80).")
+    parser.add_argument("--augmentation", action="store_true", help="Active l'augmentation pour l'ingestion (défaut: false).")
+    parser.add_argument("--patch", action="store_true", help="Active le découpage en patchs pour l'ingestion (défaut: false).")
+    parser.add_argument("--filter-gps", action="store_true", help="Active le filtrage GPS lors du test (défaut: false).")
+    
     args = parser.parse_args()
-
-    config = load_config(args.config)
-    rows = evaluate(config)
-
-    save_csv(rows, config["output"]["results_csv"])
-    print_summary(rows)
-
+    
+    evaluate(
+        Path(args.data_src),
+        args.proportion,
+        args.augmentation,
+        args.patch,
+        args.filter_gps
+    )
 
 if __name__ == "__main__":
     main()

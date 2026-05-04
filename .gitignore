@@ -7,6 +7,7 @@ data_lyon/
 data/raw
 data/augmented
 embeddings/
+backend/embeddings/
 
 # Python virtual environments
 .venv/
@@ -29,6 +30,16 @@ dist/
 node_modules/
 .expo/
 web-build/
+package-lock.json
+npm-shrinkwrap.json
+yarn.lock
+pnpm-lock.yaml
+
+# Generated binary/data artifacts
+*.bin
+*.sqlite
+*.sqlite3
+*.db
 
 # Logs and local environment files
 *.log
