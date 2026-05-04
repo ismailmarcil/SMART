@@ -1,0 +1,99 @@
+"""
+app/recognition.py — Logique métier pour la reconnaissance.
+"""
+
+import base64
+import io
+import json
+import os
+import logging
+from pathlib import Path
+from PIL import Image
+from fastapi import HTTPException
+
+from app.model import embed_image
+from app.retrieval import search
+
+logger = logging.getLogger(__name__)
+
+CONFIDENCE_THRESHOLD = float(os.getenv("CONFIDENCE_THRESHOLD", "0.85"))
+MONUMENTS_PATH = Path(__file__).resolve().parent.parent / "monuments.json"
+
+with open(MONUMENTS_PATH) as f:
+    MONUMENTS: dict = json.load(f)
+
+
+def process_recognition(req, filter_gps: bool = True):
+    """
+    Exécute le traitement de reconnaissance d'image.
+    
+    Paramètres:
+    - req: app.api.RecognizeRequest, la requête contenant l'image et le GPS
+    - filter_gps: bool, active ou non le filtrage par GPS dans ChromaDB
+    
+    Retourne:
+    - response: app.api.RecognizeResponse, la réponse formatée
+    """
+    from app.api import RecognizeResponse, MonumentGPS
+
+    # Étape 1 : Décodage de l'image base64 → PIL Image
+    try:
+        image_bytes = base64.b64decode(req.image)
+        image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+    except Exception as e:
+        logger.warning("Image non décodable : %s", e)
+        raise HTTPException(
+            status_code=422,
+            detail={"error": "invalid_image", "detail": str(e)},
+        )
+
+    # Étape 2 : Extraction de l'embedding via DINOv2
+    try:
+        embedding = embed_image(image)
+    except Exception as e:
+        logger.error("Erreur lors de l'extraction de l'embedding: %s", e)
+        raise HTTPException(status_code=500, detail="Error generating embedding")
+
+    # Étape 3 : Recherche par similarité dans ChromaDB
+    try:
+        result = search(embedding, lat=req.gps.lat, lon=req.gps.lon, filter_bool=filter_gps)
+    except RuntimeError as e:
+        logger.error("ChromaDB error: %s", e)
+        raise HTTPException(status_code=503, detail=str(e))
+    except Exception as e:
+        logger.error("Erreur lors de la recherche: %s", e)
+        raise HTTPException(status_code=500, detail="Error during similarity search")
+
+    # Étape 4 : Enrichissement avec les métadonnées
+    monument_id = result["monument_id"]
+    score = result["score"]
+    monument = MONUMENTS.get(monument_id) if monument_id else None
+
+    if monument is None and monument_id is not None:
+        logger.warning(f"Monument ID '{monument_id}' non trouvé dans monuments.json")
+
+    # Étape 5 : Application du seuil de confiance
+    recognized = (score >= CONFIDENCE_THRESHOLD) and (monument is not None)
+
+    # Étape 6 : Construction de la réponse
+    if recognized:
+        return RecognizeResponse(
+            recognized=True,
+            label=monument.get("name"),
+            description=monument.get("description"),
+            confidence=score,
+            monument_id=monument_id,
+            monument_gps=MonumentGPS(
+                lat=monument.get("gps", {}).get("lat", 0.0),
+                lon=monument.get("gps", {}).get("lng", 0.0)
+            ),
+        )
+    else:
+        return RecognizeResponse(
+            recognized=False,
+            label=None,
+            description=None,
+            confidence=score,
+            monument_id=None,
+            monument_gps=None,
+        )

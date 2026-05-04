@@ -42,7 +42,7 @@ def get_nearby_ids(collection: chromadb.Collection, lat: float, lon: float) -> l
     return nearby
 
 
-def search(embedding: np.ndarray, lat: float, lon: float, top_k: int = 1) -> dict:
+def search(embedding: np.ndarray, lat: float, lon: float, top_k: int = 1, filter_bool: bool = True) -> dict:
     #ToDo : éventuellement récupérer que la collection centrée sur les coordonnées GPS
     # - traitement éventuellement fait en amont au démarrage de l'application par user
     collection = get_collection()
@@ -51,16 +51,21 @@ def search(embedding: np.ndarray, lat: float, lon: float, top_k: int = 1) -> dic
         raise RuntimeError("ChromaDB collection is empty. Please run build_index.py first.")
         
     # Filtre GPS
-    nearby_ids = get_nearby_ids(collection, lat, lon)
-    if not nearby_ids:
-        return {"monument_id": None, "score": 0.0}
+    if filter_bool:
+        nearby_ids = get_nearby_ids(collection, lat, lon)
+        if not nearby_ids:
+            return {"monument_id": None, "score": 0.0}
 
-
-    results = collection.query(
-        query_embeddings=[embedding.tolist()],
-        where={"monument_id": {"$in": nearby_ids}},
-        n_results=min(top_k, len(nearby_ids))
-    )
+        results = collection.query(
+            query_embeddings=[embedding.tolist()],
+            where={"monument_id": {"$in": nearby_ids}},
+            n_results=min(top_k, len(nearby_ids))
+        )
+    else:
+        results = collection.query(
+            query_embeddings=[embedding.tolist()],
+            n_results=top_k
+        )
     if not results['ids'] or not results['ids'][0]:
         return {"monument_id": None, "score": 0.0}
         
