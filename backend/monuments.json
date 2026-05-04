@@ -102,5 +102,118 @@
       "lat": 45.782468,
       "lng": 4.872053
     }
+  }, 
+  "Bat_IF": {
+    "name": "Bâtiment IF",
+    "description": "Bâtiment du département Informatique sur le campus de la Doua",
+    "gps": {
+      "lat": 45.782468,
+      "lng": 4.872053
+    }
+  }, 
+  "Bat_GE": {
+    "name": "Bâtiment GE",
+    "description": "Bâtiment du département Génie Électrique sur le campus de la Doua",
+    "gps": {
+      "lat": 45.782468,
+      "lng": 4.872053
+    }
+  }, 
+  "Bat_BS": {
+    "name": "Bâtiment BS",
+    "description": "Bâtiment du département Biosciences sur le campus de la Doua",
+    "gps": {
+      "lat": 45.782468,
+      "lng": 4.872053
+    }
+  }, 
+  "Bat_GI": {
+    "name": "Bâtiment GI",
+    "description": "Bâtiment du département Génie Industriel sur le campus de la Doua",
+    "gps": {
+      "lat": 45.782468,
+      "lng": 4.872053
+    }
+  }, 
+  "Bat_GCU": {
+    "name": "Bâtiment GCU",
+    "description": "Bâtiment du département Génie Civil et Urbanisme sur le campus de la Doua",
+    "gps": {
+      "lat": 45.782468,
+      "lng": 4.872053
+    }
+  }, 
+  "Bat_GEN": {
+    "name": "Bâtiment GEN",
+    "description": "Bâtiment du département Génie Environnemental sur le campus de la Doua",
+    "gps": {
+      "lat": 45.782468,
+      "lng": 4.872053
+    }
+  }, 
+  "Bat_GM": {
+    "name": "Bâtiment GM",
+    "description": "Bâtiment du département Génie Mécanique sur le campus de la Doua",
+    "gps": {
+      "lat": 45.78305137039191,
+      "lng":  4.876742154140285
+    }
+  }, 
+  "Bat_TC": {
+    "name": "Bâtiment TC",
+    "description": "Bâtiment du département Télécommunications sur le campus de la Doua",
+    "gps": {
+      "lat": 45.783816091056664,
+      "lng": 4.872704700731747
+    }
+  }, 
+  "Bat_Humas": {
+    "name": "Bâtiment Humas",
+    "description": "Bâtiment des Humanités sur le campus de la Doua",
+    "gps": {
+      "lat": 45.78350329075663, 
+      "lng": 4.874259707546786
+    }
+  }, 
+  "Rotonde": {
+    "name": "Bâtiment Rotonde",
+    "description": "Bâtiment de la Rotonde sur le campus de la Doua",
+    "gps": {
+      "lat": 45.78397380255813, 
+      "lng": 4.874298139616521
+    }
+  }, 
+  "BMC": {
+    "name": "Bibliothèque Marie Curie",
+    "description": "Bibliothèque Marie Curie sur le campus de la Doua",
+    "gps": {
+      "lat": 45.78254134686083, 
+      "lng": 4.876804456985851
+    }
+  }, 
+  "Gymnase_Piscine": {
+    "name": "Bâtiment Gymnase Piscine",
+    "description": "Gymnase C de l'INSA Lyon sur le campus de la Doua",
+    "gps": {
+      "lat": 45.78409583428981, 
+      "lng": 4.87741936984556
+    }
+  }, 
+  "RI": {
+    "name": "Restaurant INSA",
+    "description": "Restaurant INSA sur le campus de la Doua",
+    "gps": {
+      "lat": 45.78116401148987, 
+      "lng": 4.873522579052612
+    }
+  }, 
+  "Amphi_Seguin": {
+    "name": "Amphi Marc Seguin",
+    "description": "Amphithéatre Marc Seguin sur le campus de la Doua",
+    "gps": {
+      "lat": 45.78242136388065,
+      "lng": 4.875751282838402
+    }
   }
+
 }
