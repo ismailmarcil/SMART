@@ -65,6 +65,15 @@ def evaluate(data_src: Path, proportion: int, do_augmentation: bool, do_patch: b
         random.shuffle(all_images)
         nb_train = int(len(all_images) * (proportion / 100.0))
         
+        # Fallback : au moins 1 image en base, et au moins 1 image en test (si possible)
+        if len(all_images) > 1:
+            if nb_train == 0:
+                nb_train = 1
+            elif nb_train == len(all_images):
+                nb_train = len(all_images) - 1
+        else:
+            nb_train = 1 # Si 1 seule image, elle va dans la base vectorielle
+            
         train_list = all_images[:nb_train]
         test_list = all_images[nb_train:]
         
