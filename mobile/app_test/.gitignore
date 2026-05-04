@@ -42,7 +42,7 @@ app-example
 /ios
 /android
 
-*.json
+package-lock.json
 
 .venv/
 venv/
