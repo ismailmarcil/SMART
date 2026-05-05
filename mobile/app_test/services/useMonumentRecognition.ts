@@ -105,18 +105,26 @@ export function useMonumentRecognition({
         height: processed.height,
         timestamp: new Date().toISOString(),
       });
-      setLastElapsed(Date.now() - start);
-      console.log('⏱️ [Recognition] Temps de réponse:', lastElapsed, 'ms');
+      const elapsed = Date.now() - start;
+      setLastElapsed(elapsed);
+      console.log('⏱️ [Recognition] Temps de réponse:', elapsed, 'ms');
       // Ecrire le temps de réponse dans le fichier texte ../logs/processTime.txt
       const logEntry = JSON.stringify({
         recognized: result?.recognized ?? false,
-        timeResponse: lastElapsed,
+        timeResponse: elapsed,
       }) + '\n';
 
+      const logsDir = FileSystem.documentDirectory + 'logs/';
+      const logFile = logsDir + 'processTime.json';
+      await FileSystem.makeDirectoryAsync(logsDir, { intermediates: true });
+      const logInfo = await FileSystem.getInfoAsync(logFile);
+      const previousLogs = logInfo.exists
+        ? await FileSystem.readAsStringAsync(logFile, { encoding: FileSystem.EncodingType.UTF8 })
+        : '';
       await FileSystem.writeAsStringAsync(
-        FileSystem.documentDirectory + '../logs/processTime.json',
-        logEntry,
-        { encoding: FileSystem.EncodingType.UTF8, append: true }
+        logFile,
+        previousLogs + logEntry,
+        { encoding: FileSystem.EncodingType.UTF8 }
       );
       console.log('✅ [Recognition] Réponse reçue:', result);
 
