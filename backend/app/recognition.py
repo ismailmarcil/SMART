@@ -12,7 +12,8 @@ from PIL import Image
 from fastapi import HTTPException
 
 from app.model import embed_image
-from app.retrieval import search
+from app.retrieval import search, get_collection
+from app.performance import PerformanceTracker
 
 logger = logging.getLogger(__name__)
 
@@ -35,11 +36,17 @@ def process_recognition(req, filter_gps: bool = True):
     - response: app.api.RecognizeResponse, la réponse formatée
     """
     from app.api import RecognizeResponse, MonumentGPS
+    
+    # Initialiser le tracker de performance
+    collection = get_collection()
+    db_size = collection.count()
+    tracker = PerformanceTracker(gps_enabled=filter_gps, db_size=db_size)
 
     # Étape 1 : Décodage de l'image base64 → PIL Image
     try:
-        image_bytes = base64.b64decode(req.image)
-        image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+        with tracker.step("image_decode"):
+            image_bytes = base64.b64decode(req.image)
+            image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
     except Exception as e:
         logger.warning("Image non décodable : %s", e)
         raise HTTPException(
@@ -49,14 +56,19 @@ def process_recognition(req, filter_gps: bool = True):
 
     # Étape 2 : Extraction de l'embedding via DINOv2
     try:
-        embedding = embed_image(image)
+        with tracker.step("embedding"):
+            embedding = embed_image(image)
     except Exception as e:
         logger.error("Erreur lors de l'extraction de l'embedding: %s", e)
         raise HTTPException(status_code=500, detail="Error generating embedding")
 
     # Étape 3 : Recherche par similarité dans ChromaDB
     try:
-        result = search(embedding, lat=req.gps.lat, lon=req.gps.lon, filter_bool=filter_gps)
+        with tracker.step("retrieval_search"):
+            # Si pas de GPS, utiliser des coordonnées par défaut (0, 0)
+            lat = req.gps.lat if req.gps else 0.0
+            lon = req.gps.lon if req.gps else 0.0
+            result = search(embedding, lat=lat, lon=lon, filter_bool=filter_gps)
     except RuntimeError as e:
         logger.error("ChromaDB error: %s", e)
         raise HTTPException(status_code=503, detail=str(e))
@@ -65,35 +77,41 @@ def process_recognition(req, filter_gps: bool = True):
         raise HTTPException(status_code=500, detail="Error during similarity search")
 
     # Étape 4 : Enrichissement avec les métadonnées
-    monument_id = result["monument_id"]
-    score = result["score"]
-    monument = MONUMENTS.get(monument_id) if monument_id else None
+    with tracker.step("metadata_enrichment"):
+        monument_id = result["monument_id"]
+        score = result["score"]
+        monument = MONUMENTS.get(monument_id) if monument_id else None
 
-    if monument is None and monument_id is not None:
-        logger.warning(f"Monument ID '{monument_id}' non trouvé dans monuments.json")
+        if monument is None and monument_id is not None:
+            logger.warning(f"Monument ID '{monument_id}' non trouvé dans monuments.json")
 
-    # Étape 5 : Application du seuil de confiance
-    recognized = (score >= CONFIDENCE_THRESHOLD) and (monument is not None)
+    # Étape 5 : Application du seuil de confiance et construction de la réponse
+    with tracker.step("result_formatting"):
+        recognized = (score >= CONFIDENCE_THRESHOLD) and (monument is not None)
 
-    # Étape 6 : Construction de la réponse
-    if recognized:
-        return RecognizeResponse(
-            recognized=True,
-            label=monument.get("name"),
-            description=monument.get("description"),
-            confidence=score,
-            monument_id=monument_id,
-            monument_gps=MonumentGPS(
-                lat=monument.get("gps", {}).get("lat", 0.0),
-                lon=monument.get("gps", {}).get("lng", 0.0)
-            ),
-        )
-    else:
-        return RecognizeResponse(
-            recognized=False,
-            label=None,
-            description=None,
-            confidence=score,
-            monument_id=None,
-            monument_gps=None,
-        )
+        if recognized:
+            response = RecognizeResponse(
+                recognized=True,
+                label=monument.get("name"),
+                description=monument.get("description"),
+                confidence=score,
+                monument_id=monument_id,
+                monument_gps=MonumentGPS(
+                    lat=monument.get("gps", {}).get("lat", 0.0),
+                    lon=monument.get("gps", {}).get("lng", 0.0)
+                ),
+            )
+        else:
+            response = RecognizeResponse(
+                recognized=False,
+                label=None,
+                description=None,
+                confidence=score,
+                monument_id=None,
+                monument_gps=None,
+            )
+    
+    # Finaliser le tracking et afficher le rapport
+    tracker.finalize()
+    
+    return response
