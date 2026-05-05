@@ -1,22 +1,23 @@
 ﻿/**
  * Role du fichier :
- * - Definit l'ecran principal de l'application.
+ * - Definit l'ecran principal de reconnaissance automatique de monuments.
  *
  * Entrees :
  * - Permissions camera via expo-camera.
  * - Position GPS fournie par useLocation.
- * - Etat de reconnaissance fourni par useMonumentRecognition.
+ * - Service de reconnaissance automatique useMonumentRecognition.
  *
  * Sorties :
- * - Vue camera avec cadre de vise et instructions.
- * - Vue resultat avec nom, photo et description du monument reconnu.
+ * - Interface camera avec reconnaissance continue automatique.
+ * - Affichage du monument reconnu avec label, image et description.
+ * - Possibilite de relancer une nouvelle reconnaissance.
  *
  * Role precis :
- * - Affiche uniquement l'interface utilisateur.
- * - Ne contient aucune logique metier (prise de photo, traitement image,
- *   envoi backend) : tout est delegue a useMonumentRecognition.
+ * - Lance automatiquement la reconnaissance au demarrage.
+ * - Prend des photos a intervalles reguliers et les envoie au backend.
+ * - Arrete automatiquement a la premiere reconnaissance reussie.
+ * - Permet de relancer manuellement pour identifier un nouveau monument.
  */
-
 
 import { useRef } from 'react';
 import { CameraView, useCameraPermissions } from 'expo-camera';
