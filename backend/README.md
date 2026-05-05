@@ -95,4 +95,20 @@ python evaluation/evaluate.py data_lyon --proportion 70 --augmentation --patch -
 - `--augmentation_test` : applique des augmentations (rotation, zoom) aux images de test avant la reconnaissance (désactivé par défaut).
 - `--save-output-dir` : sauvegarde les images générées pendant l'évaluation dans un sous-dossier (avec structure `database` et `tests`). Les images non reconnues sont préfixées par `X_`.
 
-Les résultats détaillés (vrai monument vs prédit) de chaque exécution sont enregistrés sous la forme `evaluation/result_MMDD_HHMMSS.json`. Un résumé est également ajouté au fichier `evaluation/logs.txt`.
+Les résultats détaillés (vrai monument vs prédit) de chaque exécution sont enregistrés sous la forme `evaluation/results/result_MMDD_HHMMSS.json`. Un résumé est également ajouté au fichier `evaluation/logs.txt`.
+
+### Visualisation des résultats
+
+Le script `visualize.py` permet de générer des graphiques d'analyse à partir d'un fichier de résultats détaillé (`--detailed-eval` requis lors de l'évaluation). 
+
+```bash
+# Générer les graphiques pour un fichier de résultat spécifique
+python evaluation/visualize.py result_0504_101555.json
+```
+
+Il crée un sous-dossier `evaluation/graphs/graph_TIMESTAMP/` contenant :
+1. L'histogramme des scores (reconnaissance vs non-reconnaissance) avec leurs moyennes.
+2. La matrice de confusion du Top-1.
+3. La précision Top-1 par monument.
+4. La courbe de croissance de l'accuracy en fonction du Top-K.
+5. La distribution (boxplot) des scores corrects par monument.

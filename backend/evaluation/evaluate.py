@@ -277,7 +277,7 @@ def evaluate(data_src: Path, proportion: int, do_augmentation: bool, do_patch: b
             print(f"Erreur lors du test de {img_path}: {e}")
             
     timestamp_str = datetime.now().strftime("%m%d_%H%M%S")
-    result_filename = eval_dir / f"result_{timestamp_str}.json"
+    result_filename = eval_dir / f"results/result_{timestamp_str}.json"
     
     with open(result_filename, "w", encoding="utf-8") as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
