@@ -53,7 +53,13 @@ export default function CameraScreen() {
         });
         setApiResponse(result);
       } catch (err: any) {
-        setApiError(err);
+        console.log('ERR name:', err?.name);
+        console.log('ERR message:', err?.message);
+        console.log('ERR full:', JSON.stringify(err));
+        setApiError({
+          message: err?.message ?? 'Erreur inconnue',
+          name: err?.name,
+        });
       } finally {
         setIsSending(false);
       }
@@ -79,7 +85,6 @@ export default function CameraScreen() {
     );
   }
 
-  // Remplacement du bloc if (processedImage) { return (...) }
   if (processedImage) {
     const recognized = apiResponse?.recognized;
     const label      = apiResponse?.label;
@@ -90,7 +95,7 @@ export default function CameraScreen() {
       <ScrollView 
         style={styles.container} 
         contentContainerStyle={styles.scrollContent}
-        centerContent={true}   // 👈
+        centerContent={true}  
     >
         {/* Label + confidence */}
         <View style={styles.labelContainer}>
@@ -116,6 +121,14 @@ export default function CameraScreen() {
         {!isSending && recognized && description && (
           <View style={styles.descriptionContainer}>
             <Text style={styles.descriptionText}>{description}</Text>
+          </View>
+        )}
+        {apiError && (
+          <View style={styles.errorOverlay}>
+            <Text style={styles.errorText}>Erreur connexion</Text>
+            <Text style={styles.errorDetail}>
+              {apiError?.message ?? apiError?.error ?? JSON.stringify(apiError)}
+            </Text>
           </View>
         )}
 
