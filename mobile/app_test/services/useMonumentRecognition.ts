@@ -21,6 +21,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { sendToBackend, GpsData } from './apiClient';
 import { processPhoto } from './imageProcessing';
+import * as FileSystem from 'expo-file-system/legacy';
 
 export type RecognitionState = 'idle' | 'scanning' | 'recognized';
 
@@ -104,8 +105,19 @@ export function useMonumentRecognition({
         height: processed.height,
         timestamp: new Date().toISOString(),
       });
-      console.log('⏱️ [Recognition] Temps de réponse:', Date.now() - start, 'ms');
       setLastElapsed(Date.now() - start);
+      console.log('⏱️ [Recognition] Temps de réponse:', lastElapsed, 'ms');
+      // Ecrire le temps de réponse dans le fichier texte ../logs/processTime.txt
+      const logEntry = JSON.stringify({
+        recognized: result?.recognized ?? false,
+        timeResponse: lastElapsed,
+      }) + '\n';
+
+      await FileSystem.writeAsStringAsync(
+        FileSystem.documentDirectory + '../logs/processTime.json',
+        logEntry,
+        { encoding: FileSystem.EncodingType.UTF8, append: true }
+      );
 
       console.log('✅ [Recognition] Réponse reçue:', result);
 
