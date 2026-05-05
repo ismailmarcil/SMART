@@ -37,36 +37,62 @@ export async function sendToBackend(payload: SendPayload): Promise<any> {
   const timeoutId = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
 
   try {
+    // Construire le body : n'inclure GPS que si les coordonnées sont disponibles
+    const body: any = {
+      image: payload.base64,
+      metadata: {
+        timestamp: payload.timestamp,
+        image_width: payload.width,
+        image_height: payload.height,
+      },
+    };
+
+    // Ajouter GPS seulement si lat et lon sont disponibles (pas null)
+    if (payload.gps.lat !== null && payload.gps.lon !== null) {
+      body.gps = {
+        lat: payload.gps.lat,
+        lon: payload.gps.lon,
+        accuracy_m: payload.gps.accuracy_m,
+      };
+      console.log('📍 [apiClient] GPS inclus:', body.gps);
+    } else {
+      console.log('⚠️ [apiClient] GPS non disponible, envoi sans coordonnées');
+    }
+
+    console.log('📤 [apiClient] Envoi vers:', API_URL);
+    console.log('📤 [apiClient] Taille base64:', payload.base64.length);
+
     const response = await fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        image: payload.base64,
-        gps: payload.gps,
-        metadata: {
-          timestamp: payload.timestamp,
-          image_width: payload.width,
-          image_height: payload.height,
-        },
-      }),
+      body: JSON.stringify(body),
       signal: controller.signal,
     });
 
+    clearTimeout(timeoutId);
+
+    console.log('✅ [apiClient] Réponse HTTP status:', response.status);
+
     const result = await response.json();
+    console.log('✅ [apiClient] Réponse JSON:', result);
+
     if (!response.ok) throw result;
 
     return result;
   } catch (err: any) {
+    clearTimeout(timeoutId);
+
     if (err?.name === 'AbortError') {
-      throw {
+      const timeoutError = {
         name: 'TimeoutError',
         message: `Le backend n'a pas repondu apres ${Math.round(API_TIMEOUT_MS / 1000)} s`,
         url: API_URL,
       };
+      console.error('❌ [apiClient] Timeout:', timeoutError);
+      throw timeoutError;
     }
 
+    console.error('❌ [apiClient] Erreur:', err);
     throw err;
-  } finally {
-    clearTimeout(timeoutId);
   }
 }

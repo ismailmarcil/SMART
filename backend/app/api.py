@@ -63,5 +63,5 @@ async def recognize(req: RecognizeRequest):
     et retourne le bâtiment reconnu (ou `recognized: false`).
     Si les coordonnées GPS ne sont pas fournies, le filtrage GPS est désactivé.
     """
-    filter_gps = req.gps is not None #True si fournie, False sinon
+    filter_gps = False #req.gps is not None #True si fournie, False sinon
     return process_recognition(req, filter_gps=filter_gps)
