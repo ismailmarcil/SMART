@@ -23,6 +23,7 @@ import { useRef } from 'react';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { Button, Image, Platform, StyleSheet, ScrollView, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient'; // npx expo install expo-linear-gradient
+import { GestureHandlerRootView, PinchGestureHandler } from 'react-native-gesture-handler';
 
 import { SQUARE_SCREEN_SIZE } from '../../constants/config';
 import { useLocation } from '../../services/useLocation';
@@ -39,6 +40,9 @@ export default function CameraScreen() {
     lastError,
     isProcessing,
     restartRecognition,
+    zoom,           
+    onPinchStart,   
+    onPinchUpdate,  
   } = useMonumentRecognition({
     cameraRef,
     currentLocation,
@@ -126,56 +130,64 @@ export default function CameraScreen() {
 
   // ── PAGE CAMÉRA ────────────────────────────────────────────────────────────
   return (
-    <View style={styles.container}>
-      <CameraView ref={cameraRef} style={styles.camera} />
+    <GestureHandlerRootView style={styles.container}>
+      <PinchGestureHandler
+        onActivated={() => onPinchStart()}
+        onGestureEvent={(e) => onPinchUpdate(e.nativeEvent.scale)}
+      >
+        <View style={styles.container}>
+          <CameraView ref={cameraRef} style={styles.camera} zoom={zoom}/>
 
-      {/* 1. Suppression infoOverlay — GPS retiré */}
+          {/* 1. Suppression infoOverlay — GPS retiré */}
 
-      {/* 3. Logo en haut à gauche */}
-      <View style={styles.cameraHeader}>
-        <Image
-          source={require('../../assets/images/logo.png')}
-          style={styles.logo}
-        />
-      </View>
-
-      {/* 2. Cadre avec coins arrondis */}
-      <View style={styles.overlay}>
-        <View style={styles.squareCornerWrapper}>
-          {/* Coin haut gauche */}
-          <View style={[styles.corner, styles.cornerTL]} />
-          {/* Coin haut droite */}
-          <View style={[styles.corner, styles.cornerTR]} />
-          {/* Coin bas gauche */}
-          <View style={[styles.corner, styles.cornerBL]} />
-          {/* Coin bas droite */}
-          <View style={[styles.corner, styles.cornerBR]} />
-        </View>
-      </View>
-
-      {/* 4. Instructions sous le carré */}
-      <View style={styles.instructionsOverlay}>
-        {isProcessing ? (
-          <View style={styles.analysingBadge}>
-            <Text style={styles.analysingText}>⏳ Analyse en cours...</Text>
+          {/* 3. Logo en haut à gauche */}
+          <View style={styles.cameraHeader}>
+            <Image
+              source={require('../../assets/images/logo.png')}
+              style={styles.logo}
+            />
           </View>
-        ) : (
-          <>
-            <Text style={styles.instructionsText}>Cadrez le monument</Text>
-            <Text style={styles.instructionsSubtext}>
-              La reconnaissance démarre automatiquement
-            </Text>
-          </>
-        )}
-      </View>
 
-      {/* Erreurs */}
-      {lastError && (
-        <View style={styles.errorOverlay}>
-          <Text style={styles.errorText}>⚠️ Erreur de connexion</Text>
+          {/* 2. Cadre avec coins arrondis */}
+          <View style={styles.overlay}>
+            <View style={styles.squareCornerWrapper}>
+              {/* Coin haut gauche */}
+              <View style={[styles.corner, styles.cornerTL]} />
+              {/* Coin haut droite */}
+              <View style={[styles.corner, styles.cornerTR]} />
+              {/* Coin bas gauche */}
+              <View style={[styles.corner, styles.cornerBL]} />
+              {/* Coin bas droite */}
+              <View style={[styles.corner, styles.cornerBR]} />
+            </View>
+          </View>
+
+          {/* 4. Instructions sous le carré */}
+          <View style={styles.instructionsOverlay}>
+            {isProcessing ? (
+              <View style={styles.analysingBadge}>
+                <Text style={styles.analysingText}>⏳ Analyse en cours...</Text>
+              </View>
+            ) : (
+              <>
+                <Text style={styles.instructionsText}>Cadrez le monument</Text>
+                <Text style={styles.instructionsSubtext}>
+                  La reconnaissance démarre automatiquement
+                </Text>
+              </>
+            )}
+          </View>
+
+          {/* Erreurs */}
+          {lastError && (
+            <View style={styles.errorOverlay}>
+              <Text style={styles.errorText}>⚠️ Erreur de connexion</Text>
+            </View>
+          )}
         </View>
-      )}
-    </View>
+      </PinchGestureHandler>
+    </GestureHandlerRootView>
+
   );
 }
 
