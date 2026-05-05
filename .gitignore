@@ -8,6 +8,7 @@ data/raw
 data/augmented
 embeddings/
 backend/embeddings/
+chroma.sqlite3
 
 # Python virtual environments
 .venv/

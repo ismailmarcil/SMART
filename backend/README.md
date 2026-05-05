@@ -89,5 +89,10 @@ python evaluation/evaluate.py data_lyon --proportion 70 --augmentation --patch -
 - `--augmentation` : génère des rotations et zooms lors de l'ingestion.
 - `--patch` : découpe les images en grille 3x3 lors de l'ingestion.
 - `--filter-gps` : simule le filtrage par GPS lors de l'évaluation (désactivé par défaut).
+- `--detailed-eval` : active l'évaluation détaillée qui enregistre les `top_k` résultats pour chaque test (désactivé par défaut).
+- `--top_k` : nombre de résultats à récupérer pour `--detailed-eval` (défaut 1).
+- `--patch_test` : découpe les images de test en patch 3x3 et teste chaque patch individuellement (désactivé par défaut).
+- `--augmentation_test` : applique des augmentations (rotation, zoom) aux images de test avant la reconnaissance (désactivé par défaut).
+- `--save-output-dir` : sauvegarde les images générées pendant l'évaluation dans un sous-dossier (avec structure `database` et `tests`). Les images non reconnues sont préfixées par `X_`.
 
 Les résultats détaillés (vrai monument vs prédit) de chaque exécution sont enregistrés sous la forme `evaluation/result_MMDD_HHMMSS.json`. Un résumé est également ajouté au fichier `evaluation/logs.txt`.

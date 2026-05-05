@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Role du fichier :
  * - Definit l'ecran principal de reconnaissance automatique de monuments.
  *

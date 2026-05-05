@@ -17,10 +17,10 @@ base_dir = Path(__file__).resolve().parent.parent
 sys.path.append(str(base_dir))
 
 from app.model import embed_image
-from app.retrieval import add_embeddings, reset_db, search
+from app.retrieval import add_embeddings, reset_db, search, search_detailed
 from data_pipeline.ingest_data import create_augmentations, create_patches
 
-def evaluate(data_src: Path, proportion: int, do_augmentation: bool, do_patch: bool, filter_gps: bool):
+def evaluate(data_src: Path, proportion: int, do_augmentation: bool, do_patch: bool, filter_gps: bool, detailed_eval: bool = False, top_k: int = 1, patch_test: bool = False, augmentation_test: bool = False, save_output_dir: str = None):
     """
     Exécute le processus d'évaluation du modèle de reconnaissance.
     """
@@ -37,6 +37,20 @@ def evaluate(data_src: Path, proportion: int, do_augmentation: bool, do_patch: b
         
     print("--- 1. Réinitialisation de la base vectorielle ---")
     reset_db()
+    
+    save_dir = None
+    if save_output_dir is not None:
+        if save_output_dir == "DEFAULT":
+            timestamp_str = datetime.now().strftime("%Y%m%d_%H%M%S")
+            save_dir = base_dir / "data" / "augmented" / timestamp_str
+        else:
+            save_dir = Path(save_output_dir)
+            
+        for category in ["database", "tests"]:
+            (save_dir / category / "format").mkdir(parents=True, exist_ok=True)
+            (save_dir / category / "augmented").mkdir(parents=True, exist_ok=True)
+            (save_dir / category / "patch").mkdir(parents=True, exist_ok=True)
+        print(f"Sauvegarde des images activée dans : {save_dir}")
     
     print("\n--- 2. Préparation et Ingestion des données ---")
     
@@ -85,8 +99,14 @@ def evaluate(data_src: Path, proportion: int, do_augmentation: bool, do_patch: b
                 with Image.open(img_path) as original_img:
                     original_img = original_img.convert("RGB")
                     
+                    if save_dir:
+                        original_img.save(save_dir / "database" / "format" / f"{monument_id}_{img_path.stem}.jpg", "JPEG", quality=95)
+                        
                     if do_augmentation:
                         variations = create_augmentations(original_img)
+                        if save_dir:
+                            for v_suff, v_img in variations.items():
+                                v_img.save(save_dir / "database" / "augmented" / f"{monument_id}_{img_path.stem}_{v_suff}.jpg", "JPEG", quality=95)
                     else:
                         variations = {"orig": original_img}
                         
@@ -97,6 +117,8 @@ def evaluate(data_src: Path, proportion: int, do_augmentation: bool, do_patch: b
                             for patch_suffix, patch_img in patches.items():
                                 final_suffix = f"{var_suffix}_{patch_suffix}"
                                 final_images[final_suffix] = patch_img
+                                if save_dir:
+                                    patch_img.save(save_dir / "database" / "patch" / f"{monument_id}_{img_path.stem}_{final_suffix}.jpg", "JPEG", quality=95)
                     else:
                         final_images = variations
                         
@@ -131,46 +153,126 @@ def evaluate(data_src: Path, proportion: int, do_augmentation: bool, do_patch: b
     
     results = []
     correct_total = 0
-    total_test = len(test_images)
+    total_test = 0
     correct_per_monument = {}
     total_per_monument = {}
     sum_distance_correct = 0.0
     
+    # Variables pour --detailed-eval
+    sum_first_correct_score = 0.0
+    count_first_correct = 0
+    sum_first_incorrect_score = 0.0
+    count_first_incorrect = 0
+    
     for img_path, true_monument_id, lat, lng in tqdm(test_images, desc="Test des images"):
         try:
-            with Image.open(img_path) as img:
-                img = img.convert("RGB")
-                embedding = embed_image(img)
+            with Image.open(img_path) as original_img:
+                original_img = original_img.convert("RGB")
                 
-            # Pour l'évaluation, si on filtre par GPS, on utilise les vraies coordonnées du monument
-            # Cela simule le fait que l'utilisateur est devant le monument
-            res = search(embedding, lat, lng, top_k=1, filter_bool=filter_gps)
-            
-            pred_id = res.get("monument_id")
-            score = res.get("score", 0.0)
-            # Retrouver la distance à partir du score : score = 1.0 - (distance / 2.0)
-            distance = (1.0 - score) * 2.0 
-            
-            true_label = monuments_data.get(true_monument_id, {}).get("nom", true_monument_id)
-            
-            results.append({
-                "test_image": img_path.name,
-                "true_monument": {
-                    "id": true_monument_id,
-                    "label": true_label
-                },
-                "recognized_monument": {
-                    "id": pred_id,
-                    "score": score
-                }
-            })
-            
-            total_per_monument[true_monument_id] = total_per_monument.get(true_monument_id, 0) + 1
-            if pred_id == true_monument_id:
-                correct_total += 1
-                correct_per_monument[true_monument_id] = correct_per_monument.get(true_monument_id, 0) + 1
-                sum_distance_correct += distance
-                
+                if save_dir:
+                    if augmentation_test or patch_test:
+                        original_img.save(save_dir / "tests" / "format" / f"{true_monument_id}_{img_path.stem}.jpg", "JPEG", quality=95)
+                        
+                if augmentation_test:
+                    variations = create_augmentations(original_img)
+                    if save_dir and patch_test:
+                        for v_suff, v_img in variations.items():
+                            v_img.save(save_dir / "tests" / "augmented" / f"{true_monument_id}_{img_path.stem}_{v_suff}.jpg", "JPEG", quality=95)
+                else:
+                    variations = {"orig": original_img}
+                    
+                final_images = {}
+                if patch_test:
+                    for var_suffix, var_img in variations.items():
+                        patches = create_patches(var_img)
+                        for patch_suffix, patch_img in patches.items():
+                            final_suffix = f"{var_suffix}_{patch_suffix}"
+                            final_images[final_suffix] = patch_img
+                else:
+                    final_images = variations
+                    
+                for final_suffix, test_img in final_images.items():
+                    total_test += 1
+                    embedding = embed_image(test_img)
+                    
+                    true_label = monuments_data.get(true_monument_id, {}).get("nom", true_monument_id)
+                    test_name_full = f"{img_path.name}_{final_suffix}"
+                    
+                    if detailed_eval:
+                        res_list = search_detailed(embedding, lat, lng, top_k=top_k, filter_bool=filter_gps)
+                        
+                        first_correct_score = None
+                        first_incorrect_score = None
+                        
+                        for r in res_list:
+                            if r["monument_id"] == true_monument_id:
+                                if first_correct_score is None:
+                                    first_correct_score = r["score"]
+                            else:
+                                if first_incorrect_score is None:
+                                    first_incorrect_score = r["score"]
+                                    
+                        pred_id = res_list[0]["monument_id"] if res_list else None
+                        score = res_list[0]["score"] if res_list else 0.0
+                        distance = (1.0 - score) * 2.0
+                        
+                        results.append({
+                            "test_image": test_name_full,
+                            "true_monument": {
+                                "id": true_monument_id,
+                                "label": true_label
+                            },
+                            "recognized_monuments": res_list
+                        })
+                        
+                        if first_correct_score is not None:
+                            sum_first_correct_score += first_correct_score
+                            count_first_correct += 1
+                            
+                        if first_incorrect_score is not None:
+                            sum_first_incorrect_score += first_incorrect_score
+                            count_first_incorrect += 1
+                    else:
+                        # Pour l'évaluation, si on filtre par GPS, on utilise les vraies coordonnées du monument
+                        # Cela simule le fait que l'utilisateur est devant le monument
+                        res = search(embedding, lat, lng, top_k=1, filter_bool=filter_gps)
+                        
+                        pred_id = res.get("monument_id")
+                        score = res.get("score", 0.0)
+                        # Retrouver la distance à partir du score : score = 1.0 - (distance / 2.0)
+                        distance = (1.0 - score) * 2.0 
+                        
+                        results.append({
+                            "test_image": test_name_full,
+                            "true_monument": {
+                                "id": true_monument_id,
+                                "label": true_label
+                            },
+                            "recognized_monument": {
+                                "id": pred_id,
+                                "score": score
+                            }
+                        })
+                    
+                    total_per_monument[true_monument_id] = total_per_monument.get(true_monument_id, 0) + 1
+                    
+                    success = (pred_id == true_monument_id)
+                    
+                    if success:
+                        correct_total += 1
+                        correct_per_monument[true_monument_id] = correct_per_monument.get(true_monument_id, 0) + 1
+                        sum_distance_correct += distance
+                        
+                    if save_dir:
+                        prefix = "" if success else "X_"
+                        if patch_test:
+                            target_subfolder = "patch"
+                        elif augmentation_test:
+                            target_subfolder = "augmented"
+                        else:
+                            target_subfolder = "format"
+                        test_img.save(save_dir / "tests" / target_subfolder / f"{prefix}{true_monument_id}_{img_path.stem}_{final_suffix}.jpg", "JPEG", quality=95)
+                        
         except Exception as e:
             print(f"Erreur lors du test de {img_path}: {e}")
             
@@ -192,9 +294,15 @@ def evaluate(data_src: Path, proportion: int, do_augmentation: bool, do_patch: b
     
     bilan_lines = []
     bilan_lines.append(f"Date de l'évaluation : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    bilan_lines.append(f"Paramètres : proportion={proportion}%, augmentation={do_augmentation}, patch={do_patch}, filter_gps={filter_gps}")
+    bilan_lines.append(f"Paramètres : proportion={proportion}%, augmentation={do_augmentation}, patch={do_patch}, filter_gps={filter_gps}, detailed_eval={detailed_eval}, top_k={top_k}, patch_test={patch_test}, augmentation_test={augmentation_test}, save_output_dir={save_output_dir}")
     bilan_lines.append(f"Reconnaissances correctes totales : {correct_total} / {total_test} ({accuracy:.2f}%)")
     bilan_lines.append(f"Score moyen de distance (bons résultats) : {avg_distance:.4f}")
+    
+    if detailed_eval:
+        avg_first_correct = sum_first_correct_score / count_first_correct if count_first_correct > 0 else 0.0
+        avg_first_incorrect = sum_first_incorrect_score / count_first_incorrect if count_first_incorrect > 0 else 0.0
+        bilan_lines.append(f"Score moyen du 1er correct récupéré : {avg_first_correct:.4f}")
+        bilan_lines.append(f"Score moyen du 1er incorrect (distinct) récupéré : {avg_first_incorrect:.4f}")
     bilan_lines.append("Reconnaissances correctes par monument :")
     for m_id, t_count in total_per_monument.items():
         c_count = correct_per_monument.get(m_id, 0)
@@ -216,6 +324,11 @@ def main():
     parser.add_argument("--augmentation", action="store_true", help="Active l'augmentation pour l'ingestion (défaut: false).")
     parser.add_argument("--patch", action="store_true", help="Active le découpage en patchs pour l'ingestion (défaut: false).")
     parser.add_argument("--filter-gps", action="store_true", help="Active le filtrage GPS lors du test (défaut: false).")
+    parser.add_argument("--detailed-eval", action="store_true", help="Active l'évaluation détaillée avec récupération des top_k résultats (défaut: false).")
+    parser.add_argument("--top_k", type=int, default=1, help="Nombre de résultats à récupérer si detailed-eval est activé (défaut: 1).")
+    parser.add_argument("--patch_test", action="store_true", help="Active le découpage en patchs pour le test (défaut: false).")
+    parser.add_argument("--augmentation_test", action="store_true", help="Active l'augmentation pour le test (défaut: false).")
+    parser.add_argument("--save-output-dir", nargs="?", const="DEFAULT", default=None, help="Sauvegarde les images générées pendant l'évaluation.")
     
     args = parser.parse_args()
     
@@ -224,7 +337,12 @@ def main():
         args.proportion,
         args.augmentation,
         args.patch,
-        args.filter_gps
+        args.filter_gps,
+        args.detailed_eval,
+        args.top_k,
+        args.patch_test,
+        args.augmentation_test,
+        args.save_output_dir
     )
 
 if __name__ == "__main__":
