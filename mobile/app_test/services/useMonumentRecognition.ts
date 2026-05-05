@@ -52,6 +52,7 @@ export function useMonumentRecognition({
   const [recognizedMonument, setRecognizedMonument] = useState<RecognizedMonument | null>(null);
   const [lastError, setLastError] = useState<any>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [lastElapsed, setLastElapsed] = useState<number | null>(null);
 
   const scanIntervalRef = useRef<number | null>(null);
   const isMountedRef = useRef(true);
@@ -91,6 +92,7 @@ export function useMonumentRecognition({
       console.log('🔍 [Recognition] Envoi au backend...');
 
       // Envoyer au backend
+      const startTime = Date.now();
       const result = await sendToBackend({
         base64: processed.base64,
         gps: currentLocation ?? { lat: null, lon: null, accuracy_m: null },
@@ -98,6 +100,8 @@ export function useMonumentRecognition({
         height: processed.height,
         timestamp: new Date().toISOString(),
       });
+      console.log(`⏱ [Recognition] Temps de réponse: ${Date.now() - startTime}ms`);
+      setLastElapsed(Date.now() - startTime);
 
       console.log('✅ [Recognition] Réponse reçue:', result);
 
@@ -152,6 +156,7 @@ export function useMonumentRecognition({
     // Réinitialiser l'état
     setRecognizedMonument(null);
     setLastError(null);
+    setLastElapsed(null);
     setState('scanning');
 
     // Première capture immédiate
@@ -190,6 +195,7 @@ export function useMonumentRecognition({
     // Réinitialiser tous les états
     setRecognizedMonument(null);
     setLastError(null);
+    setLastElapsed(null);
     isProcessingRef.current = false;
     setIsProcessing(false);
     setState('scanning');
@@ -224,6 +230,7 @@ export function useMonumentRecognition({
     state,
     recognizedMonument,
     lastError,
+    lastElapsed,
     isProcessing,
     startScanning,
     stopScanning,
