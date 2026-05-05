@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Role du fichier :
  * - Definit l'ecran principal de prise de photo de l'application mobile.
  *
@@ -20,7 +20,7 @@
  */
 import { useEffect, useState } from 'react';
 import { CameraView, useCameraPermissions } from 'expo-camera';
-import { Button, Image, Platform, StyleSheet, Text, View } from 'react-native';
+import { Button, Image, Platform, StyleSheet, ScrollView, Text, View } from 'react-native';
 
 import { SQUARE_SCREEN_SIZE } from '../../constants/config';
 import { sendToBackend } from '../../services/apiClient';
@@ -79,47 +79,52 @@ export default function CameraScreen() {
     );
   }
 
+  // Remplacement du bloc if (processedImage) { return (...) }
   if (processedImage) {
-    return (
-      <View style={styles.container}>
-        <Image source={{ uri: processedImage.uri }} style={styles.preview} />
+    const recognized = apiResponse?.recognized;
+    const label      = apiResponse?.label;
+    const confidence = apiResponse?.confidence;
+    const description = apiResponse?.description;
 
-        <View style={styles.infoOverlay}>
-          <Text style={styles.infoText}>
-            GPS: {currentLocation?.lat?.toFixed(6) ?? 'N/A'}, {currentLocation?.lon?.toFixed(6) ?? 'N/A'}
-          </Text>
-          <Text style={styles.infoText}>
-            Precision: {currentLocation?.accuracy_m != null ? `+/-${Math.round(currentLocation.accuracy_m)} m` : 'N/A'}
-          </Text>
-          <Text style={styles.infoText}>
-            Image: {processedImage.width} x {processedImage.height} px
-          </Text>
+    return (
+      <ScrollView 
+        style={styles.container} 
+        contentContainerStyle={styles.scrollContent}
+        centerContent={true}   // 👈
+    >
+        {/* Label + confidence */}
+        <View style={styles.labelContainer}>
+          {isSending && <Text style={styles.labelText}>Analyse en cours...</Text>}
+          {!isSending && recognized && (
+            <Text style={styles.labelText}>
+              {label}
+              <Text style={styles.confidenceText}> ({Math.round(confidence * 100)}%)</Text>
+            </Text>
+          )}
+          {!isSending && apiResponse && !recognized && (
+            <Text style={styles.labelTextUnknown}>Monument non reconnu</Text>
+          )}
+          {!isSending && apiError && (
+            <Text style={styles.labelTextUnknown}>Erreur de connexion</Text>
+          )}
         </View>
 
-        {isSending && (
-          <View style={styles.loadingOverlay}>
-            <Text style={styles.loadingText}>Envoi au backend...</Text>
+        {/* Photo */}
+        <Image source={{ uri: processedImage.uri }} style={styles.previewNew} />
+
+        {/* Description */}
+        {!isSending && recognized && description && (
+          <View style={styles.descriptionContainer}>
+            <Text style={styles.descriptionText}>{description}</Text>
           </View>
         )}
 
-        {apiResponse && (
-          <View style={styles.responseOverlay}>
-            <Text style={styles.successText}>Backend OK</Text>
-            <Text style={styles.responseDetail}>{JSON.stringify(apiResponse, null, 2)}</Text>
-          </View>
-        )}
-
-        {apiError && (
-          <View style={styles.errorOverlay}>
-            <Text style={styles.errorText}>Erreur connexion</Text>
-            <Text style={styles.errorDetail}>{JSON.stringify(apiError, null, 2)}</Text>
-          </View>
-        )}
-
-        <View style={styles.buttons}>
+        {/* Retake */}
+        <View style={styles.retakeContainer}>
           <Button title="Retake" onPress={retake} />
         </View>
-      </View>
+
+      </ScrollView>
     );
   }
 
@@ -212,4 +217,19 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: Platform.OS === 'ios' ? 'Courier New' : 'monospace',
   },
+  scrollContent: {
+  flexGrow: 1,
+  alignItems: 'center',
+  justifyContent: 'center',
+  paddingBottom: 40,
+  width: '100%',
+  }, 
+  labelContainer:       { width: '100%', paddingHorizontal: 20, paddingTop: 24, paddingBottom: 12, alignItems: 'center' },
+  labelText:            { fontSize: 22, fontWeight: '700', color: '#1a1a1a', textAlign: 'center' },
+  confidenceText:       { fontSize: 16, fontWeight: '400', color: '#666' },
+  labelTextUnknown:     { fontSize: 20, fontWeight: '600', color: '#999', textAlign: 'center' },
+  previewNew:           { width: '100%', aspectRatio: 1, resizeMode: 'cover' },
+  descriptionContainer: { paddingHorizontal: 20, paddingTop: 16 },
+  descriptionText:      { fontSize: 15, color: '#333', lineHeight: 22, textAlign: 'justify' },
+  retakeContainer:      { marginTop: 28, marginBottom: 12 },
 });

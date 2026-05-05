@@ -6,8 +6,8 @@ data/
 data_lyon/
 data/raw
 data/augmented
-embeddings/
-backend/embeddings/
+# embeddings/
+# backend/embeddings/
 
 # Python virtual environments
 .venv/
