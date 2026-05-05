@@ -53,6 +53,9 @@ export function useMonumentRecognition({
   const [lastError, setLastError] = useState<any>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [lastElapsed, setLastElapsed] = useState<number | null>(null);
+  const [zoom, setZoom] = useState(0);
+  const baseZoomRef = useRef(0);
+
 
 
   const scanIntervalRef = useRef<number | null>(null);
@@ -183,6 +186,15 @@ export function useMonumentRecognition({
     }
   };
 
+  const onPinchStart = () => {
+    baseZoomRef.current = zoom;
+  };
+
+  const onPinchUpdate = (scale: number) => {
+    setZoom(Math.min(1, Math.max(0, baseZoomRef.current + (scale - 1) * 0.5)));
+  };
+
+
   // Fonction pour relancer une nouvelle reconnaissance
   const restartRecognition = () => {
     console.log('🔄 [Recognition] Relance de la reconnaissance');
@@ -233,6 +245,9 @@ export function useMonumentRecognition({
     lastError,
     lastElapsed,
     isProcessing,
+    zoom,
+    onPinchStart,
+    onPinchUpdate,
     startScanning,
     stopScanning,
     restartRecognition,
