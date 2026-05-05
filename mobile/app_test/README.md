@@ -23,19 +23,20 @@ Install Expo CLI globally and project dependencies
 
 ### 3. Install Expo packages
 Install all required Expo modules for camera, location, and image processing
-   bash
+   ```bash
    npx expo install expo-camera
    npx expo install expo-location
    npx expo install expo-image-manipulator
    npx expo install expo-linear-gradient
    npx expo install expo-haptics
    npx expo install expo-image
-   
+   ```
 
 ### 4. Start the application
 
-   bash
+   ```bash
    npx expo start
+   ```
    
 ### 5. Run the app on your phone
 - Install the Expo Go app on your phone
