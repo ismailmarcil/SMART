@@ -76,6 +76,53 @@ def search(embedding: np.ndarray, lat: float, lon: float, top_k: int = 1, filter
     return {"monument_id": monument_id, "score": score}
 
 
+def search_detailed(embedding: np.ndarray, lat: float, lon: float, top_k: int = 1, filter_bool: bool = True) -> list[dict]:
+    """
+    Fonction alternative à search qui renvoie les top_k résultats sous forme de liste.
+    """
+    collection = get_collection()
+    
+    if collection.count() == 0:
+        raise RuntimeError("ChromaDB collection is empty. Please run build_index.py first.")
+        
+    # Filtre GPS
+    if filter_bool:
+        nearby_ids = get_nearby_ids(collection, lat, lon)
+        if not nearby_ids:
+            return []
+
+        results = collection.query(
+            query_embeddings=[embedding.tolist()],
+            where={"monument_id": {"$in": nearby_ids}},
+            n_results=top_k
+        )
+    else:
+        results = collection.query(
+            query_embeddings=[embedding.tolist()],
+            n_results=top_k
+        )
+
+    # Création de la liste        
+    if not results['ids'] or not results['ids'][0]:
+        return []
+        
+    returned_list = []
+    for i in range(len(results['ids'][0])):
+        doc_id = results['ids'][0][i]
+        meta = results['metadatas'][0][i]
+        monument_id = meta['monument_id']
+        dist = results['distances'][0][i]
+        score = 1.0 - (dist / 2.0)
+        
+        returned_list.append({
+            "image_id": doc_id,
+            "monument_id": monument_id,
+            "score": score
+        })
+        
+    return returned_list
+
+
 def add_embeddings(ids: list[str], embeddings: list[list[float]], metadatas: list[dict]):
     """
     Ajoute des embeddings à ChromaDB sans écraser les existants.

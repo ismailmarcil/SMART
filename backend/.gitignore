@@ -16,6 +16,7 @@ data_lyon/
 data/raw
 data/augmented
 embeddings/
+logs/
 *.bin
 *.sqlite
 *.sqlite3

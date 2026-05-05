@@ -64,11 +64,13 @@ def process_recognition(req, filter_gps: bool = True):
 
     # Étape 3 : Recherche par similarité dans ChromaDB
     try:
-        with tracker.step("retrieval_search"):
-            # Si pas de GPS, utiliser des coordonnées par défaut (0, 0)
-            lat = req.gps.lat if req.gps else 0.0
-            lon = req.gps.lon if req.gps else 0.0
-            result = search(embedding, lat=lat, lon=lon, filter_bool=filter_gps)
+        # Si GPS disponible et filtre activé, on l'utilise
+        if filter_gps and req.gps and req.gps.lat is not None and req.gps.lon is not None:
+            result = search(embedding, lat=req.gps.lat, lon=req.gps.lon, filter_bool=True)
+        else:
+            # Sinon, recherche sans filtre GPS (coordonnées par défaut)
+            logger.info("GPS non disponible ou filtre désactivé, recherche sans filtre GPS")
+            result = search(embedding, lat=0.0, lon=0.0, filter_bool=False)
     except RuntimeError as e:
         logger.error("ChromaDB error: %s", e)
         raise HTTPException(status_code=503, detail=str(e))
