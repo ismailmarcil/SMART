@@ -118,7 +118,6 @@ export function useMonumentRecognition({
         logEntry,
         { encoding: FileSystem.EncodingType.UTF8, append: true }
       );
-
       console.log('✅ [Recognition] Réponse reçue:', result);
 
       // Vérifier si un monument a été reconnu (backend retourne recognized: true)
