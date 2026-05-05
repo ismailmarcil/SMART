@@ -20,7 +20,7 @@ from app.model import embed_image
 from app.retrieval import add_embeddings, reset_db, search, search_detailed
 from data_pipeline.ingest_data import create_augmentations, create_patches
 
-def evaluate(data_src: Path, proportion: int, do_augmentation: bool, do_patch: bool, filter_gps: bool, detailed_eval: bool = False, top_k: int = 1, patch_test: bool = False, augmentation_test: bool = False):
+def evaluate(data_src: Path, proportion: int, do_augmentation: bool, do_patch: bool, filter_gps: bool, detailed_eval: bool = False, top_k: int = 1, patch_test: bool = False, augmentation_test: bool = False, save_output_dir: str = None):
     """
     Exécute le processus d'évaluation du modèle de reconnaissance.
     """
@@ -37,6 +37,20 @@ def evaluate(data_src: Path, proportion: int, do_augmentation: bool, do_patch: b
         
     print("--- 1. Réinitialisation de la base vectorielle ---")
     reset_db()
+    
+    save_dir = None
+    if save_output_dir is not None:
+        if save_output_dir == "DEFAULT":
+            timestamp_str = datetime.now().strftime("%Y%m%d_%H%M%S")
+            save_dir = base_dir / "data" / "augmented" / timestamp_str
+        else:
+            save_dir = Path(save_output_dir)
+            
+        for category in ["database", "tests"]:
+            (save_dir / category / "format").mkdir(parents=True, exist_ok=True)
+            (save_dir / category / "augmented").mkdir(parents=True, exist_ok=True)
+            (save_dir / category / "patch").mkdir(parents=True, exist_ok=True)
+        print(f"Sauvegarde des images activée dans : {save_dir}")
     
     print("\n--- 2. Préparation et Ingestion des données ---")
     
@@ -85,8 +99,14 @@ def evaluate(data_src: Path, proportion: int, do_augmentation: bool, do_patch: b
                 with Image.open(img_path) as original_img:
                     original_img = original_img.convert("RGB")
                     
+                    if save_dir:
+                        original_img.save(save_dir / "database" / "format" / f"{monument_id}_{img_path.stem}.jpg", "JPEG", quality=95)
+                        
                     if do_augmentation:
                         variations = create_augmentations(original_img)
+                        if save_dir:
+                            for v_suff, v_img in variations.items():
+                                v_img.save(save_dir / "database" / "augmented" / f"{monument_id}_{img_path.stem}_{v_suff}.jpg", "JPEG", quality=95)
                     else:
                         variations = {"orig": original_img}
                         
@@ -97,6 +117,8 @@ def evaluate(data_src: Path, proportion: int, do_augmentation: bool, do_patch: b
                             for patch_suffix, patch_img in patches.items():
                                 final_suffix = f"{var_suffix}_{patch_suffix}"
                                 final_images[final_suffix] = patch_img
+                                if save_dir:
+                                    patch_img.save(save_dir / "database" / "patch" / f"{monument_id}_{img_path.stem}_{final_suffix}.jpg", "JPEG", quality=95)
                     else:
                         final_images = variations
                         
@@ -147,8 +169,15 @@ def evaluate(data_src: Path, proportion: int, do_augmentation: bool, do_patch: b
             with Image.open(img_path) as original_img:
                 original_img = original_img.convert("RGB")
                 
+                if save_dir:
+                    if augmentation_test or patch_test:
+                        original_img.save(save_dir / "tests" / "format" / f"{true_monument_id}_{img_path.stem}.jpg", "JPEG", quality=95)
+                        
                 if augmentation_test:
                     variations = create_augmentations(original_img)
+                    if save_dir and patch_test:
+                        for v_suff, v_img in variations.items():
+                            v_img.save(save_dir / "tests" / "augmented" / f"{true_monument_id}_{img_path.stem}_{v_suff}.jpg", "JPEG", quality=95)
                 else:
                     variations = {"orig": original_img}
                     
@@ -226,10 +255,23 @@ def evaluate(data_src: Path, proportion: int, do_augmentation: bool, do_patch: b
                         })
                     
                     total_per_monument[true_monument_id] = total_per_monument.get(true_monument_id, 0) + 1
-                    if pred_id == true_monument_id:
+                    
+                    success = (pred_id == true_monument_id)
+                    
+                    if success:
                         correct_total += 1
                         correct_per_monument[true_monument_id] = correct_per_monument.get(true_monument_id, 0) + 1
                         sum_distance_correct += distance
+                        
+                    if save_dir:
+                        prefix = "" if success else "X_"
+                        if patch_test:
+                            target_subfolder = "patch"
+                        elif augmentation_test:
+                            target_subfolder = "augmented"
+                        else:
+                            target_subfolder = "format"
+                        test_img.save(save_dir / "tests" / target_subfolder / f"{prefix}{true_monument_id}_{img_path.stem}_{final_suffix}.jpg", "JPEG", quality=95)
                         
         except Exception as e:
             print(f"Erreur lors du test de {img_path}: {e}")
@@ -252,7 +294,7 @@ def evaluate(data_src: Path, proportion: int, do_augmentation: bool, do_patch: b
     
     bilan_lines = []
     bilan_lines.append(f"Date de l'évaluation : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    bilan_lines.append(f"Paramètres : proportion={proportion}%, augmentation={do_augmentation}, patch={do_patch}, filter_gps={filter_gps}, detailed_eval={detailed_eval}, top_k={top_k}, patch_test={patch_test}, augmentation_test={augmentation_test}")
+    bilan_lines.append(f"Paramètres : proportion={proportion}%, augmentation={do_augmentation}, patch={do_patch}, filter_gps={filter_gps}, detailed_eval={detailed_eval}, top_k={top_k}, patch_test={patch_test}, augmentation_test={augmentation_test}, save_output_dir={save_output_dir}")
     bilan_lines.append(f"Reconnaissances correctes totales : {correct_total} / {total_test} ({accuracy:.2f}%)")
     bilan_lines.append(f"Score moyen de distance (bons résultats) : {avg_distance:.4f}")
     
@@ -286,6 +328,7 @@ def main():
     parser.add_argument("--top_k", type=int, default=1, help="Nombre de résultats à récupérer si detailed-eval est activé (défaut: 1).")
     parser.add_argument("--patch_test", action="store_true", help="Active le découpage en patchs pour le test (défaut: false).")
     parser.add_argument("--augmentation_test", action="store_true", help="Active l'augmentation pour le test (défaut: false).")
+    parser.add_argument("--save-output-dir", nargs="?", const="DEFAULT", default=None, help="Sauvegarde les images générées pendant l'évaluation.")
     
     args = parser.parse_args()
     
@@ -298,7 +341,8 @@ def main():
         args.detailed_eval,
         args.top_k,
         args.patch_test,
-        args.augmentation_test
+        args.augmentation_test,
+        args.save_output_dir
     )
 
 if __name__ == "__main__":
