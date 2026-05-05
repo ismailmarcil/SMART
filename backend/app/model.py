@@ -25,7 +25,7 @@ def get_transform() -> transforms.Compose:
         transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
     ])
 
-def embed_image(image: Image.Image) -> np.ndarray:
+def embed_image(image: Image.Image, tracker=None) -> np.ndarray:
     """Prend une image PIL, applique les transformations nécessaires, et retourne l'embedding DINOv2.
     Transformations appliquées : Redimensionnement (256) -> Crop central (224) -> Normalisation
     L'embedding est normalisé pour permettre une comparaison par similarité cosinus."""

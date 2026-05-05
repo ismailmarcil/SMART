@@ -28,9 +28,10 @@ def main():
             if not data:
                 print("La base de données est vide.")
             else:
-                print(f"Total des embeddings trouvés : {len(data)}\n")
+                
                 for item in data:
                     print(json.dumps(item, indent=2, ensure_ascii=False))
+                print(f"Total des embeddings trouvés : {len(data)}\n")
         except Exception as e:
             print(f"Erreur lors de la visualisation (base peut-être non initialisée) : {e}")
                 

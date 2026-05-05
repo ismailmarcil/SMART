@@ -1,78 +1,50 @@
 ﻿/**
  * Role du fichier :
- * - Definit l'ecran principal de prise de photo de l'application mobile.
+ * - Definit l'ecran principal de reconnaissance automatique de monuments.
  *
  * Entrees :
  * - Permissions camera via expo-camera.
- * - Donnees camera fournies par useCamera.
  * - Position GPS fournie par useLocation.
- * - Reponse du backend apres envoi de l'image traite, ou erreur de connexion.
+ * - Service de reconnaissance automatique useMonumentRecognition.
  *
  * Sorties :
- * - Interface utilisateur camera, apercu de la photo traitee, et etats
- *   d'envoi/reponse/erreur du backend.
+ * - Interface camera avec reconnaissance continue automatique.
+ * - Affichage du monument reconnu avec label, image et description.
+ * - Possibilite de relancer une nouvelle reconnaissance.
  *
  * Role precis :
- * - Affiche la camera et un cadre de capture.
- * - Lance la prise de photo via useCamera.
- * - Envoie automatiquement l'image traitee au backend avec les donnees GPS.
- * - Affiche la reponse du backend ou l'erreur de connexion.
+ * - Lance automatiquement la reconnaissance au demarrage.
+ * - Prend des photos a intervalles reguliers et les envoie au backend.
+ * - Arrete automatiquement a la premiere reconnaissance reussie.
+ * - Permet de relancer manuellement pour identifier un nouveau monument.
  */
-import { useEffect, useState } from 'react';
+
+import { useRef } from 'react';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { Button, Image, Platform, StyleSheet, ScrollView, Text, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient'; // npx expo install expo-linear-gradient
 
 import { SQUARE_SCREEN_SIZE } from '../../constants/config';
-import { sendToBackend } from '../../services/apiClient';
-import { useCamera } from '../../services/useCamera';
 import { useLocation } from '../../services/useLocation';
+import { useMonumentRecognition } from '../../services/useMonumentRecognition';
 
 export default function CameraScreen() {
   const [permission, requestPermission] = useCameraPermissions();
-  const { cameraRef, processedImage, isProcessing, takePicture, reset } = useCamera();
+  const cameraRef = useRef(null);
   const { currentLocation } = useLocation();
-  const [apiResponse, setApiResponse] = useState<any>(null);
-  const [apiError, setApiError] = useState<any>(null);
-  const [isSending, setIsSending] = useState(false);
 
-  useEffect(() => {
-    if (!processedImage) return;
-
-    const send = async () => {
-      setIsSending(true);
-      setApiResponse(null);
-      setApiError(null);
-
-      try {
-        const result = await sendToBackend({
-          base64: processedImage.base64,
-          gps: currentLocation ?? { lat: null, lon: null, accuracy_m: null },
-          width: processedImage.width,
-          height: processedImage.height,
-          timestamp: new Date().toISOString(),
-        });
-        setApiResponse(result);
-      } catch (err: any) {
-        console.log('ERR name:', err?.name);
-        console.log('ERR message:', err?.message);
-        console.log('ERR full:', JSON.stringify(err));
-        setApiError({
-          message: err?.message ?? 'Erreur inconnue',
-          name: err?.name,
-        });
-      } finally {
-        setIsSending(false);
-      }
-    };
-
-    send();
-  }, [processedImage]);
-
-  const retake = () => {
-    reset();
-    setApiResponse(null);
-    setApiError(null);
-  };
+  const {
+    state,
+    recognizedMonument,
+    lastError,
+    isProcessing,
+    restartRecognition,
+  } = useMonumentRecognition({
+    cameraRef,
+    currentLocation,
+    scanInterval: 2000,
+    autoStart: true,
+  });
 
   if (!permission) return <View />;
 
@@ -85,164 +57,344 @@ export default function CameraScreen() {
     );
   }
 
-  if (processedImage) {
-    const recognized = apiResponse?.recognized;
-    const label      = apiResponse?.label;
-    const confidence = apiResponse?.confidence;
-    const description = apiResponse?.description;
+  // ── PAGE RÉSULTAT ──────────────────────────────────────────────────────────
+  if (state === 'recognized' && recognizedMonument) {
+    const monumentData  = recognizedMonument.monumentData;
+    const recognized    = monumentData?.recognized;
+    const label         = monumentData?.label;
+    const confidence    = monumentData?.confidence;
+    const description   = monumentData?.description;
 
     return (
-      <ScrollView 
-        style={styles.container} 
-        contentContainerStyle={styles.scrollContent}
-        centerContent={true}  
-    >
-        {/* Label + confidence */}
-        <View style={styles.labelContainer}>
-          {isSending && <Text style={styles.labelText}>Analyse en cours...</Text>}
-          {!isSending && recognized && (
-            <Text style={styles.labelText}>
-              {label}
-              <Text style={styles.confidenceText}> ({Math.round(confidence * 100)}%)</Text>
-            </Text>
-          )}
-          {!isSending && apiResponse && !recognized && (
-            <Text style={styles.labelTextUnknown}>Monument non reconnu</Text>
-          )}
-          {!isSending && apiError && (
-            <Text style={styles.labelTextUnknown}>Erreur de connexion</Text>
-          )}
-        </View>
+      // 5. Dégradé de fond crème → blanc cassé
+      <LinearGradient colors={['#f5f0e8', '#ffffff']} style={styles.container}>
+        <ScrollView contentContainerStyle={styles.scrollContent}>
 
-        {/* Photo */}
-        <Image source={{ uri: processedImage.uri }} style={styles.previewNew} />
-
-        {/* Description */}
-        {!isSending && recognized && description && (
-          <View style={styles.descriptionContainer}>
-            <Text style={styles.descriptionText}>{description}</Text>
+          {/* 6. Logo en haut à gauche */}
+          <View style={styles.resultHeader}>
+            <Image
+              source={require('../../assets/images/logo.png')}
+              style={styles.logo}
+            />
           </View>
-        )}
-        {apiError && (
-          <View style={styles.errorOverlay}>
-            <Text style={styles.errorText}>Erreur connexion</Text>
-            <Text style={styles.errorDetail}>
-              {apiError?.message ?? apiError?.error ?? JSON.stringify(apiError)}
-            </Text>
+
+          {/* Label + confidence */}
+          <View style={styles.labelContainer}>
+            {recognized && label ? (
+              <>
+                <Text style={styles.labelText}>{label}</Text>
+                {confidence && (
+                  <View style={styles.confidenceBadge}>
+                    <Text style={styles.confidenceBadgeText}>
+                      {Math.round(confidence * 100)}% de confiance
+                    </Text>
+                  </View>
+                )}
+              </>
+            ) : (
+              <Text style={styles.labelTextUnknown}>Monument non reconnu</Text>
+            )}
           </View>
-        )}
 
-        {/* Retake */}
-        <View style={styles.retakeContainer}>
-          <Button title="Retake" onPress={retake} />
-        </View>
+          {/* 7. Image dans un cadre avec ombre */}
+          <View style={styles.imageFrame}>
+            <Image
+              source={{ uri: recognizedMonument.capturedImage.uri }}
+              style={styles.previewNew}
+            />
+          </View>
 
-      </ScrollView>
+          {/* 9. Description dans une carte */}
+          {recognized && description && (
+            <View style={styles.descriptionCard}>
+              <Text style={styles.descriptionLabel}>À propos</Text>
+              <Text style={styles.descriptionText}>{description}</Text>
+            </View>
+          )}
+
+          {/* Bouton Retake */}
+          <View style={styles.retakeContainer}>
+            <View style={styles.retakeButton}>
+              <Button title="Scanner un nouveau monument" onPress={restartRecognition} color="#8B6914" />
+            </View>
+          </View>
+
+        </ScrollView>
+      </LinearGradient>
     );
   }
 
+  // ── PAGE CAMÉRA ────────────────────────────────────────────────────────────
   return (
     <View style={styles.container}>
       <CameraView ref={cameraRef} style={styles.camera} />
 
-      <View style={styles.overlay}>
-        <View style={styles.square} />
-      </View>
+      {/* 1. Suppression infoOverlay — GPS retiré */}
 
-      <View style={styles.bottomBar}>
-        <Button
-          title={isProcessing ? 'Processing...' : 'Take Picture'}
-          onPress={takePicture}
-          disabled={isProcessing}
+      {/* 3. Logo en haut à gauche */}
+      <View style={styles.cameraHeader}>
+        <Image
+          source={require('../../assets/images/logo.png')}
+          style={styles.logo}
         />
       </View>
+
+      {/* 2. Cadre avec coins arrondis */}
+      <View style={styles.overlay}>
+        <View style={styles.squareCornerWrapper}>
+          {/* Coin haut gauche */}
+          <View style={[styles.corner, styles.cornerTL]} />
+          {/* Coin haut droite */}
+          <View style={[styles.corner, styles.cornerTR]} />
+          {/* Coin bas gauche */}
+          <View style={[styles.corner, styles.cornerBL]} />
+          {/* Coin bas droite */}
+          <View style={[styles.corner, styles.cornerBR]} />
+        </View>
+      </View>
+
+      {/* 4. Instructions sous le carré */}
+      <View style={styles.instructionsOverlay}>
+        {isProcessing ? (
+          <View style={styles.analysingBadge}>
+            <Text style={styles.analysingText}>⏳ Analyse en cours...</Text>
+          </View>
+        ) : (
+          <>
+            <Text style={styles.instructionsText}>Cadrez le monument</Text>
+            <Text style={styles.instructionsSubtext}>
+              La reconnaissance démarre automatiquement
+            </Text>
+          </>
+        )}
+      </View>
+
+      {/* Erreurs */}
+      {lastError && (
+        <View style={styles.errorOverlay}>
+          <Text style={styles.errorText}>⚠️ Erreur de connexion</Text>
+        </View>
+      )}
     </View>
   );
 }
 
+const CORNER_SIZE = 28;
+const CORNER_THICKNESS = 3;
+const CORNER_RADIUS = 6;
+
 const styles = StyleSheet.create({
-  container: { flex: 1 },
-  camera: { flex: 1 },
-  bottomBar: { position: 'absolute', bottom: 50, width: '100%', alignItems: 'center' },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  preview: { flex: 1, resizeMode: 'contain' },
-  buttons: { position: 'absolute', bottom: 50, width: '100%', alignItems: 'center' },
-  overlay: { ...StyleSheet.absoluteFillObject, justifyContent: 'center', alignItems: 'center' },
-  square: {
+  container:  { flex: 1 },
+  camera:     { flex: 1 },
+  center:     { flex: 1, justifyContent: 'center', alignItems: 'center' },
+
+  // ── Caméra ──────────────────────────────────────────────────────────────
+  cameraHeader: {
+    position: 'absolute',
+    top: 52,
+    left: 20,
+    zIndex: 10,
+  },
+  logo: {
+    width: 100,
+    height: 100,
+    resizeMode: 'contain',
+  },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  // 2. Carré avec coins stylisés au lieu d'un simple border
+  squareCornerWrapper: {
     width: SQUARE_SCREEN_SIZE,
     height: SQUARE_SCREEN_SIZE,
-    borderWidth: 3,
+    position: 'relative',
+  },
+  corner: {
+    position: 'absolute',
+    width: CORNER_SIZE,
+    height: CORNER_SIZE,
     borderColor: 'white',
-    backgroundColor: 'transparent',
   },
-  infoOverlay: {
+  cornerTL: {
+    top: 0, left: 0,
+    borderTopWidth: CORNER_THICKNESS,
+    borderLeftWidth: CORNER_THICKNESS,
+    borderTopLeftRadius: CORNER_RADIUS,
+  },
+  cornerTR: {
+    top: 0, right: 0,
+    borderTopWidth: CORNER_THICKNESS,
+    borderRightWidth: CORNER_THICKNESS,
+    borderTopRightRadius: CORNER_RADIUS,
+  },
+  cornerBL: {
+    bottom: 0, left: 0,
+    borderBottomWidth: CORNER_THICKNESS,
+    borderLeftWidth: CORNER_THICKNESS,
+    borderBottomLeftRadius: CORNER_RADIUS,
+  },
+  cornerBR: {
+    bottom: 0, right: 0,
+    borderBottomWidth: CORNER_THICKNESS,
+    borderRightWidth: CORNER_THICKNESS,
+    borderBottomRightRadius: CORNER_RADIUS,
+  },
+
+  // 4. Instructions
+  instructionsOverlay: {
     position: 'absolute',
-    top: 12,
-    left: 12,
-    backgroundColor: 'rgba(0,0,0,0.55)',
-    borderRadius: 8,
-    padding: 10,
-    gap: 4,
+    bottom: 80,
+    left: 20,
+    right: 20,
+    alignItems: 'center',
+    gap: 6,
   },
-  infoText: {
+  instructionsText: {
     color: 'white',
+    fontSize: 18,
+    fontWeight: '600',
+    textAlign: 'center',
+    textShadowColor: 'rgba(0,0,0,0.8)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 8,
+  },
+  instructionsSubtext: {
+    color: 'rgba(255,255,255,0.75)',
     fontSize: 13,
-    fontFamily: Platform.OS === 'ios' ? 'Courier New' : 'monospace',
+    textAlign: 'center',
+    textShadowColor: 'rgba(0,0,0,0.6)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 6,
   },
-  loadingOverlay: {
-    position: 'absolute',
-    top: 12,
-    right: 12,
-    backgroundColor: 'rgba(59,130,246,0.85)',
-    borderRadius: 8,
-    padding: 12,
+  analysingBadge: {
+    backgroundColor: 'rgba(245,158,11,0.9)',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
   },
-  loadingText: { color: 'white', fontSize: 14, fontWeight: 'bold' },
-  responseOverlay: {
-    position: 'absolute',
-    top: 12,
-    right: 12,
-    backgroundColor: 'rgba(34,197,94,0.85)',
-    borderRadius: 8,
-    padding: 12,
-    maxWidth: '50%',
-    maxHeight: '60%',
-  },
-  successText: { color: 'white', fontSize: 14, fontWeight: 'bold', marginBottom: 6 },
-  responseDetail: {
+  analysingText: {
     color: 'white',
-    fontSize: 10,
-    fontFamily: Platform.OS === 'ios' ? 'Courier New' : 'monospace',
+    fontWeight: '600',
+    fontSize: 14,
   },
+
   errorOverlay: {
     position: 'absolute',
-    bottom: 120,
-    left: 12,
-    right: 12,
-    backgroundColor: 'rgba(220,38,38,0.85)',
-    borderRadius: 8,
+    bottom: 140,
+    left: 20,
+    right: 20,
+    backgroundColor: 'rgba(220,38,38,0.9)',
+    borderRadius: 10,
     padding: 12,
-    gap: 4,
+    alignItems: 'center',
   },
-  errorText: { color: 'white', fontSize: 14, fontWeight: 'bold' },
-  errorDetail: {
-    color: 'white',
-    fontSize: 11,
-    fontFamily: Platform.OS === 'ios' ? 'Courier New' : 'monospace',
-  },
+  errorText: { color: 'white', fontSize: 13, fontWeight: '600' },
+
+  // ── Résultat ─────────────────────────────────────────────────────────────
   scrollContent: {
-  flexGrow: 1,
-  alignItems: 'center',
-  justifyContent: 'center',
-  paddingBottom: 40,
-  width: '100%',
-  }, 
-  labelContainer:       { width: '100%', paddingHorizontal: 20, paddingTop: 24, paddingBottom: 12, alignItems: 'center' },
-  labelText:            { fontSize: 22, fontWeight: '700', color: '#1a1a1a', textAlign: 'center' },
-  confidenceText:       { fontSize: 16, fontWeight: '400', color: '#666' },
-  labelTextUnknown:     { fontSize: 20, fontWeight: '600', color: '#999', textAlign: 'center' },
-  previewNew:           { width: '100%', aspectRatio: 1, resizeMode: 'cover' },
-  descriptionContainer: { paddingHorizontal: 20, paddingTop: 16 },
-  descriptionText:      { fontSize: 15, color: '#333', lineHeight: 22, textAlign: 'justify' },
-  retakeContainer:      { marginTop: 28, marginBottom: 12 },
+    flexGrow: 1,
+    alignItems: 'center',
+    paddingBottom: 48,
+  },
+  resultHeader: {
+    width: '100%',
+    paddingTop: 52,
+    paddingHorizontal: 20,
+    marginBottom: 8,
+  },
+
+  // Label
+  labelContainer: {
+    width: '100%',
+    paddingHorizontal: 24,
+    paddingTop: 16,
+    paddingBottom: 20,
+    alignItems: 'center',
+    gap: 10,
+  },
+  labelText: {
+    fontSize: 26,
+    fontWeight: '700',
+    color: '#1a1208',
+    textAlign: 'center',
+    letterSpacing: 0.3,
+  },
+  confidenceBadge: {
+    backgroundColor: '#8B6914',
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: 20,
+  },
+  confidenceBadgeText: {
+    color: 'white',
+    fontSize: 12,
+    fontWeight: '600',
+    letterSpacing: 0.5,
+  },
+  labelTextUnknown: {
+    fontSize: 20,
+    fontWeight: '600',
+    color: '#aaa',
+    textAlign: 'center',
+  },
+
+  // 7. Image dans un cadre
+  imageFrame: {
+    width: '88%',
+    borderRadius: 16,
+    overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.15,
+    shadowRadius: 12,
+    elevation: 8,
+  },
+  previewNew: {
+    width: '100%',
+    aspectRatio: 1,
+    resizeMode: 'cover',
+  },
+
+  // 9. Carte description
+  descriptionCard: {
+    width: '88%',
+    marginTop: 20,
+    backgroundColor: 'white',
+    borderRadius: 14,
+    padding: 18,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.07,
+    shadowRadius: 8,
+    elevation: 3,
+    gap: 8,
+  },
+  descriptionLabel: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#8B6914',
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
+  },
+  descriptionText: {
+    fontSize: 15,
+    color: '#3a3020',
+    lineHeight: 23,
+    textAlign: 'left',
+  },
+
+  // Retake
+  retakeContainer: {
+    marginTop: 28,
+    width: '88%',
+  },
+  retakeButton: {
+    borderRadius: 12,
+    overflow: 'hidden',
+    borderWidth: 1.5,
+    borderColor: '#8B6914',
+  },
 });
