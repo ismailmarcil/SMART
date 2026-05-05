@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 CONFIDENCE_THRESHOLD = float(os.getenv("CONFIDENCE_THRESHOLD", "0.85"))
 MONUMENTS_PATH = Path(__file__).resolve().parent.parent / "monuments.json"
 
-with open(MONUMENTS_PATH) as f:
+with open(MONUMENTS_PATH, encoding='utf-8') as f:
     MONUMENTS: dict = json.load(f)
 
 
