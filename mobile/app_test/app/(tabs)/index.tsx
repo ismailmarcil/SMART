@@ -18,9 +18,11 @@
  * - Arrete automatiquement a la premiere reconnaissance reussie.
  * - Permet de relancer manuellement pour identifier un nouveau monument.
  */
+
 import { useRef } from 'react';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { Button, Image, Platform, StyleSheet, ScrollView, Text, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient'; // npx expo install expo-linear-gradient
 
 import { SQUARE_SCREEN_SIZE } from '../../constants/config';
 import { useLocation } from '../../services/useLocation';
@@ -31,7 +33,6 @@ export default function CameraScreen() {
   const cameraRef = useRef(null);
   const { currentLocation } = useLocation();
 
-  // Service de reconnaissance automatique
   const {
     state,
     recognizedMonument,
@@ -41,8 +42,8 @@ export default function CameraScreen() {
   } = useMonumentRecognition({
     cameraRef,
     currentLocation,
-    scanInterval: 2000, // Capture toutes les 2 secondes
-    autoStart: true, // Démarre automatiquement
+    scanInterval: 2000,
+    autoStart: true,
   });
 
   if (!permission) return <View />;
@@ -56,257 +57,344 @@ export default function CameraScreen() {
     );
   }
 
-  // Affichage quand un monument est reconnu (arrêt sur image avec ScrollView)
+  // ── PAGE RÉSULTAT ──────────────────────────────────────────────────────────
   if (state === 'recognized' && recognizedMonument) {
-    const monumentData = recognizedMonument.monumentData;
-    const recognized = monumentData?.recognized;
-    const label = monumentData?.label;
-    const confidence = monumentData?.confidence;
-    const description = monumentData?.description;
+    const monumentData  = recognizedMonument.monumentData;
+    const recognized    = monumentData?.recognized;
+    const label         = monumentData?.label;
+    const confidence    = monumentData?.confidence;
+    const description   = monumentData?.description;
 
     return (
-      <ScrollView 
-        style={styles.container} 
-        contentContainerStyle={styles.scrollContent}
-        centerContent={true}
-      >
-        {/* Label + confidence */}
-        <View style={styles.labelContainer}>
-          {recognized && label && (
-            <Text style={styles.labelText}>
-              {label}
-              {confidence && (
-                <Text style={styles.confidenceText}> ({Math.round(confidence * 100)}%)</Text>
-              )}
-            </Text>
-          )}
-          {!recognized && (
-            <Text style={styles.labelTextUnknown}>Monument non reconnu</Text>
-          )}
-        </View>
+      // 5. Dégradé de fond crème → blanc cassé
+      <LinearGradient colors={['#f5f0e8', '#ffffff']} style={styles.container}>
+        <ScrollView contentContainerStyle={styles.scrollContent}>
 
-        {/* Photo capturée */}
-        <Image 
-          source={{ uri: recognizedMonument.capturedImage.uri }} 
-          style={styles.previewNew} 
-        />
-
-        {/* Description */}
-        {recognized && description && (
-          <View style={styles.descriptionContainer}>
-            <Text style={styles.descriptionText}>{description}</Text>
+          {/* 6. Logo en haut à gauche */}
+          <View style={styles.resultHeader}>
+            <Image
+              source={require('../../assets/images/logo.png')}
+              style={styles.logo}
+            />
           </View>
-        )}
 
-        {/* Bouton Retake pour relancer une nouvelle reconnaissance */}
-        <View style={styles.retakeContainer}>
-          <Button title="Retake" onPress={restartRecognition} />
-        </View>
-      </ScrollView>
+          {/* Label + confidence */}
+          <View style={styles.labelContainer}>
+            {recognized && label ? (
+              <>
+                <Text style={styles.labelText}>{label}</Text>
+                {confidence && (
+                  <View style={styles.confidenceBadge}>
+                    <Text style={styles.confidenceBadgeText}>
+                      {Math.round(confidence * 100)}% de confiance
+                    </Text>
+                  </View>
+                )}
+              </>
+            ) : (
+              <Text style={styles.labelTextUnknown}>Monument non reconnu</Text>
+            )}
+          </View>
+
+          {/* 7. Image dans un cadre avec ombre */}
+          <View style={styles.imageFrame}>
+            <Image
+              source={{ uri: recognizedMonument.capturedImage.uri }}
+              style={styles.previewNew}
+            />
+          </View>
+
+          {/* 9. Description dans une carte */}
+          {recognized && description && (
+            <View style={styles.descriptionCard}>
+              <Text style={styles.descriptionLabel}>À propos</Text>
+              <Text style={styles.descriptionText}>{description}</Text>
+            </View>
+          )}
+
+          {/* Bouton Retake */}
+          <View style={styles.retakeContainer}>
+            <View style={styles.retakeButton}>
+              <Button title="Scanner un nouveau monument" onPress={restartRecognition} color="#8B6914" />
+            </View>
+          </View>
+
+        </ScrollView>
+      </LinearGradient>
     );
   }
 
-  // Mode scanning : caméra active avec reconnaissance automatique
+  // ── PAGE CAMÉRA ────────────────────────────────────────────────────────────
   return (
     <View style={styles.container}>
       <CameraView ref={cameraRef} style={styles.camera} />
 
-      {/* Cadre de visée */}
+      {/* 1. Suppression infoOverlay — GPS retiré */}
+
+      {/* 3. Logo en haut à gauche */}
+      <View style={styles.cameraHeader}>
+        <Image
+          source={require('../../assets/images/logo.png')}
+          style={styles.logo}
+        />
+      </View>
+
+      {/* 2. Cadre avec coins arrondis */}
       <View style={styles.overlay}>
-        <View style={styles.square} />
+        <View style={styles.squareCornerWrapper}>
+          {/* Coin haut gauche */}
+          <View style={[styles.corner, styles.cornerTL]} />
+          {/* Coin haut droite */}
+          <View style={[styles.corner, styles.cornerTR]} />
+          {/* Coin bas gauche */}
+          <View style={[styles.corner, styles.cornerBL]} />
+          {/* Coin bas droite */}
+          <View style={[styles.corner, styles.cornerBR]} />
+        </View>
       </View>
 
-      {/* Informations GPS et état du scan */}
-      <View style={styles.infoOverlay}>
-        <Text style={styles.infoText}>
-          📍 GPS: {currentLocation?.lat?.toFixed(6) ?? 'N/A'}, {currentLocation?.lon?.toFixed(6) ?? 'N/A'}
-        </Text>
-        {state === 'scanning' && (
-          <Text style={[styles.infoText, styles.scanningText]}>
-            🔍 Recherche en cours...
-          </Text>
-        )}
-        {isProcessing && (
-          <Text style={[styles.infoText, styles.processingText]}>
-            ⏳ Analyse...
-          </Text>
+      {/* 4. Instructions sous le carré */}
+      <View style={styles.instructionsOverlay}>
+        {isProcessing ? (
+          <View style={styles.analysingBadge}>
+            <Text style={styles.analysingText}>⏳ Analyse en cours...</Text>
+          </View>
+        ) : (
+          <>
+            <Text style={styles.instructionsText}>Cadrez le monument</Text>
+            <Text style={styles.instructionsSubtext}>
+              La reconnaissance démarre automatiquement
+            </Text>
+          </>
         )}
       </View>
 
-      {/* Affichage des erreurs */}
+      {/* Erreurs */}
       {lastError && (
         <View style={styles.errorOverlay}>
           <Text style={styles.errorText}>⚠️ Erreur de connexion</Text>
-          <Text style={styles.errorDetail}>
-            {typeof lastError === 'string' ? lastError : JSON.stringify(lastError, null, 2)}
-          </Text>
         </View>
       )}
-
-      {/* Instructions */}
-      <View style={styles.instructionsOverlay}>
-        <Text style={styles.instructionsText}>
-          Positionnez votre téléphone face au monument
-        </Text>
-        <Text style={styles.instructionsSubtext}>
-          La reconnaissance se fait automatiquement
-        </Text>
-      </View>
     </View>
   );
 }
 
+const CORNER_SIZE = 28;
+const CORNER_THICKNESS = 3;
+const CORNER_RADIUS = 6;
+
 const styles = StyleSheet.create({
-  container: { flex: 1 },
-  camera: { flex: 1 },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  
-  // Overlay de la caméra en mode scanning
-  overlay: { 
-    ...StyleSheet.absoluteFillObject, 
-    justifyContent: 'center', 
-    alignItems: 'center' 
+  container:  { flex: 1 },
+  camera:     { flex: 1 },
+  center:     { flex: 1, justifyContent: 'center', alignItems: 'center' },
+
+  // ── Caméra ──────────────────────────────────────────────────────────────
+  cameraHeader: {
+    position: 'absolute',
+    top: 52,
+    left: 20,
+    zIndex: 10,
   },
-  square: {
+  logo: {
+    width: 100,
+    height: 100,
+    resizeMode: 'contain',
+  },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  // 2. Carré avec coins stylisés au lieu d'un simple border
+  squareCornerWrapper: {
     width: SQUARE_SCREEN_SIZE,
     height: SQUARE_SCREEN_SIZE,
-    borderWidth: 3,
-    borderColor: 'white',
-    backgroundColor: 'transparent',
+    position: 'relative',
   },
-  
-  // Bouton en bas pour le mode scanning
-  bottomBar: { 
-    position: 'absolute', 
-    bottom: 50, 
-    width: '100%', 
-    alignItems: 'center' 
-  },
-  
-  // Informations GPS et état en mode scanning
-  infoOverlay: {
+  corner: {
     position: 'absolute',
-    top: 12,
-    left: 12,
-    backgroundColor: 'rgba(0,0,0,0.75)',
-    borderRadius: 8,
-    padding: 10,
-    gap: 4,
+    width: CORNER_SIZE,
+    height: CORNER_SIZE,
+    borderColor: 'white',
   },
-  infoText: {
-    color: 'white',
-    fontSize: 13,
-    fontFamily: Platform.OS === 'ios' ? 'Courier New' : 'monospace',
+  cornerTL: {
+    top: 0, left: 0,
+    borderTopWidth: CORNER_THICKNESS,
+    borderLeftWidth: CORNER_THICKNESS,
+    borderTopLeftRadius: CORNER_RADIUS,
   },
-  scanningText: {
-    color: '#3b82f6',
-    fontWeight: 'bold',
-    fontSize: 14,
+  cornerTR: {
+    top: 0, right: 0,
+    borderTopWidth: CORNER_THICKNESS,
+    borderRightWidth: CORNER_THICKNESS,
+    borderTopRightRadius: CORNER_RADIUS,
   },
-  processingText: {
-    color: '#f59e0b',
-    fontWeight: 'bold',
-    fontSize: 14,
+  cornerBL: {
+    bottom: 0, left: 0,
+    borderBottomWidth: CORNER_THICKNESS,
+    borderLeftWidth: CORNER_THICKNESS,
+    borderBottomLeftRadius: CORNER_RADIUS,
   },
-  
-  // Instructions en mode scanning
+  cornerBR: {
+    bottom: 0, right: 0,
+    borderBottomWidth: CORNER_THICKNESS,
+    borderRightWidth: CORNER_THICKNESS,
+    borderBottomRightRadius: CORNER_RADIUS,
+  },
+
+  // 4. Instructions
   instructionsOverlay: {
     position: 'absolute',
-    bottom: 100,
+    bottom: 80,
     left: 20,
     right: 20,
     alignItems: 'center',
+    gap: 6,
   },
   instructionsText: {
     color: 'white',
-    fontSize: 16,
-    fontWeight: 'bold',
+    fontSize: 18,
+    fontWeight: '600',
     textAlign: 'center',
-    textShadowColor: 'rgba(0, 0, 0, 0.75)',
-    textShadowOffset: { width: -1, height: 1 },
-    textShadowRadius: 10,
+    textShadowColor: 'rgba(0,0,0,0.8)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 8,
   },
   instructionsSubtext: {
-    color: 'rgba(255,255,255,0.8)',
-    fontSize: 12,
+    color: 'rgba(255,255,255,0.75)',
+    fontSize: 13,
     textAlign: 'center',
-    marginTop: 4,
-    textShadowColor: 'rgba(0, 0, 0, 0.75)',
-    textShadowOffset: { width: -1, height: 1 },
-    textShadowRadius: 10,
+    textShadowColor: 'rgba(0,0,0,0.6)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 6,
   },
-  
-  // Erreurs en mode scanning
+  analysingBadge: {
+    backgroundColor: 'rgba(245,158,11,0.9)',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
+  },
+  analysingText: {
+    color: 'white',
+    fontWeight: '600',
+    fontSize: 14,
+  },
+
   errorOverlay: {
     position: 'absolute',
-    bottom: 120,
-    left: 12,
-    right: 12,
+    bottom: 140,
+    left: 20,
+    right: 20,
     backgroundColor: 'rgba(220,38,38,0.9)',
-    borderRadius: 8,
+    borderRadius: 10,
     padding: 12,
-    gap: 4,
+    alignItems: 'center',
   },
-  errorText: { 
-    color: 'white', 
-    fontSize: 14, 
-    fontWeight: 'bold' 
-  },
-  errorDetail: {
-    color: 'white',
-    fontSize: 11,
-    fontFamily: Platform.OS === 'ios' ? 'Courier New' : 'monospace',
-  },
-  
-  // Styles ScrollView pour l'affichage du résultat (mode recognized)
+  errorText: { color: 'white', fontSize: 13, fontWeight: '600' },
+
+  // ── Résultat ─────────────────────────────────────────────────────────────
   scrollContent: {
     flexGrow: 1,
     alignItems: 'center',
-    justifyContent: 'center',
-    paddingBottom: 40,
+    paddingBottom: 48,
+  },
+  resultHeader: {
     width: '100%',
+    paddingTop: 52,
+    paddingHorizontal: 20,
+    marginBottom: 8,
   },
-  labelContainer: { 
-    width: '100%', 
-    paddingHorizontal: 20, 
-    paddingTop: 24, 
-    paddingBottom: 12, 
-    alignItems: 'center' 
+
+  // Label
+  labelContainer: {
+    width: '100%',
+    paddingHorizontal: 24,
+    paddingTop: 16,
+    paddingBottom: 20,
+    alignItems: 'center',
+    gap: 10,
   },
-  labelText: { 
-    fontSize: 22, 
-    fontWeight: '700', 
-    color: '#1a1a1a', 
-    textAlign: 'center' 
+  labelText: {
+    fontSize: 26,
+    fontWeight: '700',
+    color: '#1a1208',
+    textAlign: 'center',
+    letterSpacing: 0.3,
   },
-  confidenceText: { 
-    fontSize: 16, 
-    fontWeight: '400', 
-    color: '#666' 
+  confidenceBadge: {
+    backgroundColor: '#8B6914',
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: 20,
   },
-  labelTextUnknown: { 
-    fontSize: 20, 
-    fontWeight: '600', 
-    color: '#999', 
-    textAlign: 'center' 
+  confidenceBadgeText: {
+    color: 'white',
+    fontSize: 12,
+    fontWeight: '600',
+    letterSpacing: 0.5,
   },
-  previewNew: { 
-    width: '100%', 
-    aspectRatio: 1, 
-    resizeMode: 'cover' 
+  labelTextUnknown: {
+    fontSize: 20,
+    fontWeight: '600',
+    color: '#aaa',
+    textAlign: 'center',
   },
-  descriptionContainer: { 
-    paddingHorizontal: 20, 
-    paddingTop: 16 
+
+  // 7. Image dans un cadre
+  imageFrame: {
+    width: '88%',
+    borderRadius: 16,
+    overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.15,
+    shadowRadius: 12,
+    elevation: 8,
   },
-  descriptionText: { 
-    fontSize: 15, 
-    color: '#333', 
-    lineHeight: 22, 
-    textAlign: 'justify' 
+  previewNew: {
+    width: '100%',
+    aspectRatio: 1,
+    resizeMode: 'cover',
   },
-  retakeContainer: { 
-    marginTop: 28, 
-    marginBottom: 12 
+
+  // 9. Carte description
+  descriptionCard: {
+    width: '88%',
+    marginTop: 20,
+    backgroundColor: 'white',
+    borderRadius: 14,
+    padding: 18,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.07,
+    shadowRadius: 8,
+    elevation: 3,
+    gap: 8,
+  },
+  descriptionLabel: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#8B6914',
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
+  },
+  descriptionText: {
+    fontSize: 15,
+    color: '#3a3020',
+    lineHeight: 23,
+    textAlign: 'left',
+  },
+
+  // Retake
+  retakeContainer: {
+    marginTop: 28,
+    width: '88%',
+  },
+  retakeButton: {
+    borderRadius: 12,
+    overflow: 'hidden',
+    borderWidth: 1.5,
+    borderColor: '#8B6914',
   },
 });
