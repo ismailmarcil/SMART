@@ -145,5 +145,5 @@ class PerformanceTracker:
     
     def _get_log_filename(self) -> str:
         """Génère le nom du fichier de log."""
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        return f"request_{self.request_id}_{timestamp}.json"
+        timestamp = datetime.now().strftime("%d%m_%H%M%S")
+        return f"log_backend_{timestamp}.json"
