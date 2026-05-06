@@ -15,7 +15,7 @@ data/
 data_lyon/
 data/raw
 data/augmented
-embeddings/
+# embeddings/
 logs/
 # logs/*.json
 *.bin
