@@ -1,0 +1,13 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: smartvisit-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/embeddings:/app/embeddings
+      - ./Monuments:/app/Monuments:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
