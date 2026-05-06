@@ -17,6 +17,7 @@ data/raw
 data/augmented
 embeddings/
 logs/
+# logs/*.json
 *.bin
 *.sqlite
 *.sqlite3
@@ -29,6 +30,6 @@ AGENT_INSTRUCTIONS.md
 # Evaluation
 images-test/
 logs.txt
-results/
-graphs/
+# results/
+# graphs/
 # result_*.json

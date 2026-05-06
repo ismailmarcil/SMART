@@ -1,0 +1,69 @@
+{
+  "request_id": "fdf92ad4",
+  "timestamp": "2026-05-05T16:47:19.245714",
+  "gps_enabled": false,
+  "db_size": 254,
+  "steps": [
+    {
+      "name": "image_decode",
+      "start_time": 1777992437.1750355,
+      "start_timestamp": "2026-05-05T16:47:17.175035",
+      "duration_ms": 34.757137298583984
+    },
+    {
+      "name": "get_model",
+      "start_time": 1777992437.2097926,
+      "start_timestamp": "2026-05-05T16:47:17.209792",
+      "duration_ms": 1708.6131572723389
+    },
+    {
+      "name": "get_transform",
+      "start_time": 1777992438.9184058,
+      "start_timestamp": "2026-05-05T16:47:18.918405",
+      "duration_ms": 0.0
+    },
+    {
+      "name": "image_preprocessing",
+      "start_time": 1777992438.9184058,
+      "start_timestamp": "2026-05-05T16:47:18.918405",
+      "duration_ms": 22.010326385498047
+    },
+    {
+      "name": "dino_forward",
+      "start_time": 1777992438.940416,
+      "start_timestamp": "2026-05-05T16:47:18.940415",
+      "duration_ms": 279.2360782623291
+    },
+    {
+      "name": "embedding_normalization",
+      "start_time": 1777992439.2196522,
+      "start_timestamp": "2026-05-05T16:47:19.219652",
+      "duration_ms": 1.9974708557128906
+    },
+    {
+      "name": "embedding_total",
+      "start_time": 1777992437.2097926,
+      "start_timestamp": "2026-05-05T16:47:17.209792",
+      "duration_ms": 2012.85719871521
+    },
+    {
+      "name": "retrieval_search",
+      "start_time": 1777992439.2226498,
+      "start_timestamp": "2026-05-05T16:47:19.222649",
+      "duration_ms": 21.068096160888672
+    },
+    {
+      "name": "metadata_enrichment",
+      "start_time": 1777992439.243718,
+      "start_timestamp": "2026-05-05T16:47:19.243717",
+      "duration_ms": 1.9962787628173828
+    },
+    {
+      "name": "result_formatting",
+      "start_time": 1777992439.2457142,
+      "start_timestamp": "2026-05-05T16:47:19.245714",
+      "duration_ms": 0.0
+    }
+  ],
+  "total_duration_ms": 2072.077989578247
+}

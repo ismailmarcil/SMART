@@ -53,3 +53,5 @@ ENV/
 __pycache__/
 *.py[cod]
 *$py.class
+
+constants/config.ts

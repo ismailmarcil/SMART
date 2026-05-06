@@ -1,0 +1,51 @@
+{
+  "request_id": "ecb503d4",
+  "timestamp": "2026-05-05T16:07:27.366900",
+  "gps_enabled": false,
+  "db_size": 254,
+  "steps": [
+    {
+      "name": "image_decode",
+      "start_time": 1777990047.1343365,
+      "start_timestamp": "2026-05-05T16:07:27.134336",
+      "duration_ms": 11.992454528808594
+    },
+    {
+      "name": "image_preprocessing",
+      "start_time": 1777990047.1473334,
+      "start_timestamp": "2026-05-05T16:07:27.147333",
+      "duration_ms": 6.997346878051758
+    },
+    {
+      "name": "dino_forward",
+      "start_time": 1777990047.1543307,
+      "start_timestamp": "2026-05-05T16:07:27.154330",
+      "duration_ms": 200.18935203552246
+    },
+    {
+      "name": "embedding_normalization",
+      "start_time": 1777990047.3555207,
+      "start_timestamp": "2026-05-05T16:07:27.355520",
+      "duration_ms": 0.0
+    },
+    {
+      "name": "embedding_total",
+      "start_time": 1777990047.146329,
+      "start_timestamp": "2026-05-05T16:07:27.146328",
+      "duration_ms": 209.19179916381836
+    },
+    {
+      "name": "metadata_enrichment",
+      "start_time": 1777990047.3669007,
+      "start_timestamp": "2026-05-05T16:07:27.366900",
+      "duration_ms": 0.0
+    },
+    {
+      "name": "result_formatting",
+      "start_time": 1777990047.3669007,
+      "start_timestamp": "2026-05-05T16:07:27.366900",
+      "duration_ms": 0.0
+    }
+  ],
+  "total_duration_ms": 234.57050323486328
+}

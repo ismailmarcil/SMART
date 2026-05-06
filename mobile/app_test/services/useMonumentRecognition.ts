@@ -21,6 +21,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { sendToBackend, GpsData } from './apiClient';
 import { processPhoto } from './imageProcessing';
+import * as FileSystem from 'expo-file-system/legacy';
 
 export type RecognitionState = 'idle' | 'scanning' | 'recognized';
 
@@ -52,6 +53,11 @@ export function useMonumentRecognition({
   const [recognizedMonument, setRecognizedMonument] = useState<RecognizedMonument | null>(null);
   const [lastError, setLastError] = useState<any>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [lastElapsed, setLastElapsed] = useState<number | null>(null);
+  const [zoom, setZoom] = useState(0);
+  const baseZoomRef = useRef(0);
+
+
 
   const scanIntervalRef = useRef<number | null>(null);
   const isMountedRef = useRef(true);
@@ -91,6 +97,7 @@ export function useMonumentRecognition({
       console.log('🔍 [Recognition] Envoi au backend...');
 
       // Envoyer au backend
+      const start = Date.now();
       const result = await sendToBackend({
         base64: processed.base64,
         gps: currentLocation ?? { lat: null, lon: null, accuracy_m: null },
@@ -98,7 +105,27 @@ export function useMonumentRecognition({
         height: processed.height,
         timestamp: new Date().toISOString(),
       });
+      const elapsed = Date.now() - start;
+      setLastElapsed(elapsed);
+      console.log('⏱️ [Recognition] Temps de réponse:', elapsed, 'ms');
+      // Ecrire le temps de réponse dans le fichier texte ../logs/processTime.txt
+      const logEntry = JSON.stringify({
+        recognized: result?.recognized ?? false,
+        timeResponse: elapsed,
+      }) + '\n';
 
+      const logsDir = FileSystem.documentDirectory + 'logs/';
+      const logFile = logsDir + 'processTime.json';
+      await FileSystem.makeDirectoryAsync(logsDir, { intermediates: true });
+      const logInfo = await FileSystem.getInfoAsync(logFile);
+      const previousLogs = logInfo.exists
+        ? await FileSystem.readAsStringAsync(logFile, { encoding: FileSystem.EncodingType.UTF8 })
+        : '';
+      await FileSystem.writeAsStringAsync(
+        logFile,
+        previousLogs + logEntry,
+        { encoding: FileSystem.EncodingType.UTF8 }
+      );
       console.log('✅ [Recognition] Réponse reçue:', result);
 
       // Vérifier si un monument a été reconnu (backend retourne recognized: true)
@@ -152,6 +179,7 @@ export function useMonumentRecognition({
     // Réinitialiser l'état
     setRecognizedMonument(null);
     setLastError(null);
+    setLastElapsed(null);
     setState('scanning');
 
     // Première capture immédiate
@@ -177,6 +205,15 @@ export function useMonumentRecognition({
     }
   };
 
+  const onPinchStart = () => {
+    baseZoomRef.current = zoom;
+  };
+
+  const onPinchUpdate = (scale: number) => {
+    setZoom(Math.min(1, Math.max(0, baseZoomRef.current + (scale - 1) * 0.5)));
+  };
+
+
   // Fonction pour relancer une nouvelle reconnaissance
   const restartRecognition = () => {
     console.log('🔄 [Recognition] Relance de la reconnaissance');
@@ -190,6 +227,7 @@ export function useMonumentRecognition({
     // Réinitialiser tous les états
     setRecognizedMonument(null);
     setLastError(null);
+    setLastElapsed(null);
     isProcessingRef.current = false;
     setIsProcessing(false);
     setState('scanning');
@@ -224,7 +262,11 @@ export function useMonumentRecognition({
     state,
     recognizedMonument,
     lastError,
+    lastElapsed,
     isProcessing,
+    zoom,
+    onPinchStart,
+    onPinchUpdate,
     startScanning,
     stopScanning,
     restartRecognition,

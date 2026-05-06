@@ -1,0 +1,33 @@
+{
+  "request_id": "3d3aaa34",
+  "timestamp": "2026-05-05T15:54:27.744762",
+  "gps_enabled": false,
+  "db_size": 254,
+  "steps": [
+    {
+      "name": "image_decode",
+      "start_time": 1777989264.8847356,
+      "start_timestamp": "2026-05-05T15:54:24.884735",
+      "duration_ms": 66.28298759460449
+    },
+    {
+      "name": "embedding",
+      "start_time": 1777989264.9510186,
+      "start_timestamp": "2026-05-05T15:54:24.951018",
+      "duration_ms": 2774.6052742004395
+    },
+    {
+      "name": "metadata_enrichment",
+      "start_time": 1777989267.7437608,
+      "start_timestamp": "2026-05-05T15:54:27.743761",
+      "duration_ms": 1.0013580322265625
+    },
+    {
+      "name": "result_formatting",
+      "start_time": 1777989267.7447622,
+      "start_timestamp": "2026-05-05T15:54:27.744762",
+      "duration_ms": 0.0
+    }
+  ],
+  "total_duration_ms": 2863.016366958618
+}
