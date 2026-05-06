@@ -88,11 +88,11 @@ export async function sendToBackend(payload: SendPayload): Promise<any> {
         message: `Le backend n'a pas repondu apres ${Math.round(API_TIMEOUT_MS / 1000)} s`,
         url: API_URL,
       };
-      console.error('❌ [apiClient] Timeout:', timeoutError);
+      console.log('❌ [apiClient] Timeout:', timeoutError);
       throw timeoutError;
     }
 
-    console.error('❌ [apiClient] Erreur:', err);
+    console.log('❌ [apiClient] Erreur:', err);
     throw err;
   }
 }
