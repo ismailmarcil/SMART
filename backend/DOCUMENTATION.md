@@ -176,7 +176,7 @@ Copie et convertit les images de `data_lyon/` vers `data/raw/` :
 ### 2. `scripts/build_dataset.py`
 
 Augmente les images pour améliorer la robustesse du modèle :
-- **Rotations** : -30°, -20°, -10°, 0°, +10°, +20°, +30° (fond noir)
+- **Rotations** : -20°, -10°, 0°, +10°, +20° (fond noir)
 - **Zooms** : 1.0x, 1.5x, 2.0x (crop centré à la taille originale)
 - **Combinaison** : 7 rotations × 3 zooms = 21 images par source
 - Nommage : `<stem>_r<angle>_s<scale>.jpg`

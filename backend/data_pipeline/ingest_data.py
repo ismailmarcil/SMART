@@ -20,7 +20,7 @@ from app.retrieval import add_embeddings
 
 def create_augmentations(img: Image.Image) -> dict[str, Image.Image]:
     """Applique les augmentations (rotations et scales) et retourne un dictionnaire {suffix: image}."""
-    rotations = [-30, -20, -10, 0, 10, 20, 30]
+    rotations = [-20, -10, 0, 10, 20]
     scales = [1.0, 1.5, 2.0]
     results = {}
     
