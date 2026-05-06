@@ -31,5 +31,5 @@ AGENT_INSTRUCTIONS.md
 images-test/
 logs.txt
 results/
-graphs/
+# graphs/
 result_*.json

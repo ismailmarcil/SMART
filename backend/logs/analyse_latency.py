@@ -21,8 +21,8 @@ def analyze_logs(log_dir: Path):
         print(f"Aucun fichier JSON trouvé dans {log_dir}")
         return
 
-    analyzed_count = 0
-    skipped_warmup_count = 0
+    # analyzed_count = 0
+    # skipped_warmup_count = 0
 
     for file_path in json_files:
         try:
@@ -30,17 +30,17 @@ def analyze_logs(log_dir: Path):
 
             # Ignorer les logs où le modèle a été chargé
             # Ces logs correspondent à une latence à froid, non représentative.
-            skip_log = False
-            for step in log.get("steps", []):
-                if step.get("name") == "get_model" and step.get("duration_ms", 0) > 0:
-                    skip_log = True
-                    break
+            # skip_log = False
+            # for step in log.get("steps", []):
+            #     if step.get("name") == "get_model" and step.get("duration_ms", 0) > 0:
+            #         skip_log = True
+            #         break
 
-            if skip_log:
-                skipped_warmup_count += 1
-                continue
+            # if skip_log:
+            #     skipped_warmup_count += 1
+            #     continue
 
-            analyzed_count += 1
+            # analyzed_count += 1
 
             total_durations.append(log.get("total_duration_ms", 0.0))
 
@@ -62,8 +62,9 @@ def analyze_logs(log_dir: Path):
 
     print("\n===== Synthèse des logs de latence =====")
     print(f"Nombre de fichiers trouvés : {len(json_files)}")
-    print(f"Nombre de fichiers analysés : {analyzed_count}")
-    print(f"Logs ignorés car chargement du modèle : {skipped_warmup_count}")
+    # print(f"Nombre de fichiers analysés : {analyzed_count}")
+    # print(f"Logs ignorés car chargement du modèle : {skipped_warmup_count}")
+    print(f"Nombre de fichiers analysés : {len(json_files)}")
 
     if db_sizes:
         print(f"Taille moyenne de la base : {sum(db_sizes) / len(db_sizes):.1f} documents")
@@ -80,6 +81,8 @@ def analyze_logs(log_dir: Path):
 
     print("\nMoyenne par étape :")
     for step_name, durations in sorted(step_durations.items()):
+        if step_name == "embedding_total":
+            continue
         avg = sum(durations) / len(durations)
         min_val = min(durations)
         max_val = max(durations)
