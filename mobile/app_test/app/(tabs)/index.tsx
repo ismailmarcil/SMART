@@ -166,11 +166,11 @@ export default function CameraScreen() {
           <View style={styles.instructionsOverlay}>
             {isProcessing ? (
               <View style={styles.analysingBadge}>
-                <Text style={styles.analysingText}>⏳ Analyse en cours...</Text>
+                <Text style={styles.analysingText}>⏳ Veuillez patienter...</Text>
               </View>
             ) : (
               <>
-                <Text style={styles.instructionsText}>Cadrez le monument</Text>
+                <Text style={styles.instructionsText}>Cadrez le monument à l'intérieur du carré</Text>
                 <Text style={styles.instructionsSubtext}>
                   La reconnaissance démarre automatiquement
                 </Text>
