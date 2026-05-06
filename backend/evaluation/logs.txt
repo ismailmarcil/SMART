@@ -232,3 +232,32 @@ Reconnaissances correctes par monument :
   - sculpture_louise_labe : 1 / 1 (100.00%)
   - theatres_romains_fourviere : 4 / 4 (100.00%)
   - tour_metallique_fourviere : 4 / 4 (100.00%)
+==================================================
+Date de l'évaluation : 2026-05-06 22:23:28
+Paramètres : proportion=80%, augmentation=True, patch=False, filter_gps=False, detailed_eval=True, top_k=50, patch_test=False, augmentation_test=False, save_output_dir=None
+Reconnaissances correctes totales : 75 / 79 (94.94%)
+Score moyen de distance (bons résultats) : 0.1537
+Score moyen du 1er correct récupéré : 0.9183
+Score moyen du 1er incorrect (distinct) récupéré : 0.8076
+Reconnaissances correctes par monument :
+  - basilique_de_fourviere : 3 / 4 (75.00%)
+  - cathedrale_saint_jean : 3 / 4 (75.00%)
+  - clocher_de_la_charite : 2 / 2 (100.00%)
+  - eglise_saint_nizier : 5 / 5 (100.00%)
+  - fontaine_bartholdi : 5 / 5 (100.00%)
+  - fresque_des_lyonnais : 5 / 6 (83.33%)
+  - galerie_des_terreaux : 3 / 3 (100.00%)
+  - horloge_charvet : 4 / 4 (100.00%)
+  - hotel_de_ville_de_lyon : 8 / 9 (88.89%)
+  - le_soleil_ipousteguy : 1 / 1 (100.00%)
+  - l_arbre_a_fleurs : 3 / 3 (100.00%)
+  - memorial_du_genocide_armenien : 2 / 2 (100.00%)
+  - monument_aux_morts_de_l_ile_du_souvenir : 3 / 3 (100.00%)
+  - musee_beaux_arts : 3 / 3 (100.00%)
+  - opera_de_lyon : 5 / 5 (100.00%)
+  - palais_de_justice_24_colonnes : 4 / 4 (100.00%)
+  - palais_de_la_bourse : 3 / 3 (100.00%)
+  - pyramide_histoire_lyon : 4 / 4 (100.00%)
+  - sculpture_louise_labe : 1 / 1 (100.00%)
+  - theatres_romains_fourviere : 4 / 4 (100.00%)
+  - tour_metallique_fourviere : 4 / 4 (100.00%)
