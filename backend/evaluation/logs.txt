@@ -1,0 +1,234 @@
+
+==================================================
+Date de l'évaluation : 2026-05-04 10:41:37
+Paramètres : proportion=80%, augmentation=False, patch=False, filter_gps=False
+Reconnaissances correctes totales : 67 / 78 (85.90%)
+Score moyen de distance (bons résultats) : 0.1338
+Reconnaissances correctes par monument :
+  - bat_bs : 0 / 2 (0.00%)
+  - bat_gcu : 4 / 5 (80.00%)
+  - bat_gen : 1 / 2 (50.00%)
+  - bat_gi : 0 / 2 (0.00%)
+  - bat_gm : 9 / 9 (100.00%)
+  - bat_tc : 3 / 3 (100.00%)
+  - bmc : 3 / 3 (100.00%)
+  - clocher_de_la_charite : 1 / 1 (100.00%)
+  - eglise_saint_nizier : 3 / 3 (100.00%)
+  - fontaine_bartholdi : 3 / 3 (100.00%)
+  - galerie_des_terreaux : 1 / 1 (100.00%)
+  - gaston_berger : 4 / 4 (100.00%)
+  - GE : 5 / 5 (100.00%)
+  - gymnase : 3 / 3 (100.00%)
+  - horloge_charvet : 1 / 1 (100.00%)
+  - hotel_de_ville_de_lyon : 6 / 6 (100.00%)
+  - humas : 3 / 3 (100.00%)
+  - IF : 0 / 1 (0.00%)
+  - laura_bassi : 1 / 2 (50.00%)
+  - le_soleil_ipousteguy : 1 / 1 (100.00%)
+  - l_arbre_a_fleurs : 1 / 1 (100.00%)
+  - marc_seguin : 0 / 2 (0.00%)
+  - memorial_du_genocide_armenien : 3 / 3 (100.00%)
+  - monument_aux_morts_de_l_ile_du_souvenir : 2 / 2 (100.00%)
+  - opera_de_lyon : 4 / 4 (100.00%)
+  - palais_de_la_bourse : 2 / 2 (100.00%)
+  - ri : 2 / 2 (100.00%)
+  - rotonde : 1 / 2 (50.00%)
+==================================================
+Date de l'évaluation : 2026-05-05 12:08:02
+Paramètres : proportion=80%, augmentation=False, patch=False, filter_gps=False, detailed_eval=True, top_k=20, patch_test=False, augmentation_test=False, save_output_dir=None
+Reconnaissances correctes totales : 67 / 77 (87.01%)
+Score moyen de distance (bons résultats) : 0.1358
+Score moyen du 1er correct récupéré : 0.9224
+Score moyen du 1er incorrect (distinct) récupéré : 0.8264
+Reconnaissances correctes par monument :
+  - bat_bs : 1 / 2 (50.00%)
+  - bat_gcu : 5 / 5 (100.00%)
+  - bat_gen : 2 / 2 (100.00%)
+  - bat_gi : 0 / 2 (0.00%)
+  - bat_gm : 9 / 9 (100.00%)
+  - bat_tc : 2 / 3 (66.67%)
+  - bmc : 3 / 3 (100.00%)
+  - clocher_de_la_charite : 1 / 1 (100.00%)
+  - eglise_saint_nizier : 3 / 3 (100.00%)
+  - fontaine_bartholdi : 3 / 3 (100.00%)
+  - galerie_des_terreaux : 1 / 1 (100.00%)
+  - gaston_berger : 2 / 4 (50.00%)
+  - GE : 5 / 5 (100.00%)
+  - gymnase : 3 / 3 (100.00%)
+  - horloge_charvet : 1 / 1 (100.00%)
+  - hotel_de_ville_de_lyon : 6 / 6 (100.00%)
+  - humas : 3 / 3 (100.00%)
+  - laura_bassi : 0 / 2 (0.00%)
+  - le_soleil_ipousteguy : 1 / 1 (100.00%)
+  - l_arbre_a_fleurs : 1 / 1 (100.00%)
+  - marc_seguin : 0 / 2 (0.00%)
+  - memorial_du_genocide_armenien : 3 / 3 (100.00%)
+  - monument_aux_morts_de_l_ile_du_souvenir : 2 / 2 (100.00%)
+  - opera_de_lyon : 4 / 4 (100.00%)
+  - palais_de_la_bourse : 2 / 2 (100.00%)
+  - ri : 2 / 2 (100.00%)
+  - rotonde : 2 / 2 (100.00%)
+==================================================
+Date de l'évaluation : 2026-05-05 13:49:23
+Paramètres : proportion=80%, augmentation=False, patch=False, filter_gps=False, detailed_eval=True, top_k=20, patch_test=False, augmentation_test=False, save_output_dir=None
+Reconnaissances correctes totales : 63 / 77 (81.82%)
+Score moyen de distance (bons résultats) : 0.1300
+Score moyen du 1er correct récupéré : 0.9216
+Score moyen du 1er incorrect (distinct) récupéré : 0.8209
+Reconnaissances correctes par monument :
+  - bat_bs : 1 / 2 (50.00%)
+  - bat_gcu : 4 / 5 (80.00%)
+  - bat_gen : 1 / 2 (50.00%)
+  - bat_gi : 0 / 2 (0.00%)
+  - bat_gm : 9 / 9 (100.00%)
+  - bat_tc : 2 / 3 (66.67%)
+  - bmc : 3 / 3 (100.00%)
+  - clocher_de_la_charite : 1 / 1 (100.00%)
+  - eglise_saint_nizier : 3 / 3 (100.00%)
+  - fontaine_bartholdi : 3 / 3 (100.00%)
+  - galerie_des_terreaux : 1 / 1 (100.00%)
+  - gaston_berger : 2 / 4 (50.00%)
+  - GE : 5 / 5 (100.00%)
+  - gymnase : 3 / 3 (100.00%)
+  - horloge_charvet : 1 / 1 (100.00%)
+  - hotel_de_ville_de_lyon : 6 / 6 (100.00%)
+  - humas : 3 / 3 (100.00%)
+  - laura_bassi : 0 / 2 (0.00%)
+  - le_soleil_ipousteguy : 1 / 1 (100.00%)
+  - l_arbre_a_fleurs : 1 / 1 (100.00%)
+  - marc_seguin : 0 / 2 (0.00%)
+  - memorial_du_genocide_armenien : 3 / 3 (100.00%)
+  - monument_aux_morts_de_l_ile_du_souvenir : 2 / 2 (100.00%)
+  - opera_de_lyon : 4 / 4 (100.00%)
+  - palais_de_la_bourse : 2 / 2 (100.00%)
+  - ri : 1 / 2 (50.00%)
+  - rotonde : 1 / 2 (50.00%)
+==================================================
+Date de l'évaluation : 2026-05-06 10:40:15
+Paramètres : proportion=80%, augmentation=False, patch=False, filter_gps=False, detailed_eval=True, top_k=30, patch_test=False, augmentation_test=False, save_output_dir=None
+Reconnaissances correctes totales : 110 / 128 (85.94%)
+Score moyen de distance (bons résultats) : 0.1777
+Score moyen du 1er correct récupéré : 0.8982
+Score moyen du 1er incorrect (distinct) récupéré : 0.7933
+Reconnaissances correctes par monument :
+  - basilique_de_fourviere : 2 / 4 (50.00%)
+  - bat_bs : 1 / 2 (50.00%)
+  - bat_gcu : 5 / 5 (100.00%)
+  - bat_gen : 0 / 2 (0.00%)
+  - bat_gi : 0 / 2 (0.00%)
+  - bat_gm : 9 / 9 (100.00%)
+  - bat_tc : 3 / 3 (100.00%)
+  - bmc : 2 / 3 (66.67%)
+  - cathedrale_saint_jean : 3 / 4 (75.00%)
+  - clocher_de_la_charite : 2 / 2 (100.00%)
+  - eglise_saint_nizier : 4 / 5 (80.00%)
+  - fontaine_bartholdi : 5 / 5 (100.00%)
+  - fresque_des_lyonnais : 5 / 6 (83.33%)
+  - galerie_des_terreaux : 3 / 3 (100.00%)
+  - gaston_berger : 2 / 4 (50.00%)
+  - GE : 5 / 5 (100.00%)
+  - gymnase : 3 / 3 (100.00%)
+  - horloge_charvet : 4 / 4 (100.00%)
+  - hotel_de_ville_de_lyon : 9 / 9 (100.00%)
+  - humas : 3 / 3 (100.00%)
+  - laura_bassi : 2 / 2 (100.00%)
+  - le_soleil_ipousteguy : 1 / 1 (100.00%)
+  - l_arbre_a_fleurs : 2 / 3 (66.67%)
+  - marc_seguin : 0 / 2 (0.00%)
+  - memorial_du_genocide_armenien : 2 / 2 (100.00%)
+  - monument_aux_morts_de_l_ile_du_souvenir : 3 / 3 (100.00%)
+  - musee_beaux_arts : 3 / 3 (100.00%)
+  - opera_de_lyon : 5 / 5 (100.00%)
+  - palais_de_justice_24_colonnes : 4 / 4 (100.00%)
+  - palais_de_la_bourse : 3 / 3 (100.00%)
+  - pyramide_histoire_lyon : 4 / 4 (100.00%)
+  - ri : 1 / 2 (50.00%)
+  - rotonde : 1 / 2 (50.00%)
+  - sculpture_louise_labe : 1 / 1 (100.00%)
+  - theatres_romains_fourviere : 4 / 4 (100.00%)
+  - tour_metallique_fourviere : 4 / 4 (100.00%)
+==================================================
+Date de l'évaluation : 2026-05-06 10:56:22
+Paramètres : proportion=80%, augmentation=False, patch=False, filter_gps=False, detailed_eval=True, top_k=30, patch_test=False, augmentation_test=False, save_output_dir=None
+Reconnaissances correctes totales : 74 / 79 (93.67%)
+Score moyen de distance (bons résultats) : 0.1700
+Score moyen du 1er correct récupéré : 0.9042
+Score moyen du 1er incorrect (distinct) récupéré : 0.7481
+Reconnaissances correctes par monument :
+  - basilique_de_fourviere : 3 / 4 (75.00%)
+  - cathedrale_saint_jean : 4 / 4 (100.00%)
+  - clocher_de_la_charite : 2 / 2 (100.00%)
+  - eglise_saint_nizier : 4 / 5 (80.00%)
+  - fontaine_bartholdi : 5 / 5 (100.00%)
+  - fresque_des_lyonnais : 5 / 6 (83.33%)
+  - galerie_des_terreaux : 3 / 3 (100.00%)
+  - horloge_charvet : 4 / 4 (100.00%)
+  - hotel_de_ville_de_lyon : 8 / 9 (88.89%)
+  - le_soleil_ipousteguy : 1 / 1 (100.00%)
+  - l_arbre_a_fleurs : 3 / 3 (100.00%)
+  - memorial_du_genocide_armenien : 1 / 2 (50.00%)
+  - monument_aux_morts_de_l_ile_du_souvenir : 3 / 3 (100.00%)
+  - musee_beaux_arts : 3 / 3 (100.00%)
+  - opera_de_lyon : 5 / 5 (100.00%)
+  - palais_de_justice_24_colonnes : 4 / 4 (100.00%)
+  - palais_de_la_bourse : 3 / 3 (100.00%)
+  - pyramide_histoire_lyon : 4 / 4 (100.00%)
+  - sculpture_louise_labe : 1 / 1 (100.00%)
+  - theatres_romains_fourviere : 4 / 4 (100.00%)
+  - tour_metallique_fourviere : 4 / 4 (100.00%)
+==================================================
+Date de l'évaluation : 2026-05-06 11:25:31
+Paramètres : proportion=80%, augmentation=False, patch=False, filter_gps=False, detailed_eval=True, top_k=30, patch_test=False, augmentation_test=True, save_output_dir=None
+Reconnaissances correctes totales : 1108 / 1185 (93.50%)
+Score moyen de distance (bons résultats) : 0.2218
+Score moyen du 1er correct récupéré : 0.8764
+Score moyen du 1er incorrect (distinct) récupéré : 0.7278
+Reconnaissances correctes par monument :
+  - basilique_de_fourviere : 55 / 60 (91.67%)
+  - cathedrale_saint_jean : 46 / 60 (76.67%)
+  - clocher_de_la_charite : 30 / 30 (100.00%)
+  - eglise_saint_nizier : 48 / 75 (64.00%)
+  - fontaine_bartholdi : 75 / 75 (100.00%)
+  - fresque_des_lyonnais : 90 / 90 (100.00%)
+  - galerie_des_terreaux : 33 / 45 (73.33%)
+  - horloge_charvet : 58 / 60 (96.67%)
+  - hotel_de_ville_de_lyon : 134 / 135 (99.26%)
+  - le_soleil_ipousteguy : 15 / 15 (100.00%)
+  - l_arbre_a_fleurs : 31 / 45 (68.89%)
+  - memorial_du_genocide_armenien : 28 / 30 (93.33%)
+  - monument_aux_morts_de_l_ile_du_souvenir : 45 / 45 (100.00%)
+  - musee_beaux_arts : 45 / 45 (100.00%)
+  - opera_de_lyon : 75 / 75 (100.00%)
+  - palais_de_justice_24_colonnes : 60 / 60 (100.00%)
+  - palais_de_la_bourse : 45 / 45 (100.00%)
+  - pyramide_histoire_lyon : 60 / 60 (100.00%)
+  - sculpture_louise_labe : 15 / 15 (100.00%)
+  - theatres_romains_fourviere : 60 / 60 (100.00%)
+  - tour_metallique_fourviere : 60 / 60 (100.00%)
+==================================================
+Date de l'évaluation : 2026-05-06 21:28:54
+Paramètres : proportion=80%, augmentation=True, patch=False, filter_gps=False, detailed_eval=False, top_k=50, patch_test=False, augmentation_test=False, save_output_dir=None
+Reconnaissances correctes totales : 75 / 79 (94.94%)
+Score moyen de distance (bons résultats) : 0.1450
+Reconnaissances correctes par monument :
+  - basilique_de_fourviere : 4 / 4 (100.00%)
+  - cathedrale_saint_jean : 3 / 4 (75.00%)
+  - clocher_de_la_charite : 2 / 2 (100.00%)
+  - eglise_saint_nizier : 5 / 5 (100.00%)
+  - fontaine_bartholdi : 5 / 5 (100.00%)
+  - fresque_des_lyonnais : 6 / 6 (100.00%)
+  - galerie_des_terreaux : 3 / 3 (100.00%)
+  - horloge_charvet : 3 / 4 (75.00%)
+  - hotel_de_ville_de_lyon : 8 / 9 (88.89%)
+  - le_soleil_ipousteguy : 1 / 1 (100.00%)
+  - l_arbre_a_fleurs : 3 / 3 (100.00%)
+  - memorial_du_genocide_armenien : 1 / 2 (50.00%)
+  - monument_aux_morts_de_l_ile_du_souvenir : 3 / 3 (100.00%)
+  - musee_beaux_arts : 3 / 3 (100.00%)
+  - opera_de_lyon : 5 / 5 (100.00%)
+  - palais_de_justice_24_colonnes : 4 / 4 (100.00%)
+  - palais_de_la_bourse : 3 / 3 (100.00%)
+  - pyramide_histoire_lyon : 4 / 4 (100.00%)
+  - sculpture_louise_labe : 1 / 1 (100.00%)
+  - theatres_romains_fourviere : 4 / 4 (100.00%)
+  - tour_metallique_fourviere : 4 / 4 (100.00%)

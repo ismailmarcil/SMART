@@ -1,0 +1,871 @@
+[
+  {
+    "test_image": "france-002971_-_basilica_of_notre-dame_de_fourviere_16124922681_.jpg_orig",
+    "true_monument": {
+      "id": "basilique_de_fourviere",
+      "label": "basilique_de_fourviere"
+    },
+    "recognized_monument": {
+      "id": "basilique_de_fourviere",
+      "score": 0.7635260820388794
+    }
+  },
+  {
+    "test_image": "basilique_notre_dame_de_fourviere_lyon_36221415742_.jpg_orig",
+    "true_monument": {
+      "id": "basilique_de_fourviere",
+      "label": "basilique_de_fourviere"
+    },
+    "recognized_monument": {
+      "id": "basilique_de_fourviere",
+      "score": 0.9400231540203094
+    }
+  },
+  {
+    "test_image": "lyon_-_notre-dame_de_fourviere_6918.jpg_orig",
+    "true_monument": {
+      "id": "basilique_de_fourviere",
+      "label": "basilique_de_fourviere"
+    },
+    "recognized_monument": {
+      "id": "basilique_de_fourviere",
+      "score": 0.8710275888442993
+    }
+  },
+  {
+    "test_image": "charles_dufraine_larchange_michel_tenant_une_epee_1891-1895_fronton_de_la_facade_principale_basilique_notre-dame_de.jpg_orig",
+    "true_monument": {
+      "id": "basilique_de_fourviere",
+      "label": "basilique_de_fourviere"
+    },
+    "recognized_monument": {
+      "id": "basilique_de_fourviere",
+      "score": 0.9027192890644073
+    }
+  },
+  {
+    "test_image": "lyon_katedra_22.jpg_orig",
+    "true_monument": {
+      "id": "cathedrale_saint_jean",
+      "label": "cathedrale_saint_jean"
+    },
+    "recognized_monument": {
+      "id": "cathedrale_saint_jean",
+      "score": 0.9175193607807159
+    }
+  },
+  {
+    "test_image": "cathedrale_st_jean_facade_ouest_lyon_15.jpg_orig",
+    "true_monument": {
+      "id": "cathedrale_saint_jean",
+      "label": "cathedrale_saint_jean"
+    },
+    "recognized_monument": {
+      "id": "cathedrale_saint_jean",
+      "score": 0.8813655972480774
+    }
+  },
+  {
+    "test_image": "cathedrale_st_jean_facade_ouest_lyon_19.jpg_orig",
+    "true_monument": {
+      "id": "cathedrale_saint_jean",
+      "label": "cathedrale_saint_jean"
+    },
+    "recognized_monument": {
+      "id": "cathedrale_saint_jean",
+      "score": 0.9271383285522461
+    }
+  },
+  {
+    "test_image": "public_library_cathedrale_saint-jean-baptiste_old_town_lyon_35552703524_.jpg_orig",
+    "true_monument": {
+      "id": "cathedrale_saint_jean",
+      "label": "cathedrale_saint_jean"
+    },
+    "recognized_monument": {
+      "id": "eglise_saint_nizier",
+      "score": 0.8359003961086273
+    }
+  },
+  {
+    "test_image": "le_clocher_de_l_hopital_de_la_charite_de_lyon-004.jpg_orig",
+    "true_monument": {
+      "id": "clocher_de_la_charite",
+      "label": "clocher_de_la_charite"
+    },
+    "recognized_monument": {
+      "id": "clocher_de_la_charite",
+      "score": 0.8902891874313354
+    }
+  },
+  {
+    "test_image": "clocher_hopital_charite_lyon_4.jpg_orig",
+    "true_monument": {
+      "id": "clocher_de_la_charite",
+      "label": "clocher_de_la_charite"
+    },
+    "recognized_monument": {
+      "id": "clocher_de_la_charite",
+      "score": 0.8532390296459198
+    }
+  },
+  {
+    "test_image": "IMG_5491.HEIC_orig",
+    "true_monument": {
+      "id": "eglise_saint_nizier",
+      "label": "eglise_saint_nizier"
+    },
+    "recognized_monument": {
+      "id": "eglise_saint_nizier",
+      "score": 0.9768013656139374
+    }
+  },
+  {
+    "test_image": "eglise-saint-nizier-lyon.png_orig",
+    "true_monument": {
+      "id": "eglise_saint_nizier",
+      "label": "eglise_saint_nizier"
+    },
+    "recognized_monument": {
+      "id": "eglise_saint_nizier",
+      "score": 0.921645313501358
+    }
+  },
+  {
+    "test_image": "Église_Saint-Nizier,_Lyon.jpg_orig",
+    "true_monument": {
+      "id": "eglise_saint_nizier",
+      "label": "eglise_saint_nizier"
+    },
+    "recognized_monument": {
+      "id": "eglise_saint_nizier",
+      "score": 0.952526718378067
+    }
+  },
+  {
+    "test_image": "IMG_5493.HEIC_orig",
+    "true_monument": {
+      "id": "eglise_saint_nizier",
+      "label": "eglise_saint_nizier"
+    },
+    "recognized_monument": {
+      "id": "eglise_saint_nizier",
+      "score": 0.9863714873790741
+    }
+  },
+  {
+    "test_image": "lyon_-_eglise_saint-nizier_facade_ouest.jpg_orig",
+    "true_monument": {
+      "id": "eglise_saint_nizier",
+      "label": "eglise_saint_nizier"
+    },
+    "recognized_monument": {
+      "id": "eglise_saint_nizier",
+      "score": 0.9114072918891907
+    }
+  },
+  {
+    "test_image": "IMG_5430.HEIC_orig",
+    "true_monument": {
+      "id": "fontaine_bartholdi",
+      "label": "fontaine_bartholdi"
+    },
+    "recognized_monument": {
+      "id": "fontaine_bartholdi",
+      "score": 0.963036298751831
+    }
+  },
+  {
+    "test_image": "IMG_5424.HEIC_orig",
+    "true_monument": {
+      "id": "fontaine_bartholdi",
+      "label": "fontaine_bartholdi"
+    },
+    "recognized_monument": {
+      "id": "fontaine_bartholdi",
+      "score": 0.9816053807735443
+    }
+  },
+  {
+    "test_image": "IMG_5434.HEIC_orig",
+    "true_monument": {
+      "id": "fontaine_bartholdi",
+      "label": "fontaine_bartholdi"
+    },
+    "recognized_monument": {
+      "id": "fontaine_bartholdi",
+      "score": 0.979053407907486
+    }
+  },
+  {
+    "test_image": "IMG_5428.HEIC_orig",
+    "true_monument": {
+      "id": "fontaine_bartholdi",
+      "label": "fontaine_bartholdi"
+    },
+    "recognized_monument": {
+      "id": "fontaine_bartholdi",
+      "score": 0.9733310341835022
+    }
+  },
+  {
+    "test_image": "IMG_5429.HEIC_orig",
+    "true_monument": {
+      "id": "fontaine_bartholdi",
+      "label": "fontaine_bartholdi"
+    },
+    "recognized_monument": {
+      "id": "fontaine_bartholdi",
+      "score": 0.9647886753082275
+    }
+  },
+  {
+    "test_image": "ov_lyon_-_presqu_ile_-_fresque_des_lyonnais_27_07113867.jpg_orig",
+    "true_monument": {
+      "id": "fresque_des_lyonnais",
+      "label": "fresque_des_lyonnais"
+    },
+    "recognized_monument": {
+      "id": "fresque_des_lyonnais",
+      "score": 0.8151453137397766
+    }
+  },
+  {
+    "test_image": "fresque_des_lyonnais_mural_lyon_2026.jpg_orig",
+    "true_monument": {
+      "id": "fresque_des_lyonnais",
+      "label": "fresque_des_lyonnais"
+    },
+    "recognized_monument": {
+      "id": "fresque_des_lyonnais",
+      "score": 0.972591757774353
+    }
+  },
+  {
+    "test_image": "ov_immeuble_lyonnais_47318108.jpg_orig",
+    "true_monument": {
+      "id": "fresque_des_lyonnais",
+      "label": "fresque_des_lyonnais"
+    },
+    "recognized_monument": {
+      "id": "fresque_des_lyonnais",
+      "score": 0.8661502599716187
+    }
+  },
+  {
+    "test_image": "ov_la_fresque_des_lyonnais_69314062.jpg_orig",
+    "true_monument": {
+      "id": "fresque_des_lyonnais",
+      "label": "fresque_des_lyonnais"
+    },
+    "recognized_monument": {
+      "id": "fresque_des_lyonnais",
+      "score": 0.737849771976471
+    }
+  },
+  {
+    "test_image": "ov_painted_wall_in_lyon_76721577.jpg_orig",
+    "true_monument": {
+      "id": "fresque_des_lyonnais",
+      "label": "fresque_des_lyonnais"
+    },
+    "recognized_monument": {
+      "id": "fresque_des_lyonnais",
+      "score": 0.92481729388237
+    }
+  },
+  {
+    "test_image": "ov_le_mur_des_lyonnais_61583997.jpg_orig",
+    "true_monument": {
+      "id": "fresque_des_lyonnais",
+      "label": "fresque_des_lyonnais"
+    },
+    "recognized_monument": {
+      "id": "fresque_des_lyonnais",
+      "score": 0.9680352807044983
+    }
+  },
+  {
+    "test_image": "IMG_5440.HEIC_orig",
+    "true_monument": {
+      "id": "galerie_des_terreaux",
+      "label": "galerie_des_terreaux"
+    },
+    "recognized_monument": {
+      "id": "galerie_des_terreaux",
+      "score": 0.9832181930541992
+    }
+  },
+  {
+    "test_image": "lyon_1er_-_galerie_des_terreaux_-_exposition_spraying_board.jpg_orig",
+    "true_monument": {
+      "id": "galerie_des_terreaux",
+      "label": "galerie_des_terreaux"
+    },
+    "recognized_monument": {
+      "id": "galerie_des_terreaux",
+      "score": 0.9247340559959412
+    }
+  },
+  {
+    "test_image": "La_Galerie_des_Terreaux-2.jpg_orig",
+    "true_monument": {
+      "id": "galerie_des_terreaux",
+      "label": "galerie_des_terreaux"
+    },
+    "recognized_monument": {
+      "id": "galerie_des_terreaux",
+      "score": 0.9070415496826172
+    }
+  },
+  {
+    "test_image": "lyon_5e_-_place_du_petit_college_-_horloge_charvet_-_protection_pendant_les_travaux_sur_le_toit_du_batiment.jpg_orig",
+    "true_monument": {
+      "id": "horloge_charvet",
+      "label": "horloge_charvet"
+    },
+    "recognized_monument": {
+      "id": "horloge_charvet",
+      "score": 0.8148653209209442
+    }
+  },
+  {
+    "test_image": "lyon_5e_-_place_du_petit_college_-_horloge_charvet_-_installation.jpg_orig",
+    "true_monument": {
+      "id": "horloge_charvet",
+      "label": "horloge_charvet"
+    },
+    "recognized_monument": {
+      "id": "fresque_des_lyonnais",
+      "score": 0.7516865730285645
+    }
+  },
+  {
+    "test_image": "horloge_charvet_20210120_.jpg_orig",
+    "true_monument": {
+      "id": "horloge_charvet",
+      "label": "horloge_charvet"
+    },
+    "recognized_monument": {
+      "id": "horloge_charvet",
+      "score": 0.9294681549072266
+    }
+  },
+  {
+    "test_image": "horloge_charvet_place_petit_college_-_lyon_v_fr69_-_2026-03-06_-_2.jpg_orig",
+    "true_monument": {
+      "id": "horloge_charvet",
+      "label": "horloge_charvet"
+    },
+    "recognized_monument": {
+      "id": "horloge_charvet",
+      "score": 0.8408174514770508
+    }
+  },
+  {
+    "test_image": "IMG_5417.HEIC_orig",
+    "true_monument": {
+      "id": "hotel_de_ville_de_lyon",
+      "label": "hotel_de_ville_de_lyon"
+    },
+    "recognized_monument": {
+      "id": "hotel_de_ville_de_lyon",
+      "score": 0.960650622844696
+    }
+  },
+  {
+    "test_image": "IMG_5458.HEIC_orig",
+    "true_monument": {
+      "id": "hotel_de_ville_de_lyon",
+      "label": "hotel_de_ville_de_lyon"
+    },
+    "recognized_monument": {
+      "id": "hotel_de_ville_de_lyon",
+      "score": 0.9859887957572937
+    }
+  },
+  {
+    "test_image": "IMG_5454.HEIC_orig",
+    "true_monument": {
+      "id": "hotel_de_ville_de_lyon",
+      "label": "hotel_de_ville_de_lyon"
+    },
+    "recognized_monument": {
+      "id": "hotel_de_ville_de_lyon",
+      "score": 0.9924558997154236
+    }
+  },
+  {
+    "test_image": "hotel_ville_lyon_2.jpg_orig",
+    "true_monument": {
+      "id": "hotel_de_ville_de_lyon",
+      "label": "hotel_de_ville_de_lyon"
+    },
+    "recognized_monument": {
+      "id": "hotel_de_ville_de_lyon",
+      "score": 0.8707466125488281
+    }
+  },
+  {
+    "test_image": "IMG_5390.HEIC_orig",
+    "true_monument": {
+      "id": "hotel_de_ville_de_lyon",
+      "label": "hotel_de_ville_de_lyon"
+    },
+    "recognized_monument": {
+      "id": "hotel_de_ville_de_lyon",
+      "score": 0.9660468101501465
+    }
+  },
+  {
+    "test_image": "IMG_5388.HEIC_orig",
+    "true_monument": {
+      "id": "hotel_de_ville_de_lyon",
+      "label": "hotel_de_ville_de_lyon"
+    },
+    "recognized_monument": {
+      "id": "hotel_de_ville_de_lyon",
+      "score": 0.9768038392066956
+    }
+  },
+  {
+    "test_image": "hotel_ville_lyon_5.jpg_orig",
+    "true_monument": {
+      "id": "hotel_de_ville_de_lyon",
+      "label": "hotel_de_ville_de_lyon"
+    },
+    "recognized_monument": {
+      "id": "basilique_de_fourviere",
+      "score": 0.8460635244846344
+    }
+  },
+  {
+    "test_image": "IMG_5418.HEIC_orig",
+    "true_monument": {
+      "id": "hotel_de_ville_de_lyon",
+      "label": "hotel_de_ville_de_lyon"
+    },
+    "recognized_monument": {
+      "id": "hotel_de_ville_de_lyon",
+      "score": 0.9510660469532013
+    }
+  },
+  {
+    "test_image": "terreaux_-_bat_d_argent_lyon_france_-_panoramio.jpg_orig",
+    "true_monument": {
+      "id": "hotel_de_ville_de_lyon",
+      "label": "hotel_de_ville_de_lyon"
+    },
+    "recognized_monument": {
+      "id": "hotel_de_ville_de_lyon",
+      "score": 0.9255894124507904
+    }
+  },
+  {
+    "test_image": "IMG_5516.HEIC_orig",
+    "true_monument": {
+      "id": "le_soleil_ipousteguy",
+      "label": "le_soleil_ipousteguy"
+    },
+    "recognized_monument": {
+      "id": "le_soleil_ipousteguy",
+      "score": 0.9804766178131104
+    }
+  },
+  {
+    "test_image": "arbre_a_fleurs_lyon.jpg_orig",
+    "true_monument": {
+      "id": "l_arbre_a_fleurs",
+      "label": "l_arbre_a_fleurs"
+    },
+    "recognized_monument": {
+      "id": "l_arbre_a_fleurs",
+      "score": 0.8687149882316589
+    }
+  },
+  {
+    "test_image": "arbre_de_fleurs.jpg_orig",
+    "true_monument": {
+      "id": "l_arbre_a_fleurs",
+      "label": "l_arbre_a_fleurs"
+    },
+    "recognized_monument": {
+      "id": "l_arbre_a_fleurs",
+      "score": 0.9150046110153198
+    }
+  },
+  {
+    "test_image": "ov_place_antonin_poncet_lyon_-_the_flower_tree_90788312.jpg_orig",
+    "true_monument": {
+      "id": "l_arbre_a_fleurs",
+      "label": "l_arbre_a_fleurs"
+    },
+    "recognized_monument": {
+      "id": "l_arbre_a_fleurs",
+      "score": 0.925629198551178
+    }
+  },
+  {
+    "test_image": "stele_du_genocide_de_meyzieu_-_4.jpg_orig",
+    "true_monument": {
+      "id": "memorial_du_genocide_armenien",
+      "label": "memorial_du_genocide_armenien"
+    },
+    "recognized_monument": {
+      "id": "memorial_du_genocide_armenien",
+      "score": 0.7741147875785828
+    }
+  },
+  {
+    "test_image": "stele_du_genocide_de_meyzieu_-_2.jpg_orig",
+    "true_monument": {
+      "id": "memorial_du_genocide_armenien",
+      "label": "memorial_du_genocide_armenien"
+    },
+    "recognized_monument": {
+      "id": "clocher_de_la_charite",
+      "score": 0.7661259174346924
+    }
+  },
+  {
+    "test_image": "IMG_5555.HEIC_orig",
+    "true_monument": {
+      "id": "monument_aux_morts_de_l_ile_du_souvenir",
+      "label": "monument_aux_morts_de_l_ile_du_souvenir"
+    },
+    "recognized_monument": {
+      "id": "monument_aux_morts_de_l_ile_du_souvenir",
+      "score": 0.9394584894180298
+    }
+  },
+  {
+    "test_image": "IMG_5558.HEIC_orig",
+    "true_monument": {
+      "id": "monument_aux_morts_de_l_ile_du_souvenir",
+      "label": "monument_aux_morts_de_l_ile_du_souvenir"
+    },
+    "recognized_monument": {
+      "id": "monument_aux_morts_de_l_ile_du_souvenir",
+      "score": 0.9914421439170837
+    }
+  },
+  {
+    "test_image": "IMG_5557.HEIC_orig",
+    "true_monument": {
+      "id": "monument_aux_morts_de_l_ile_du_souvenir",
+      "label": "monument_aux_morts_de_l_ile_du_souvenir"
+    },
+    "recognized_monument": {
+      "id": "monument_aux_morts_de_l_ile_du_souvenir",
+      "score": 0.9892098903656006
+    }
+  },
+  {
+    "test_image": "IMG_5413.HEIC_orig",
+    "true_monument": {
+      "id": "musee_beaux_arts",
+      "label": "musee_beaux_arts"
+    },
+    "recognized_monument": {
+      "id": "musee_beaux_arts",
+      "score": 0.9749476313591003
+    }
+  },
+  {
+    "test_image": "IMG_5406.HEIC_orig",
+    "true_monument": {
+      "id": "musee_beaux_arts",
+      "label": "musee_beaux_arts"
+    },
+    "recognized_monument": {
+      "id": "musee_beaux_arts",
+      "score": 0.9855813384056091
+    }
+  },
+  {
+    "test_image": "facade_musee_nuit_hd_gilles-alonso.jpg_orig",
+    "true_monument": {
+      "id": "musee_beaux_arts",
+      "label": "musee_beaux_arts"
+    },
+    "recognized_monument": {
+      "id": "musee_beaux_arts",
+      "score": 0.880291223526001
+    }
+  },
+  {
+    "test_image": "Opera-Lyon-visite-guidée.jpg_orig",
+    "true_monument": {
+      "id": "opera_de_lyon",
+      "label": "opera_de_lyon"
+    },
+    "recognized_monument": {
+      "id": "opera_de_lyon",
+      "score": 0.9304362535476685
+    }
+  },
+  {
+    "test_image": "Place_de_la_Comédie_(Lyon,_2025).jpg_orig",
+    "true_monument": {
+      "id": "opera_de_lyon",
+      "label": "opera_de_lyon"
+    },
+    "recognized_monument": {
+      "id": "opera_de_lyon",
+      "score": 0.9297606945037842
+    }
+  },
+  {
+    "test_image": "IMG_5510.HEIC_orig",
+    "true_monument": {
+      "id": "opera_de_lyon",
+      "label": "opera_de_lyon"
+    },
+    "recognized_monument": {
+      "id": "opera_de_lyon",
+      "score": 0.9914224445819855
+    }
+  },
+  {
+    "test_image": "caption.jpg_orig",
+    "true_monument": {
+      "id": "opera_de_lyon",
+      "label": "opera_de_lyon"
+    },
+    "recognized_monument": {
+      "id": "opera_de_lyon",
+      "score": 0.9186065196990967
+    }
+  },
+  {
+    "test_image": "opera-lyon.jpg_orig",
+    "true_monument": {
+      "id": "opera_de_lyon",
+      "label": "opera_de_lyon"
+    },
+    "recognized_monument": {
+      "id": "opera_de_lyon",
+      "score": 0.9114077389240265
+    }
+  },
+  {
+    "test_image": "27693305566_60f5c5eb1e_b.jpg_orig",
+    "true_monument": {
+      "id": "palais_de_justice_24_colonnes",
+      "label": "palais_de_justice_24_colonnes"
+    },
+    "recognized_monument": {
+      "id": "palais_de_justice_24_colonnes",
+      "score": 0.94228795170784
+    }
+  },
+  {
+    "test_image": "4000001417599.jpg_orig",
+    "true_monument": {
+      "id": "palais_de_justice_24_colonnes",
+      "label": "palais_de_justice_24_colonnes"
+    },
+    "recognized_monument": {
+      "id": "palais_de_justice_24_colonnes",
+      "score": 0.9167142510414124
+    }
+  },
+  {
+    "test_image": "palais_de_justice_lyon.jpg_orig",
+    "true_monument": {
+      "id": "palais_de_justice_24_colonnes",
+      "label": "palais_de_justice_24_colonnes"
+    },
+    "recognized_monument": {
+      "id": "palais_de_justice_24_colonnes",
+      "score": 0.9567826092243195
+    }
+  },
+  {
+    "test_image": "27693305566_60f5c5eb1e_b (1).jpg_orig",
+    "true_monument": {
+      "id": "palais_de_justice_24_colonnes",
+      "label": "palais_de_justice_24_colonnes"
+    },
+    "recognized_monument": {
+      "id": "palais_de_justice_24_colonnes",
+      "score": 0.94228795170784
+    }
+  },
+  {
+    "test_image": "Palais_Bourse_Lyon_6 (1).jpg_orig",
+    "true_monument": {
+      "id": "palais_de_la_bourse",
+      "label": "palais_de_la_bourse"
+    },
+    "recognized_monument": {
+      "id": "palais_de_la_bourse",
+      "score": 1.0000000596046448
+    }
+  },
+  {
+    "test_image": "COUV-ARTICLES-1920x1080-2023-03-15T133744.914.jpg_orig",
+    "true_monument": {
+      "id": "palais_de_la_bourse",
+      "label": "palais_de_la_bourse"
+    },
+    "recognized_monument": {
+      "id": "palais_de_la_bourse",
+      "score": 0.9490230679512024
+    }
+  },
+  {
+    "test_image": "Palais-de-la-Bourse-Lyon1.jpg_orig",
+    "true_monument": {
+      "id": "palais_de_la_bourse",
+      "label": "palais_de_la_bourse"
+    },
+    "recognized_monument": {
+      "id": "palais_de_la_bourse",
+      "score": 0.9322670698165894
+    }
+  },
+  {
+    "test_image": "IMG_5535.HEIC_orig",
+    "true_monument": {
+      "id": "pyramide_histoire_lyon",
+      "label": "pyramide_histoire_lyon"
+    },
+    "recognized_monument": {
+      "id": "pyramide_histoire_lyon",
+      "score": 0.9675967693328857
+    }
+  },
+  {
+    "test_image": "ov_pyramide_de_lhistoire_de_lyon_place_louis_pradel_lyon_45002171.jpg_orig",
+    "true_monument": {
+      "id": "pyramide_histoire_lyon",
+      "label": "pyramide_histoire_lyon"
+    },
+    "recognized_monument": {
+      "id": "pyramide_histoire_lyon",
+      "score": 0.8774329423904419
+    }
+  },
+  {
+    "test_image": "IMG_5542.HEIC_orig",
+    "true_monument": {
+      "id": "pyramide_histoire_lyon",
+      "label": "pyramide_histoire_lyon"
+    },
+    "recognized_monument": {
+      "id": "pyramide_histoire_lyon",
+      "score": 0.9851393401622772
+    }
+  },
+  {
+    "test_image": "ov_place_louis_pradel_lyon_-_pyramide_de_lhistoire_de_lyon_01980810.jpg_orig",
+    "true_monument": {
+      "id": "pyramide_histoire_lyon",
+      "label": "pyramide_histoire_lyon"
+    },
+    "recognized_monument": {
+      "id": "pyramide_histoire_lyon",
+      "score": 0.9115879833698273
+    }
+  },
+  {
+    "test_image": "IMG_5532.HEIC_orig",
+    "true_monument": {
+      "id": "sculpture_louise_labe",
+      "label": "sculpture_louise_labe"
+    },
+    "recognized_monument": {
+      "id": "sculpture_louise_labe",
+      "score": 0.9622869491577148
+    }
+  },
+  {
+    "test_image": "theatre_romain_de_fourviere_20150805.jpg_orig",
+    "true_monument": {
+      "id": "theatres_romains_fourviere",
+      "label": "theatres_romains_fourviere"
+    },
+    "recognized_monument": {
+      "id": "theatres_romains_fourviere",
+      "score": 0.9284886419773102
+    }
+  },
+  {
+    "test_image": "odeon_antique_lyon_2.jpg_orig",
+    "true_monument": {
+      "id": "theatres_romains_fourviere",
+      "label": "theatres_romains_fourviere"
+    },
+    "recognized_monument": {
+      "id": "theatres_romains_fourviere",
+      "score": 0.9450100362300873
+    }
+  },
+  {
+    "test_image": "odeon_antique_lyon_7.jpg_orig",
+    "true_monument": {
+      "id": "theatres_romains_fourviere",
+      "label": "theatres_romains_fourviere"
+    },
+    "recognized_monument": {
+      "id": "theatres_romains_fourviere",
+      "score": 0.9153376817703247
+    }
+  },
+  {
+    "test_image": "theatre_romain_fourviere_lyon_27.jpg_orig",
+    "true_monument": {
+      "id": "theatres_romains_fourviere",
+      "label": "theatres_romains_fourviere"
+    },
+    "recognized_monument": {
+      "id": "theatres_romains_fourviere",
+      "score": 0.8813032507896423
+    }
+  },
+  {
+    "test_image": "lyon_-_tour_metallique_de_fourviere_septembre_2015.jpg_orig",
+    "true_monument": {
+      "id": "tour_metallique_fourviere",
+      "label": "tour_metallique_fourviere"
+    },
+    "recognized_monument": {
+      "id": "tour_metallique_fourviere",
+      "score": 0.9385460019111633
+    }
+  },
+  {
+    "test_image": "tour_metallique_de_fourviere_basilique_notre_dame_de_fourviere_lyon_36221354252_.jpg_orig",
+    "true_monument": {
+      "id": "tour_metallique_fourviere",
+      "label": "tour_metallique_fourviere"
+    },
+    "recognized_monument": {
+      "id": "tour_metallique_fourviere",
+      "score": 0.9511236250400543
+    }
+  },
+  {
+    "test_image": "tour_metallique_fourviere_lyon_2.jpg_orig",
+    "true_monument": {
+      "id": "tour_metallique_fourviere",
+      "label": "tour_metallique_fourviere"
+    },
+    "recognized_monument": {
+      "id": "tour_metallique_fourviere",
+      "score": 0.9760364890098572
+    }
+  },
+  {
+    "test_image": "tour_metallique_de_fourviere_basilique_notre_dame_de_fourviere_lyon_36221419682_.jpg_orig",
+    "true_monument": {
+      "id": "tour_metallique_fourviere",
+      "label": "tour_metallique_fourviere"
+    },
+    "recognized_monument": {
+      "id": "tour_metallique_fourviere",
+      "score": 0.9047973155975342
+    }
+  }
+]

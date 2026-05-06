@@ -29,7 +29,7 @@ AGENT_INSTRUCTIONS.md
 
 # Evaluation
 images-test/
-logs.txt
-results/
+# logs.txt
+# results/
 # graphs/
-result_*.json
+# result_*.json
