@@ -112,3 +112,45 @@ Il crée un sous-dossier `evaluation/graphs/graph_TIMESTAMP/` contenant :
 3. La précision Top-1 par monument.
 4. La courbe de croissance de l'accuracy en fonction du Top-K.
 5. La distribution (boxplot) des scores corrects par monument.
+
+
+### Évaluation de la latence
+
+Chaque requête de reconnaissance génère automatiquement un fichier de log JSON dans le dossier logs/, contenant les temps d’exécution détaillés des différentes étapes du pipeline.
+
+Le script analyse_latency.py permet de calculer les statistiques moyennes à partir de l’ensemble de ces logs.
+
+### Depuis le dossier backend : 
+
+```bash
+python logs/analyse_latency.py logs
+```
+
+Le script affiche :
+
+1. le nombre de logs analysés
+2. la taille moyenne de la base vectorielle
+3. le nombre de requêtes avec ou sans GPS
+4. le temps total moyen
+5. les statistiques de chaque étape du pipeline (moyenne, min, max)
+
+*Signification des principales étapes :*
+
+- `image_decode` : décodage de l’image reçue par l’API.
+- `image_preprocessing` : resize, crop et normalisation de l’image avant inférence.
+- `dino_forward` : passage de l’image dans DINOv2 pour générer l’embedding.
+- `embedding_normalization` : normalisation du vecteur d’embedding.
+- `embedding_total` : temps total de génération de l’embedding.
+- `retrieval_search` : recherche par similarité dans ChromaDB.
+- `metadata_enrichment` : récupération des métadonnées du monument reconnu.
+- `result_formatting` : construction de la réponse finale de l’API.
+- `get_model` : chargement initial du modèle DINOv2 en mémoire.
+- `get_transform` : chargement de la pipeline de transformations d’image.
+
+### Pour chaque étape :
+
+- `moyenne` correspond au temps moyen observé ;
+- `min` et `max` correspondent aux temps extrêmes mesurés ;
+- `n` correspond au nombre de requêtes prises en compte pour cette étape.
+
+Les logs incluant le chargement initial du modèle (`get_model`) sont automatiquement ignorés lors du calcul des statistiques afin d’obtenir des mesures représentatives d’un usage normal du système.
