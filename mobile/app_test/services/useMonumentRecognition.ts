@@ -159,7 +159,7 @@ export function useMonumentRecognition({
         });
       }
     } catch (err: any) {
-      console.error('❌ [Recognition] Erreur:', err);
+      console.log('❌ [Recognition] Erreur:', err);
       // Ne pas afficher l'erreur si c'est une erreur de capture après reconnaissance
       if (state !== 'recognized') {
         setLastError(err);
