@@ -1,7 +1,7 @@
 {
   "clocher_de_la_charite": {
     "name": "Clocher de la Charité",
-    "description": "Ancien clocher de l'hôpital de la Charité, situé place Antonin-Poncet.",
+    "description": "Le Clocher de la Charité est l’un des derniers vestiges de l’ancien hôpital de la Charité, vaste établissement hospitalier construit au XVIIe siècle au cœur de Lyon. Situé aujourd’hui place Antonin-Poncet, ce clocher historique est reconnaissable à son élégante architecture classique et à son dôme caractéristique dominant la place. Bien que le reste de l’hôpital ait été détruit au XXe siècle lors des transformations urbaines de la Presqu’île, le clocher a été conservé comme symbole du patrimoine lyonnais et du passé hospitalier de la ville.",
     "gps": {
       "lat": 45.7561,
       "lng": 4.8327
@@ -9,7 +9,7 @@
   },
   "eglise_saint_nizier": {
     "name": "Église Saint-Nizier",
-    "description": "Église gothique emblématique de la Presqu'île de Lyon.",
+    "description": "L’église Saint-Nizier est l’un des monuments religieux les plus emblématiques de la Presqu’île de Lyon. Construite entre les XIVe et XVIe siècles, elle mêle architecture gothique flamboyante et influences Renaissance, avec ses deux tours asymétriques facilement reconnaissables. Située au cœur d’un quartier commerçant animé, elle a également joué un rôle important dans l’histoire sociale lyonnaise, notamment lors des révoltes des Canuts et d’autres mouvements populaires. Son intérieur richement décoré et ses vitraux historiques en font un lieu incontournable du patrimoine lyonnais.",
     "gps": {
       "lat": 45.7645,
       "lng": 4.8336
@@ -17,7 +17,7 @@
   },
   "fontaine_bartholdi": {
     "name": "Fontaine Bartholdi",
-    "description": "Fontaine sculptée par Bartholdi, située sur la place des Terreaux.",
+    "description": "La Fontaine Bartholdi est une œuvre monumentale réalisée par le sculpteur Frédéric Auguste Bartholdi, célèbre créateur de la Statue de la Liberté. Installée place des Terreaux, cette fontaine spectaculaire représente un char tiré par quatre chevaux symbolisant les grands fleuves français. Son style dynamique et imposant donne une impression de mouvement particulièrement impressionnante au centre de la place. Réalisée en plomb et en bronze à la fin du XIXe siècle, elle est aujourd’hui l’un des monuments les plus célèbres et photographiés de Lyon.",
     "gps": {
       "lat": 45.7676,
       "lng": 4.8335
@@ -25,7 +25,7 @@
   },
   "galerie_des_terreaux": {
     "name": "Galerie des Terreaux",
-    "description": "Ancienne galerie marchande historique près de la place des Terreaux.",
+    "description": "La Galerie des Terreaux est une ancienne galerie marchande historique située à proximité immédiate de la place des Terreaux. Construite au XIXe siècle, elle témoigne de l’architecture commerciale de l’époque avec ses passages couverts, ses façades élégantes et son atmosphère typique des anciennes galeries urbaines européennes. Elle servait autrefois de lieu de promenade et de commerce pour les habitants du centre-ville. Aujourd’hui encore, elle participe au charme historique du quartier et relie plusieurs rues commerçantes animées de la Presqu’île lyonnaise.",
     "gps": {
       "lat": 45.7672,
       "lng": 4.8331
@@ -33,7 +33,7 @@
   },
   "horloge_charvet": {
     "name": "Horloge Charvet",
-    "description": "L'« horloge aux Guignols » récemment restaurée et réinstallée.",
+    "description": "L’Horloge Charvet, surnommée « l’horloge aux Guignols », est une célèbre horloge animée lyonnaise récemment restaurée puis réinstallée dans le centre-ville. Créée au XIXe siècle par l’horloger Charvet, elle met en scène plusieurs automates inspirés de l’univers de Guignol, personnage emblématique du patrimoine populaire lyonnais. Son mécanisme complexe et ses animations attirent aussi bien les habitants que les touristes. Véritable symbole culturel local, elle associe savoir-faire mécanique, histoire lyonnaise et tradition des spectacles de marionnettes.",
     "gps": {
       "lat": 45.7618,
       "lng": 4.8322
@@ -41,7 +41,7 @@
   },
   "hotel_de_ville_de_lyon": {
     "name": "Hôtel de Ville de Lyon",
-    "description": "Siège de la municipalité de Lyon, sur la place des Terreaux.",
+    "description": "L’Hôtel de Ville de Lyon est un imposant bâtiment historique situé entre la place des Terreaux et l’Opéra de Lyon. Construit au XVIIe siècle puis restauré après plusieurs incendies, il mêle architecture classique et décorations baroques particulièrement riches. Ce bâtiment prestigieux est le siège officiel de la municipalité lyonnaise et accueille de nombreux événements institutionnels. Sa façade monumentale, sa cour intérieure et ses salons décorés témoignent de l’importance politique et historique de Lyon au fil des siècles.",
     "gps": {
       "lat": 45.7676,
       "lng": 4.8360
@@ -49,7 +49,7 @@
   },
   "l_arbre_a_fleurs": {
     "name": "L'Arbre à Fleurs",
-    "description": "Sculpture florale monumentale par Choi Jeong Hwa, place Antonin-Poncet.",
+    "description": "L’Arbre à Fleurs est une sculpture monumentale et colorée réalisée par l’artiste sud-coréen Choi Jeong Hwa. Installée place Antonin-Poncet, cette œuvre contemporaine représente un immense arbre couvert de fleurs aux couleurs vives, créant un contraste fort avec les bâtiments historiques environnants. Visible de loin grâce à sa taille et à ses couleurs éclatantes, elle apporte une touche artistique moderne au centre-ville lyonnais. L’œuvre symbolise à la fois la nature, la créativité et le dynamisme urbain dans un espace très fréquenté de la ville.",
     "gps": {
       "lat": 45.7565,
       "lng": 4.8330
@@ -57,7 +57,7 @@
   },
   "le_soleil_ipousteguy": {
     "name": "Le Soleil de la place Antonin Poncet (Ipoustéguy)",
-    "description": "Sculpture contemporaine en bronze représentant le soleil.",
+    "description": "Le Soleil est une sculpture contemporaine en bronze réalisée par le sculpteur français Jean Robert Ipoustéguy. Située place Antonin-Poncet, cette œuvre représente une interprétation artistique et monumentale du soleil à travers des formes modernes et expressives. Son style contemporain contraste fortement avec les bâtiments classiques du quartier, renforçant son impact visuel au cœur de la place. Cette sculpture participe à l’identité artistique de l’espace public lyonnais en mêlant patrimoine historique et création contemporaine.",
     "gps": {
       "lat": 45.7560,
       "lng": 4.8328
@@ -65,7 +65,7 @@
   },
   "memorial_du_genocide_armenien": {
     "name": "Mémorial du génocide arménien",
-    "description": "Mémorial dédié aux victimes du génocide arménien, place Antonin-Poncet.",
+    "description": "Le Mémorial du génocide arménien est un lieu de mémoire situé place Antonin-Poncet à Lyon. Il rend hommage aux victimes du génocide arménien de 1915 et rappelle l’importance du devoir de mémoire ainsi que de la transmission historique aux générations futures. Sobre et symbolique, ce monument témoigne également des liens historiques forts entre Lyon et la communauté arménienne présente dans la région depuis plusieurs décennies. Ce lieu de recueillement est régulièrement utilisé lors de cérémonies commémoratives et d’événements mémoriels.",
     "gps": {
       "lat": 45.7558,
       "lng": 4.8331
@@ -73,7 +73,7 @@
   },
   "monument_aux_morts_de_l_ile_du_souvenir": {
     "name": "Monument aux morts de l'île du Souvenir",
-    "description": "Monument majestueux situé dans le parc de la Tête d'Or.",
+    "description": "Le Monument aux morts de l’île du Souvenir est situé au cœur du parc de la Tête d’Or, sur une petite île entourée d’eau accessible par un pont. Construit après la Première Guerre mondiale, il rend hommage aux soldats lyonnais morts pour la France durant les conflits du XXe siècle. Son architecture monumentale, associée à son emplacement calme et verdoyant, en fait un lieu particulièrement solennel et marquant. Les sculptures et inscriptions présentes sur le monument renforcent son rôle de lieu de mémoire et de recueillement.",
     "gps": {
       "lat": 45.7766,
       "lng": 4.8519
@@ -81,7 +81,7 @@
   },
   "opera_de_lyon": {
     "name": "Opéra de Lyon",
-    "description": "Bâtiment historique réaménagé par Jean Nouvel avec son dôme cylindrique.",
+    "description": "L’Opéra de Lyon est l’un des bâtiments culturels les plus emblématiques de la ville. Initialement construit au XIXe siècle, il a été entièrement réaménagé par l’architecte Jean Nouvel dans les années 1990, qui a conservé la façade historique tout en ajoutant un immense dôme cylindrique moderne devenu sa signature visuelle. Situé entre l’Hôtel de Ville et les pentes de la Croix-Rousse, le bâtiment accueille aujourd’hui des opéras, ballets et concerts dans une architecture mêlant patrimoine classique et design contemporain.",
     "gps": {
       "lat": 45.7678,
       "lng": 4.8358
@@ -89,7 +89,7 @@
   },
   "palais_de_la_bourse": {
     "name": "Palais de la Bourse",
-    "description": "Édifice historique de la Chambre de commerce sur la Presqu'île.",
+    "description": "Le Palais de la Bourse est un édifice prestigieux situé au cœur de la Presqu’île lyonnaise. Construit au XIXe siècle pour accueillir la Chambre de commerce et le tribunal de commerce, il illustre l’importance économique et commerciale de Lyon durant cette période d’expansion industrielle. Son architecture élégante, ses façades richement décorées et ses grandes salles intérieures témoignent du prestige des institutions qu’il abritait. Aujourd’hui encore, il reste un monument incontournable du patrimoine lyonnais et accueille régulièrement des événements et expositions.",
     "gps": {
       "lat": 45.7634,
       "lng": 4.8364
@@ -215,5 +215,4 @@
       "lng": 4.875751282838402
     }
   }
-
 }
