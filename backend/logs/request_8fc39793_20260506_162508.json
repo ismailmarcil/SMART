@@ -1,0 +1,69 @@
+{
+  "request_id": "8fc39793",
+  "timestamp": "2026-05-06T16:25:08.805244",
+  "gps_enabled": false,
+  "db_size": 577,
+  "steps": [
+    {
+      "name": "image_decode",
+      "start_time": 1778077508.659762,
+      "start_timestamp": "2026-05-06T16:25:08.659764",
+      "duration_ms": 5.882978439331055
+    },
+    {
+      "name": "get_model",
+      "start_time": 1778077508.6656847,
+      "start_timestamp": "2026-05-06T16:25:08.665685",
+      "duration_ms": 0.004291534423828125
+    },
+    {
+      "name": "get_transform",
+      "start_time": 1778077508.6656926,
+      "start_timestamp": "2026-05-06T16:25:08.665692",
+      "duration_ms": 0.14162063598632812
+    },
+    {
+      "name": "image_preprocessing",
+      "start_time": 1778077508.6658401,
+      "start_timestamp": "2026-05-06T16:25:08.665840",
+      "duration_ms": 2.7894973754882812
+    },
+    {
+      "name": "dino_forward",
+      "start_time": 1778077508.6686623,
+      "start_timestamp": "2026-05-06T16:25:08.668663",
+      "duration_ms": 132.28154182434082
+    },
+    {
+      "name": "embedding_normalization",
+      "start_time": 1778077508.8009655,
+      "start_timestamp": "2026-05-06T16:25:08.800968",
+      "duration_ms": 0.133514404296875
+    },
+    {
+      "name": "embedding_total",
+      "start_time": 1778077508.6656618,
+      "start_timestamp": "2026-05-06T16:25:08.665663",
+      "duration_ms": 135.4994773864746
+    },
+    {
+      "name": "retrieval_search",
+      "start_time": 1778077508.8011682,
+      "start_timestamp": "2026-05-06T16:25:08.801168",
+      "duration_ms": 3.448963165283203
+    },
+    {
+      "name": "metadata_enrichment",
+      "start_time": 1778077508.80464,
+      "start_timestamp": "2026-05-06T16:25:08.804642",
+      "duration_ms": 0.5431175231933594
+    },
+    {
+      "name": "result_formatting",
+      "start_time": 1778077508.8051982,
+      "start_timestamp": "2026-05-06T16:25:08.805199",
+      "duration_ms": 0.041961669921875
+    }
+  ],
+  "total_duration_ms": 146.70801162719727
+}

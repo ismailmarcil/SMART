@@ -1,0 +1,69 @@
+{
+  "request_id": "edeae4fd",
+  "timestamp": "2026-05-06T16:14:22.431626",
+  "gps_enabled": false,
+  "db_size": 577,
+  "steps": [
+    {
+      "name": "image_decode",
+      "start_time": 1778076862.2806003,
+      "start_timestamp": "2026-05-06T16:14:22.280602",
+      "duration_ms": 7.300615310668945
+    },
+    {
+      "name": "get_model",
+      "start_time": 1778076862.2879398,
+      "start_timestamp": "2026-05-06T16:14:22.287940",
+      "duration_ms": 0.0054836273193359375
+    },
+    {
+      "name": "get_transform",
+      "start_time": 1778076862.287949,
+      "start_timestamp": "2026-05-06T16:14:22.287949",
+      "duration_ms": 0.17452239990234375
+    },
+    {
+      "name": "image_preprocessing",
+      "start_time": 1778076862.28813,
+      "start_timestamp": "2026-05-06T16:14:22.288130",
+      "duration_ms": 5.183935165405273
+    },
+    {
+      "name": "dino_forward",
+      "start_time": 1778076862.2933578,
+      "start_timestamp": "2026-05-06T16:14:22.293359",
+      "duration_ms": 134.7053050994873
+    },
+    {
+      "name": "embedding_normalization",
+      "start_time": 1778076862.428085,
+      "start_timestamp": "2026-05-06T16:14:22.428087",
+      "duration_ms": 0.1270771026611328
+    },
+    {
+      "name": "embedding_total",
+      "start_time": 1778076862.2879205,
+      "start_timestamp": "2026-05-06T16:14:22.287922",
+      "duration_ms": 140.34795761108398
+    },
+    {
+      "name": "retrieval_search",
+      "start_time": 1778076862.4282746,
+      "start_timestamp": "2026-05-06T16:14:22.428275",
+      "duration_ms": 3.0050277709960938
+    },
+    {
+      "name": "metadata_enrichment",
+      "start_time": 1778076862.431294,
+      "start_timestamp": "2026-05-06T16:14:22.431295",
+      "duration_ms": 0.28133392333984375
+    },
+    {
+      "name": "result_formatting",
+      "start_time": 1778076862.431586,
+      "start_timestamp": "2026-05-06T16:14:22.431587",
+      "duration_ms": 0.036716461181640625
+    }
+  ],
+  "total_duration_ms": 151.9758701324463
+}

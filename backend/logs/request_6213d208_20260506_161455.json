@@ -1,0 +1,69 @@
+{
+  "request_id": "6213d208",
+  "timestamp": "2026-05-06T16:14:55.304719",
+  "gps_enabled": false,
+  "db_size": 577,
+  "steps": [
+    {
+      "name": "image_decode",
+      "start_time": 1778076895.1527896,
+      "start_timestamp": "2026-05-06T16:14:55.152791",
+      "duration_ms": 5.804538726806641
+    },
+    {
+      "name": "get_model",
+      "start_time": 1778076895.1586335,
+      "start_timestamp": "2026-05-06T16:14:55.158634",
+      "duration_ms": 0.0045299530029296875
+    },
+    {
+      "name": "get_transform",
+      "start_time": 1778076895.1586423,
+      "start_timestamp": "2026-05-06T16:14:55.158642",
+      "duration_ms": 0.1819133758544922
+    },
+    {
+      "name": "image_preprocessing",
+      "start_time": 1778076895.1588316,
+      "start_timestamp": "2026-05-06T16:14:55.158832",
+      "duration_ms": 9.62376594543457
+    },
+    {
+      "name": "dino_forward",
+      "start_time": 1778076895.1685445,
+      "start_timestamp": "2026-05-06T16:14:55.168547",
+      "duration_ms": 132.3847770690918
+    },
+    {
+      "name": "embedding_normalization",
+      "start_time": 1778076895.30095,
+      "start_timestamp": "2026-05-06T16:14:55.300952",
+      "duration_ms": 0.12421607971191406
+    },
+    {
+      "name": "embedding_total",
+      "start_time": 1778076895.1586132,
+      "start_timestamp": "2026-05-06T16:14:55.158615",
+      "duration_ms": 142.55499839782715
+    },
+    {
+      "name": "retrieval_search",
+      "start_time": 1778076895.301175,
+      "start_timestamp": "2026-05-06T16:14:55.301176",
+      "duration_ms": 3.269195556640625
+    },
+    {
+      "name": "metadata_enrichment",
+      "start_time": 1778076895.30446,
+      "start_timestamp": "2026-05-06T16:14:55.304461",
+      "duration_ms": 0.21409988403320312
+    },
+    {
+      "name": "result_formatting",
+      "start_time": 1778076895.304682,
+      "start_timestamp": "2026-05-06T16:14:55.304682",
+      "duration_ms": 0.034332275390625
+    }
+  ],
+  "total_duration_ms": 152.93478965759277
+}

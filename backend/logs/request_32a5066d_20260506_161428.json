@@ -1,0 +1,69 @@
+{
+  "request_id": "32a5066d",
+  "timestamp": "2026-05-06T16:14:28.493716",
+  "gps_enabled": false,
+  "db_size": 577,
+  "steps": [
+    {
+      "name": "image_decode",
+      "start_time": 1778076868.3394606,
+      "start_timestamp": "2026-05-06T16:14:28.339462",
+      "duration_ms": 3.28826904296875
+    },
+    {
+      "name": "get_model",
+      "start_time": 1778076868.342773,
+      "start_timestamp": "2026-05-06T16:14:28.342773",
+      "duration_ms": 0.0026226043701171875
+    },
+    {
+      "name": "get_transform",
+      "start_time": 1778076868.3427773,
+      "start_timestamp": "2026-05-06T16:14:28.342777",
+      "duration_ms": 0.10514259338378906
+    },
+    {
+      "name": "image_preprocessing",
+      "start_time": 1778076868.3428864,
+      "start_timestamp": "2026-05-06T16:14:28.342886",
+      "duration_ms": 2.2041797637939453
+    },
+    {
+      "name": "dino_forward",
+      "start_time": 1778076868.345119,
+      "start_timestamp": "2026-05-06T16:14:28.345120",
+      "duration_ms": 144.60992813110352
+    },
+    {
+      "name": "embedding_normalization",
+      "start_time": 1778076868.489752,
+      "start_timestamp": "2026-05-06T16:14:28.489754",
+      "duration_ms": 0.15807151794433594
+    },
+    {
+      "name": "embedding_total",
+      "start_time": 1778076868.342761,
+      "start_timestamp": "2026-05-06T16:14:28.342762",
+      "duration_ms": 147.21941947937012
+    },
+    {
+      "name": "retrieval_search",
+      "start_time": 1778076868.4899893,
+      "start_timestamp": "2026-05-06T16:14:28.489990",
+      "duration_ms": 3.641366958618164
+    },
+    {
+      "name": "metadata_enrichment",
+      "start_time": 1778076868.4936473,
+      "start_timestamp": "2026-05-06T16:14:28.493649",
+      "duration_ms": 0.026941299438476562
+    },
+    {
+      "name": "result_formatting",
+      "start_time": 1778076868.4936807,
+      "start_timestamp": "2026-05-06T16:14:28.493681",
+      "duration_ms": 0.03218650817871094
+    }
+  ],
+  "total_duration_ms": 154.84619140625
+}

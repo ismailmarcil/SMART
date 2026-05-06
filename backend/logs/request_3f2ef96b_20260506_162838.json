@@ -1,0 +1,69 @@
+{
+  "request_id": "3f2ef96b",
+  "timestamp": "2026-05-06T16:28:38.122028",
+  "gps_enabled": false,
+  "db_size": 577,
+  "steps": [
+    {
+      "name": "image_decode",
+      "start_time": 1778077717.9567351,
+      "start_timestamp": "2026-05-06T16:28:37.956737",
+      "duration_ms": 7.70878791809082
+    },
+    {
+      "name": "get_model",
+      "start_time": 1778077717.964478,
+      "start_timestamp": "2026-05-06T16:28:37.964478",
+      "duration_ms": 0.03552436828613281
+    },
+    {
+      "name": "get_transform",
+      "start_time": 1778077717.9645183,
+      "start_timestamp": "2026-05-06T16:28:37.964518",
+      "duration_ms": 0.14734268188476562
+    },
+    {
+      "name": "image_preprocessing",
+      "start_time": 1778077717.9646723,
+      "start_timestamp": "2026-05-06T16:28:37.964672",
+      "duration_ms": 3.4661293029785156
+    },
+    {
+      "name": "dino_forward",
+      "start_time": 1778077717.9681773,
+      "start_timestamp": "2026-05-06T16:28:37.968179",
+      "duration_ms": 150.15721321105957
+    },
+    {
+      "name": "embedding_normalization",
+      "start_time": 1778077718.1183567,
+      "start_timestamp": "2026-05-06T16:28:38.118359",
+      "duration_ms": 0.12874603271484375
+    },
+    {
+      "name": "embedding_total",
+      "start_time": 1778077717.9644604,
+      "start_timestamp": "2026-05-06T16:28:37.964462",
+      "duration_ms": 154.13188934326172
+    },
+    {
+      "name": "retrieval_search",
+      "start_time": 1778077718.1186,
+      "start_timestamp": "2026-05-06T16:28:38.118600",
+      "duration_ms": 3.1282901763916016
+    },
+    {
+      "name": "metadata_enrichment",
+      "start_time": 1778077718.1217442,
+      "start_timestamp": "2026-05-06T16:28:38.121746",
+      "duration_ms": 0.23031234741210938
+    },
+    {
+      "name": "result_formatting",
+      "start_time": 1778077718.1219854,
+      "start_timestamp": "2026-05-06T16:28:38.121986",
+      "duration_ms": 0.03814697265625
+    }
+  ],
+  "total_duration_ms": 166.21994972229004
+}

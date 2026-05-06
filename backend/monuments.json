@@ -88,8 +88,8 @@
     }
   },
   "palais_de_la_bourse": {
-    "name": "Palais de la Bourse",
-    "description": "Le Palais de la Bourse est un édifice prestigieux situé au cœur de la Presqu’île lyonnaise. Construit au XIXe siècle pour accueillir la Chambre de commerce et le tribunal de commerce, il illustre l’importance économique et commerciale de Lyon durant cette période d’expansion industrielle. Son architecture élégante, ses façades richement décorées et ses grandes salles intérieures témoignent du prestige des institutions qu’il abritait. Aujourd’hui encore, il reste un monument incontournable du patrimoine lyonnais et accueille régulièrement des événements et expositions.",
+    "name": "Musée des beaux arts de Lyon",
+    "description": "Le Musée des beaux arts de Lyon est l’un des plus importants musées d’art de France. Installé dans un bâtiment emblématique construit au XIXe siècle, il abrite une collection riche et variée, allant de l’art médiéval à l’art moderne. Son architecture imposante et ses espaces d’exposition conçus pour accueillir les œuvres les plus prestigieuses en font un lieu incontournable pour les amateurs d’art.",
     "gps": {
       "lat": 45.7634,
       "lng": 4.8364

@@ -1,0 +1,69 @@
+{
+  "request_id": "f382ca3b",
+  "timestamp": "2026-05-06T16:21:28.095891",
+  "gps_enabled": false,
+  "db_size": 577,
+  "steps": [
+    {
+      "name": "image_decode",
+      "start_time": 1778077287.880778,
+      "start_timestamp": "2026-05-06T16:21:27.880780",
+      "duration_ms": 7.815361022949219
+    },
+    {
+      "name": "get_model",
+      "start_time": 1778077287.8886433,
+      "start_timestamp": "2026-05-06T16:21:27.888643",
+      "duration_ms": 0.0050067901611328125
+    },
+    {
+      "name": "get_transform",
+      "start_time": 1778077287.8886526,
+      "start_timestamp": "2026-05-06T16:21:27.888652",
+      "duration_ms": 0.19121170043945312
+    },
+    {
+      "name": "image_preprocessing",
+      "start_time": 1778077287.8888526,
+      "start_timestamp": "2026-05-06T16:21:27.888853",
+      "duration_ms": 9.06825065612793
+    },
+    {
+      "name": "dino_forward",
+      "start_time": 1778077287.8979952,
+      "start_timestamp": "2026-05-06T16:21:27.897996",
+      "duration_ms": 193.23992729187012
+    },
+    {
+      "name": "embedding_normalization",
+      "start_time": 1778077288.091258,
+      "start_timestamp": "2026-05-06T16:21:28.091260",
+      "duration_ms": 0.1347064971923828
+    },
+    {
+      "name": "embedding_total",
+      "start_time": 1778077287.8886182,
+      "start_timestamp": "2026-05-06T16:21:27.888621",
+      "duration_ms": 202.84342765808105
+    },
+    {
+      "name": "retrieval_search",
+      "start_time": 1778077288.0914683,
+      "start_timestamp": "2026-05-06T16:21:28.091468",
+      "duration_ms": 4.070281982421875
+    },
+    {
+      "name": "metadata_enrichment",
+      "start_time": 1778077288.0955565,
+      "start_timestamp": "2026-05-06T16:21:28.095558",
+      "duration_ms": 0.27680397033691406
+    },
+    {
+      "name": "result_formatting",
+      "start_time": 1778077288.095846,
+      "start_timestamp": "2026-05-06T16:21:28.095847",
+      "duration_ms": 0.04124641418457031
+    }
+  ],
+  "total_duration_ms": 216.73297882080078
+}

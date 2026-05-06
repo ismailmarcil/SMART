@@ -1,0 +1,69 @@
+{
+  "request_id": "504ea7ee",
+  "timestamp": "2026-05-06T16:35:17.429982",
+  "gps_enabled": false,
+  "db_size": 577,
+  "steps": [
+    {
+      "name": "image_decode",
+      "start_time": 1778078117.2670863,
+      "start_timestamp": "2026-05-06T16:35:17.267088",
+      "duration_ms": 6.848335266113281
+    },
+    {
+      "name": "get_model",
+      "start_time": 1778078117.2739654,
+      "start_timestamp": "2026-05-06T16:35:17.273965",
+      "duration_ms": 0.0035762786865234375
+    },
+    {
+      "name": "get_transform",
+      "start_time": 1778078117.2739723,
+      "start_timestamp": "2026-05-06T16:35:17.273972",
+      "duration_ms": 0.1316070556640625
+    },
+    {
+      "name": "image_preprocessing",
+      "start_time": 1778078117.2741091,
+      "start_timestamp": "2026-05-06T16:35:17.274109",
+      "duration_ms": 3.6787986755371094
+    },
+    {
+      "name": "dino_forward",
+      "start_time": 1778078117.277819,
+      "start_timestamp": "2026-05-06T16:35:17.277820",
+      "duration_ms": 148.90170097351074
+    },
+    {
+      "name": "embedding_normalization",
+      "start_time": 1778078117.4267416,
+      "start_timestamp": "2026-05-06T16:35:17.426752",
+      "duration_ms": 0.13875961303710938
+    },
+    {
+      "name": "embedding_total",
+      "start_time": 1778078117.2739491,
+      "start_timestamp": "2026-05-06T16:35:17.273951",
+      "duration_ms": 152.99224853515625
+    },
+    {
+      "name": "retrieval_search",
+      "start_time": 1778078117.4269483,
+      "start_timestamp": "2026-05-06T16:35:17.426949",
+      "duration_ms": 2.9647350311279297
+    },
+    {
+      "name": "metadata_enrichment",
+      "start_time": 1778078117.4299288,
+      "start_timestamp": "2026-05-06T16:35:17.429930",
+      "duration_ms": 0.014066696166992188
+    },
+    {
+      "name": "result_formatting",
+      "start_time": 1778078117.4299483,
+      "start_timestamp": "2026-05-06T16:35:17.429949",
+      "duration_ms": 0.030755996704101562
+    }
+  ],
+  "total_duration_ms": 163.7265682220459
+}

@@ -1,0 +1,69 @@
+{
+  "request_id": "3dacd8e1",
+  "timestamp": "2026-05-06T16:22:36.626261",
+  "gps_enabled": false,
+  "db_size": 577,
+  "steps": [
+    {
+      "name": "image_decode",
+      "start_time": 1778077356.4615045,
+      "start_timestamp": "2026-05-06T16:22:36.461507",
+      "duration_ms": 7.268667221069336
+    },
+    {
+      "name": "get_model",
+      "start_time": 1778077356.468807,
+      "start_timestamp": "2026-05-06T16:22:36.468807",
+      "duration_ms": 0.0040531158447265625
+    },
+    {
+      "name": "get_transform",
+      "start_time": 1778077356.4688146,
+      "start_timestamp": "2026-05-06T16:22:36.468814",
+      "duration_ms": 0.1392364501953125
+    },
+    {
+      "name": "image_preprocessing",
+      "start_time": 1778077356.4689596,
+      "start_timestamp": "2026-05-06T16:22:36.468959",
+      "duration_ms": 3.24249267578125
+    },
+    {
+      "name": "dino_forward",
+      "start_time": 1778077356.472237,
+      "start_timestamp": "2026-05-06T16:22:36.472238",
+      "duration_ms": 150.24900436401367
+    },
+    {
+      "name": "embedding_normalization",
+      "start_time": 1778077356.6225116,
+      "start_timestamp": "2026-05-06T16:22:36.622514",
+      "duration_ms": 0.20575523376464844
+    },
+    {
+      "name": "embedding_total",
+      "start_time": 1778077356.4687886,
+      "start_timestamp": "2026-05-06T16:22:36.468790",
+      "duration_ms": 154.00075912475586
+    },
+    {
+      "name": "retrieval_search",
+      "start_time": 1778077356.6227987,
+      "start_timestamp": "2026-05-06T16:22:36.622799",
+      "duration_ms": 3.390073776245117
+    },
+    {
+      "name": "metadata_enrichment",
+      "start_time": 1778077356.6262066,
+      "start_timestamp": "2026-05-06T16:22:36.626208",
+      "duration_ms": 0.0152587890625
+    },
+    {
+      "name": "result_formatting",
+      "start_time": 1778077356.6262271,
+      "start_timestamp": "2026-05-06T16:22:36.626227",
+      "duration_ms": 0.031232833862304688
+    }
+  ],
+  "total_duration_ms": 165.91978073120117
+}

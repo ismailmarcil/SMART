@@ -1,0 +1,69 @@
+{
+  "request_id": "d316ef8d",
+  "timestamp": "2026-05-06T16:33:41.572343",
+  "gps_enabled": false,
+  "db_size": 577,
+  "steps": [
+    {
+      "name": "image_decode",
+      "start_time": 1778078021.386973,
+      "start_timestamp": "2026-05-06T16:33:41.386975",
+      "duration_ms": 5.814552307128906
+    },
+    {
+      "name": "get_model",
+      "start_time": 1778078021.3928127,
+      "start_timestamp": "2026-05-06T16:33:41.392813",
+      "duration_ms": 0.0030994415283203125
+    },
+    {
+      "name": "get_transform",
+      "start_time": 1778078021.3928182,
+      "start_timestamp": "2026-05-06T16:33:41.392818",
+      "duration_ms": 0.13875961303710938
+    },
+    {
+      "name": "image_preprocessing",
+      "start_time": 1778078021.392962,
+      "start_timestamp": "2026-05-06T16:33:41.392962",
+      "duration_ms": 2.519369125366211
+    },
+    {
+      "name": "dino_forward",
+      "start_time": 1778078021.3955095,
+      "start_timestamp": "2026-05-06T16:33:41.395510",
+      "duration_ms": 173.08425903320312
+    },
+    {
+      "name": "embedding_normalization",
+      "start_time": 1778078021.5686178,
+      "start_timestamp": "2026-05-06T16:33:41.568620",
+      "duration_ms": 0.1468658447265625
+    },
+    {
+      "name": "embedding_total",
+      "start_time": 1778078021.3927994,
+      "start_timestamp": "2026-05-06T16:33:41.392800",
+      "duration_ms": 176.03540420532227
+    },
+    {
+      "name": "retrieval_search",
+      "start_time": 1778078021.5688436,
+      "start_timestamp": "2026-05-06T16:33:41.568844",
+      "duration_ms": 3.4296512603759766
+    },
+    {
+      "name": "metadata_enrichment",
+      "start_time": 1778078021.572289,
+      "start_timestamp": "2026-05-06T16:33:41.572290",
+      "duration_ms": 0.014066696166992188
+    },
+    {
+      "name": "result_formatting",
+      "start_time": 1778078021.5723088,
+      "start_timestamp": "2026-05-06T16:33:41.572309",
+      "duration_ms": 0.031232833862304688
+    }
+  ],
+  "total_duration_ms": 186.12408638000488
+}

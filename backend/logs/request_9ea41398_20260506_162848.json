@@ -1,0 +1,69 @@
+{
+  "request_id": "9ea41398",
+  "timestamp": "2026-05-06T16:28:48.136936",
+  "gps_enabled": false,
+  "db_size": 577,
+  "steps": [
+    {
+      "name": "image_decode",
+      "start_time": 1778077727.9766953,
+      "start_timestamp": "2026-05-06T16:28:47.976698",
+      "duration_ms": 7.793426513671875
+    },
+    {
+      "name": "get_model",
+      "start_time": 1778077727.9845262,
+      "start_timestamp": "2026-05-06T16:28:47.984526",
+      "duration_ms": 0.005245208740234375
+    },
+    {
+      "name": "get_transform",
+      "start_time": 1778077727.9845352,
+      "start_timestamp": "2026-05-06T16:28:47.984535",
+      "duration_ms": 0.1780986785888672
+    },
+    {
+      "name": "image_preprocessing",
+      "start_time": 1778077727.9847205,
+      "start_timestamp": "2026-05-06T16:28:47.984720",
+      "duration_ms": 5.582571029663086
+    },
+    {
+      "name": "dino_forward",
+      "start_time": 1778077727.9903448,
+      "start_timestamp": "2026-05-06T16:28:47.990346",
+      "duration_ms": 143.02802085876465
+    },
+    {
+      "name": "embedding_normalization",
+      "start_time": 1778077728.1333957,
+      "start_timestamp": "2026-05-06T16:28:48.133398",
+      "duration_ms": 0.1735687255859375
+    },
+    {
+      "name": "embedding_total",
+      "start_time": 1778077727.9845068,
+      "start_timestamp": "2026-05-06T16:28:47.984508",
+      "duration_ms": 149.1243839263916
+    },
+    {
+      "name": "retrieval_search",
+      "start_time": 1778077728.13364,
+      "start_timestamp": "2026-05-06T16:28:48.133641",
+      "duration_ms": 3.229379653930664
+    },
+    {
+      "name": "metadata_enrichment",
+      "start_time": 1778077728.1368837,
+      "start_timestamp": "2026-05-06T16:28:48.136885",
+      "duration_ms": 0.012874603271484375
+    },
+    {
+      "name": "result_formatting",
+      "start_time": 1778077728.1369023,
+      "start_timestamp": "2026-05-06T16:28:48.136902",
+      "duration_ms": 0.030994415283203125
+    }
+  ],
+  "total_duration_ms": 162.41025924682617
+}

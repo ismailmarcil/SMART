@@ -1,0 +1,69 @@
+{
+  "request_id": "93bf75b9",
+  "timestamp": "2026-05-06T16:27:32.167915",
+  "gps_enabled": false,
+  "db_size": 577,
+  "steps": [
+    {
+      "name": "image_decode",
+      "start_time": 1778077652.02651,
+      "start_timestamp": "2026-05-06T16:27:32.026512",
+      "duration_ms": 5.948543548583984
+    },
+    {
+      "name": "get_model",
+      "start_time": 1778077652.0324867,
+      "start_timestamp": "2026-05-06T16:27:32.032487",
+      "duration_ms": 0.003814697265625
+    },
+    {
+      "name": "get_transform",
+      "start_time": 1778077652.0324934,
+      "start_timestamp": "2026-05-06T16:27:32.032493",
+      "duration_ms": 0.13136863708496094
+    },
+    {
+      "name": "image_preprocessing",
+      "start_time": 1778077652.032629,
+      "start_timestamp": "2026-05-06T16:27:32.032629",
+      "duration_ms": 3.125429153442383
+    },
+    {
+      "name": "dino_forward",
+      "start_time": 1778077652.035783,
+      "start_timestamp": "2026-05-06T16:27:32.035784",
+      "duration_ms": 128.25489044189453
+    },
+    {
+      "name": "embedding_normalization",
+      "start_time": 1778077652.1640618,
+      "start_timestamp": "2026-05-06T16:27:32.164064",
+      "duration_ms": 0.1347064971923828
+    },
+    {
+      "name": "embedding_total",
+      "start_time": 1778077652.0324726,
+      "start_timestamp": "2026-05-06T16:27:32.032473",
+      "duration_ms": 131.7880153656006
+    },
+    {
+      "name": "retrieval_search",
+      "start_time": 1778077652.1643019,
+      "start_timestamp": "2026-05-06T16:27:32.164302",
+      "duration_ms": 3.3240318298339844
+    },
+    {
+      "name": "metadata_enrichment",
+      "start_time": 1778077652.167641,
+      "start_timestamp": "2026-05-06T16:27:32.167642",
+      "duration_ms": 0.2281665802001953
+    },
+    {
+      "name": "result_formatting",
+      "start_time": 1778077652.1678774,
+      "start_timestamp": "2026-05-06T16:27:32.167878",
+      "duration_ms": 0.03409385681152344
+    }
+  ],
+  "total_duration_ms": 142.32611656188965
+}

@@ -1,0 +1,69 @@
+{
+  "request_id": "d53d5b7c",
+  "timestamp": "2026-05-06T16:29:18.102927",
+  "gps_enabled": false,
+  "db_size": 577,
+  "steps": [
+    {
+      "name": "image_decode",
+      "start_time": 1778077757.927568,
+      "start_timestamp": "2026-05-06T16:29:17.927570",
+      "duration_ms": 6.257057189941406
+    },
+    {
+      "name": "get_model",
+      "start_time": 1778077757.933856,
+      "start_timestamp": "2026-05-06T16:29:17.933856",
+      "duration_ms": 0.00476837158203125
+    },
+    {
+      "name": "get_transform",
+      "start_time": 1778077757.9338646,
+      "start_timestamp": "2026-05-06T16:29:17.933864",
+      "duration_ms": 0.14829635620117188
+    },
+    {
+      "name": "image_preprocessing",
+      "start_time": 1778077757.9340189,
+      "start_timestamp": "2026-05-06T16:29:17.934019",
+      "duration_ms": 3.1280517578125
+    },
+    {
+      "name": "dino_forward",
+      "start_time": 1778077757.9371796,
+      "start_timestamp": "2026-05-06T16:29:17.937180",
+      "duration_ms": 161.6041660308838
+    },
+    {
+      "name": "embedding_normalization",
+      "start_time": 1778077758.0988076,
+      "start_timestamp": "2026-05-06T16:29:18.098809",
+      "duration_ms": 0.1399517059326172
+    },
+    {
+      "name": "embedding_total",
+      "start_time": 1778077757.933841,
+      "start_timestamp": "2026-05-06T16:29:17.933842",
+      "duration_ms": 165.17019271850586
+    },
+    {
+      "name": "retrieval_search",
+      "start_time": 1778077758.0990186,
+      "start_timestamp": "2026-05-06T16:29:18.099019",
+      "duration_ms": 3.5812854766845703
+    },
+    {
+      "name": "metadata_enrichment",
+      "start_time": 1778077758.102616,
+      "start_timestamp": "2026-05-06T16:29:18.102617",
+      "duration_ms": 0.2548694610595703
+    },
+    {
+      "name": "result_formatting",
+      "start_time": 1778077758.102883,
+      "start_timestamp": "2026-05-06T16:29:18.102884",
+      "duration_ms": 0.039577484130859375
+    }
+  ],
+  "total_duration_ms": 177.63376235961914
+}
