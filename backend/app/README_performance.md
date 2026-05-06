@@ -1,4 +1,49 @@
-## Evaluation de la latence de chaque étape du traitement backend
+## Principe du système de tracking des performances
+
+Le système de tracking des performances repose sur un mécanisme permettant de mesurer le temps d’exécution des différentes étapes du pipeline de reconnaissance.
+
+Concrètement, lorsqu’un bloc de code est encapsulé de la manière suivante :
+
+```python
+with tracker.step("dino_forward"):
+    embedding = model(x)
+```
+
+**Le tracker :**
+1. enregistre l’instant de début avec time.time() ;
+2. exécute le code contenu dans le bloc with ;
+3. enregistre l’instant de fin ;
+4. calcule la différence entre les deux temps ;
+5. stocke le résultat dans les logs de la requête.
+
+#### Dans l’implémentation, cela correspond à :
+
+```python
+step_data = {
+    "start_time": time.time(),
+}
+```
+puis après exécution :
+
+```python
+step_data["duration_ms"] =
+    (time.time() - step_data["start_time"]) * 1000
+```
+La différence est multipliée par `1000` afin d’obtenir une durée en millisecondes.
+
+Le tracker repose sur un context manager Python (`with tracker.step(...)`) qui permet d’encadrer automatiquement une étape du pipeline sans avoir à gérer manuellement le début et la fin de la mesure.
+
+Chaque étape mesurée est ensuite enregistrée dans un fichier JSON contenant :
+
+1. le nom de l’étape 
+2. son timestamp de début 
+3. sa durée d’exécution 
+4. les informations globales de la requête (GPS, taille de la base, temps total, etc.)
+
+Enfin, à la fin de la requête, le tracker calcule également le temps total du pipeline complet entre la réception de la requête et l’envoi de la réponse.
+
+
+## Les différentes étapes du traitement mesurées 
 
 **image_decode :** 
 Temps pour décoder l’image reçue : base64 → bytes → image PIL RGB.
@@ -35,4 +80,4 @@ Temps pour récupérer nom, description et coordonnées dans monuments.json. C'e
 **result_formatting :**
 Temps pour construire la réponse API.
 
-### Remarque : Pour ce qui est du temps du transfert réseau, il est affiché dans les logs côté front. Le goulot d'étranglement se situe au niveau du passage de l'image dans Dino pour produire l'embedding.
+Remarque : Pour ce qui est du temps du transfert réseau, il est affiché dans les logs côté front. Le goulot d'étranglement se situe au niveau du passage de l'image dans Dino pour produire l'embedding.
