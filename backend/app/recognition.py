@@ -17,7 +17,7 @@ from app.performance import PerformanceTracker
 
 logger = logging.getLogger(__name__)
 
-CONFIDENCE_THRESHOLD = float(os.getenv("CONFIDENCE_THRESHOLD", "0.85"))
+CONFIDENCE_THRESHOLD = float(os.getenv("CONFIDENCE_THRESHOLD", "0.83"))
 MONUMENTS_PATH = Path(__file__).resolve().parent.parent / "monuments.json"
 
 with open(MONUMENTS_PATH, encoding='utf-8') as f:
